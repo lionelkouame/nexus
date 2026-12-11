@@ -91,7 +91,7 @@ final class CreateStructureUseCaseTest extends TestCase
         $clock = $this->createStub(ClockInterface::class);
         $clock->method('now')->willReturn(new \DateTimeImmutable('2026-12-01'));
 
-        return new CreateStructureUseCase(new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class)), $repository, $ids, $validator, $clock);
+        return new CreateStructureUseCase(new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()), $repository, $ids, $validator, $clock);
     }
 
     private static function international(): Structure
