@@ -23,7 +23,7 @@ team's skills; server-rendered pages with Symfony UX keep a single PHP codebase.
    - `Form/<Feature>/`: Symfony Form types building plain DTOs, never entities.
    - `Component/`: Twig and Live Components (`symfony/ux-twig-component`, `symfony/ux-live-component`).
      A Live Component calls use cases like a controller does.
-2. The front end uses **AssetMapper** (no Node build), **Stimulus** and **Turbo** (`symfony/ux-turbo`).
+2. The frontend uses **AssetMapper** (no Node build), **Stimulus** and **Turbo** (`symfony/ux-turbo`).
 3. Every page is **localised**: routes are imported with a `/fr` and `/en` prefix
    (`config/routes.yaml`), texts live in `translations/messages.<locale>.yaml`, French is the default
    and fallback language. `/` redirects to the visitor's preferred language.
@@ -45,8 +45,8 @@ team's skills; server-rendered pages with Symfony UX keep a single PHP codebase.
 
 ## Alternatives Considered
 
-| Option                              | Verdict                                                     |
-| ----------------------------------- | ----------------------------------------------------------- |
-| SPA (React/Vue) on the API          | Rejected: second stack, build chain, duplicated i18n         |
-| Twig without UX                     | Rejected: no live search or partial updates                 |
-| Webpack Encore                      | Rejected: Node build not needed with AssetMapper            |
+| Option                     | Verdict                                              |
+| -------------------------- | ---------------------------------------------------- |
+| SPA (React/Vue) on the API | Rejected: second stack, build chain, duplicated i18n |
+| Twig without UX            | Rejected: no live search or partial updates          |
+| Webpack Encore             | Rejected: Node build not needed with AssetMapper     |

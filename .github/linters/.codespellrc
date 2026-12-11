@@ -1,3 +1,6 @@
-# codespell only knows English: the French guides of the template are skipped.
+# codespell only knows English: the French content is skipped (functional documentation,
+# Behat scenarios written in French per ADR 0018, translations, demonstration fixtures,
+# Twig templates), and French words used in localised routes or code are ignored.
 [codespell]
-skip = *docs/README.md,*docs/template/*,*docs/architecture/overview.md,*docs/architecture/adr/README.md,*composer.lock,*symfony.lock
+skip = *docs/README.md,*docs/template/*,*docs/architecture/overview.md,*docs/architecture/adr/README.md,*composer.lock,*symfony.lock,*docs/functional/*,*features/*,*translations/*,*/Fixtures/*,*templates/*,*.idea/*
+ignore-words-list = invokable,foundin,exercices,projets,projet,connexion,acces,authentification,espace,valide,complet,autorisation,commun,bord,membres,adhesions,historique

@@ -636,9 +636,9 @@ publication:
     all_articles: All articles
     related: Related articles
     filters:
-        category: 'Category: %label%'
-        tag: 'Tag: #%label%'
-        author: 'Articles by %label%'
+        category: "Category: %label%"
+        tag: "Tag: #%label%"
+        author: "Articles by %label%"
     publish_at: Online on
     see_online: See online
     revise: Edit the article

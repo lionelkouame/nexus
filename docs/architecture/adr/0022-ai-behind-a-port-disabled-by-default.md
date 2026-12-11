@@ -23,7 +23,7 @@ publish machine-written content that no human has checked. Usage costs money and
    - `OpenAiCompatible/OpenAiCompatibleLanguageModel`: any provider speaking the "chat completions"
      protocol, hosted or self-hosted (`AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY`);
    - `ConfiguredLanguageModel` picks one from `AI_PROVIDER` (an unknown value means disabled).
-   Another protocol is another sibling folder.
+     Another protocol is another sibling folder.
 3. **Proposals only.** A model answer is stored as an `AiSuggestion` (`proposed`). A human accepts or
    rejects it; an accepted summary goes into the article's **draft**, which then goes through the
    qualification workflow again (ADR 0011, issue #31).

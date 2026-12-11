@@ -79,7 +79,7 @@ $this->accessControl->requireAdministrativeRight($actor, $structureId, Habilitat
 
 ## Alternatives Considered
 
-| Option | Verdict |
-| ------ | ------- |
+| Option                                                                     | Verdict                                                                                                                |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Keep the override and filter confidential levels only in `KnowledgeAccess` | Rejected: studies, exercises, RETEX and media would stay open, and every new service would have to remember the filter |
-| A separate "break-glass" role for the platform administrator | Deferred to step 5: needs a justification, a duration and an approver, which are not yet decided |
+| A separate "break-glass" role for the platform administrator               | Deferred to step 5: needs a justification, a duration and an approver, which are not yet decided                       |

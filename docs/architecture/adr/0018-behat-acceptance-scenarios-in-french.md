@@ -10,7 +10,7 @@
 
 The ADESS ecosystem is specified by business flows (account validation, missions, attestations,
 exercises...) that span several use cases and are read by non-developers. PHPUnit API tests check one
-endpoint and its status codes; nothing documents and checks a flow end to end in the language of the
+endpoint and its status codes; nothing documents and checks a flow end-to-end in the language of the
 association.
 
 ## Decision
@@ -39,7 +39,7 @@ association.
 
 ## Alternatives Considered
 
-| Option                     | Verdict                                                 |
-| -------------------------- | ------------------------------------------------------- |
-| PHPUnit only               | Rejected: flows are not readable by the association     |
-| Behat + Mink + real server | Rejected: slower; the kernel browser covers Twig pages  |
+| Option                     | Verdict                                                |
+| -------------------------- | ------------------------------------------------------ |
+| PHPUnit only               | Rejected: flows are not readable by the association    |
+| Behat + Mink + real server | Rejected: slower; the kernel browser covers Twig pages |

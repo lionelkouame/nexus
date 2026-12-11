@@ -636,9 +636,9 @@ publication:
     all_articles: Tous les articles
     related: Articles liés
     filters:
-        category: 'Catégorie : %label%'
-        tag: 'Tag : #%label%'
-        author: 'Articles de %label%'
+        category: "Catégorie : %label%"
+        tag: "Tag : #%label%"
+        author: "Articles de %label%"
     publish_at: Mise en ligne le
     see_online: Voir en ligne
     revise: Modifier l'article

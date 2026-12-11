@@ -21,6 +21,10 @@ indent_size = 2
 indent_size = unset
 indent_style = unset
 
+# Gherkin scenarios (Behat, ADR 0018) use the usual two-space indentation.
+[*.feature]
+indent_size = 2
+
 [{Makefile,.githooks/*}]
 indent_style = tab
 

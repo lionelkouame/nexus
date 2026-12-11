@@ -8,30 +8,30 @@ français dans `features/` : ce sont eux qui font foi.
 
 ## Composantes
 
-| #  | Composante                                                  | Ce qu'elle apporte                                                  | Scénarios                          |
-| -- | ----------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------- |
-| 1  | [Organisation internationale et multisite](01-organisation.md) | Réseau de structures (internationale, nationales), langues         | `features/organisation`            |
-| 2  | [Identité, confiance et habilitations](02-identite.md)      | Comptes validés par un humain, rôles par structure, compétences    | `features/identite`                |
-| 3  | [Back-office commun](03-back-office.md)                     | Validation des comptes, adhésions, tableau de bord                  | `features/back-office`             |
-| 4  | [ADESS Connect](04-connect.md)                              | Projets, missions, candidatures, contributions                      | `features/connect`                 |
-| 5  | [Parcours bénévole](05-parcours-benevole.md)                | Journal d'activité, attestations vérifiables                        | `features/benevolat`               |
-| 6  | [Notifications et suivi](06-notifications.md)               | Notifications, récapitulatifs par e-mail, rappels                   | `features/notifications`           |
-| 7  | [ADESS Knowledge](07-knowledge.md)                          | Fiches de connaissance, qualification, recherche                    | `features/knowledge`               |
-| 8  | [ADESS Global Crisis](08-crise.md)                          | Exercices de simulation, injects, RETEX                             | `features/crise`                   |
-| 9  | [Cerveau ADESS](09-cerveau.md)                              | Référentiel de thématiques, assistance par règles                   | `features/cerveau`                 |
-| 10 | [ADESS AI](10-ia.md)                                        | Suggestions d'IA validées par un humain, budget par structure       | `features/knowledge/*-ia.feature`  |
-| 11 | [Sites institutionnels](11-sites.md)                        | Site public par structure et par langue, blog de sensibilisation    | `features/sites`                   |
-| 12 | [Études](12-etudes.md)                                      | Études collaboratives, relecture, publication en fiche              | `features/etudes`                  |
+| #   | Composante                                                     | Ce qu'elle apporte                                               | Scénarios                         |
+| --- | -------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------- |
+| 1   | [Organisation internationale et multisite](01-organisation.md) | Réseau de structures (internationale, nationales), langues       | `features/organisation`           |
+| 2   | [Identité, confiance et habilitations](02-identite.md)         | Comptes validés par un humain, rôles par structure, compétences  | `features/identite`               |
+| 3   | [Back-office commun](03-back-office.md)                        | Validation des comptes, adhésions, tableau de bord               | `features/back-office`            |
+| 4   | [ADESS Connect](04-connect.md)                                 | Projets, missions, candidatures, contributions                   | `features/connect`                |
+| 5   | [Parcours bénévole](05-parcours-benevole.md)                   | Journal d'activité, attestations vérifiables                     | `features/benevolat`              |
+| 6   | [Notifications et suivi](06-notifications.md)                  | Notifications, récapitulatifs par e-mail, rappels                | `features/notifications`          |
+| 7   | [ADESS Knowledge](07-knowledge.md)                             | Fiches de connaissance, qualification, recherche                 | `features/knowledge`              |
+| 8   | [ADESS Global Crisis](08-crise.md)                             | Exercices de simulation, injects, RETEX                          | `features/crise`                  |
+| 9   | [Cerveau ADESS](09-cerveau.md)                                 | Référentiel de thématiques, assistance par règles                | `features/cerveau`                |
+| 10  | [ADESS AI](10-ia.md)                                           | Suggestions d'IA validées par un humain, budget par structure    | `features/knowledge/*-ia.feature` |
+| 11  | [Sites institutionnels](11-sites.md)                           | Site public par structure et par langue, blog de sensibilisation | `features/sites`                  |
+| 12  | [Études](12-etudes.md)                                         | Études collaboratives, relecture, publication en fiche           | `features/etudes`                 |
 
 ## Rôles
 
-| Rôle                             | Portée                     | Peut notamment                                                              |
-| -------------------------------- | -------------------------- | --------------------------------------------------------------------------- |
-| Visiteur                         | —                          | Lire le réseau, les sites publics, les fiches publiques, vérifier une attestation |
-| Membre                           | Une structure              | Candidater aux missions, déclarer ses contributions, écrire des fiches, contribuer à une étude |
-| Coordinateur                     | Une structure              | Créer projets, missions, exercices, études ; valider contributions et fiches |
-| Administrateur de structure      | Une structure              | Tout ce que fait un coordinateur, plus habilitations, attestations, publication du site |
-| Administrateur de la plateforme  | Tout le réseau             | Valider les comptes, gérer les référentiels, fixer les budgets IA           |
+| Rôle                            | Portée         | Peut notamment                                                                                 |
+| ------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
+| Visiteur                        | —              | Lire le réseau, les sites publics, les fiches publiques, vérifier une attestation              |
+| Membre                          | Une structure  | Candidater aux missions, déclarer ses contributions, écrire des fiches, contribuer à une étude |
+| Coordinateur                    | Une structure  | Créer projets, missions, exercices, études ; valider contributions et fiches                   |
+| Administrateur de structure     | Une structure  | Tout ce que fait un coordinateur, plus habilitations, attestations, publication du site        |
+| Administrateur de la plateforme | Tout le réseau | Valider les comptes, gérer les référentiels, fixer les budgets IA                              |
 
 Les droits sont **cloisonnés par structure** : une donnée interne d'une structure n'existe pas
 (404) pour qui n'en est pas membre.
@@ -46,16 +46,16 @@ La commande vide la base de **développement** puis la recharge via les use case
 Domain s'appliquent donc aussi aux données de démo). Tous les comptes ont le mot de passe
 `demo-adess-2026`.
 
-| Compte              | Rôle                                         |
-| ------------------- | -------------------------------------------- |
-| `admin@adess.demo`  | Administratrice de la plateforme             |
-| `marc@adess.demo`   | Administrateur d'ADESS France                |
-| `chloe@adess.demo`  | Coordinatrice d'ADESS France                 |
-| `remi@adess.demo`   | Coordinateur d'ADESS France (relecteur)      |
-| `lea@adess.demo`    | Bénévole d'ADESS France                      |
-| `sofie@adess.demo`  | Administratrice d'ADESS Belgique             |
-| `nina@adess.demo`   | Compte validé, candidature d'adhésion en attente |
-| `paul@adess.demo`   | Compte en attente de validation              |
+| Compte             | Rôle                                             |
+| ------------------ | ------------------------------------------------ |
+| `admin@adess.demo` | Administratrice de la plateforme                 |
+| `marc@adess.demo`  | Administrateur d'ADESS France                    |
+| `chloe@adess.demo` | Coordinatrice d'ADESS France                     |
+| `remi@adess.demo`  | Coordinateur d'ADESS France (relecteur)          |
+| `lea@adess.demo`   | Bénévole d'ADESS France                          |
+| `sofie@adess.demo` | Administratrice d'ADESS Belgique                 |
+| `nina@adess.demo`  | Compte validé, candidature d'adhésion en attente |
+| `paul@adess.demo`  | Compte en attente de validation                  |
 
 Le jeu couvre chaque composante : réseau à quatre structures, compétences (dont une vérifiée),
 projet et missions, contribution validée et attestation, fiches qualifiées et brouillons, exercice

@@ -1,0 +1,14 @@
+{
+    "threshold": 10,
+    "reporters": ["consoleFull"],
+    "ignore": [
+        "**/node_modules/**",
+        "**/vendor/**",
+        "**/var/**",
+        "**/.idea/**",
+        "**/assets/fonts/**",
+        "**/migrations/**",
+        "**/*.md"
+    ],
+    "absolute": true
+}

@@ -23,6 +23,7 @@
 
     Un rôle donné directement par un administrateur, sans adhésion, reste valable dans la
     structure. En revanche, il ne fait pas de la personne un membre du réseau.
+
   - **Consultation** : la personne voit ses adhésions dans « Mon espace » et à
     `GET /api/v1/me/memberships`. Le registre d'une structure est ouvert à ses coordinateurs et
     administrateurs, et aux administrateurs de la plateforme (donnée administrative).

@@ -93,3 +93,7 @@ jobs:
           VALIDATE_PHP_PHPCS: false
           VALIDATE_PHP_PHPSTAN: false
           VALIDATE_PHP_PSALM: false
+          # textlint's terminology rules are English-only: they flag correct French words of the
+          # functional documentation ("e-mail", "authentification"). Spelling stays checked by
+          # codespell (.github/linters/.codespellrc).
+          VALIDATE_NATURAL_LANGUAGE: false
