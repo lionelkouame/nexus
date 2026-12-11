@@ -7,3 +7,9 @@ useDefault = true
 [[allowlists]]
 description = "Development and test defaults of the Symfony recipes"
 paths = ['''(^|/)\.env\.(dev|test)$''']
+
+# Fictitious one-time password secrets of the tests: the public test vector of RFC 6238
+# ("12345678901234567890" in base32) and the documented example key of authenticator apps.
+[[allowlists]]
+description = "Public TOTP test vectors used by the tests"
+regexes = ['''GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ''', '''JBSWY3DPEHPK3PXP(JBSWY3DPEHPK3PXP)?''']

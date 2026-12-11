@@ -1,3 +1,5 @@
+/* stylelint-disable no-descending-specificity -- component rules (navigation, footer, cards, posts) target unrelated contexts; reordering them by specificity would scatter each component. */
+
 /* ADESS visual identity: navy and red of the association, a warm accent, self-hosted typefaces (SIL OFL). */
 @font-face {
     font-family: Inter;
