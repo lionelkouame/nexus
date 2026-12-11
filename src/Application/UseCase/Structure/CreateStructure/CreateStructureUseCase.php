@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Structure\CreateStructure;
 
+use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\Structure;
 use App\Domain\Exception\InvalidValueException;
+use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Exception\Structure\InvalidStructureHierarchyException;
 use App\Domain\Exception\Structure\StructureAlreadyExistsException;
 use App\Domain\Exception\Structure\StructureNotFoundException;
@@ -24,13 +26,15 @@ use App\Domain\ValueObject\Structure\StructureId;
 use App\Domain\ValueObject\Structure\StructureType;
 
 /**
- * Registers ADESS International (only one) or a national association attached to it.
+ * A platform administrator registers ADESS International (only one) or a national association
+ * attached to it. The control is made here, whatever the channel (API, page, command).
  *
  * @implements UseCaseInterface<CreateStructureRequest, CreateStructureResponse>
  */
 final readonly class CreateStructureUseCase implements UseCaseInterface
 {
     public function __construct(
+        private AccessControl $accessControl,
         private StructureRepositoryInterface $structures,
         private IdGeneratorInterface $idGenerator,
         private IdValidatorInterface $idValidator,
@@ -40,6 +44,7 @@ final readonly class CreateStructureUseCase implements UseCaseInterface
     /**
      * @param CreateStructureRequest $request
      *
+     * @throws ActionNotAllowedException
      * @throws InvalidValueException
      * @throws InvalidStructureHierarchyException
      * @throws StructureAlreadyExistsException
@@ -47,6 +52,7 @@ final readonly class CreateStructureUseCase implements UseCaseInterface
      */
     public function execute(UseCaseRequestInterface $request): CreateStructureResponse
     {
+        $this->accessControl->platformAdmin($request->actorId);
         $type = StructureType::tryFrom($request->type) ?? throw new InvalidValueException('The structure type must be "international" or "national".');
         $id = StructureId::make($this->idGenerator->generate());
         $code = new StructureCode($request->code);

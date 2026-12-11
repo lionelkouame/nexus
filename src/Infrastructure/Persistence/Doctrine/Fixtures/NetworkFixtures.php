@@ -47,14 +47,14 @@ final class NetworkFixtures extends Fixture
      */
     public function load(ObjectManager $manager): void
     {
-        $international = $this->createStructure->execute(new CreateStructureRequest('ADESS-INT', 'ADESS International', 'international', ['fr', 'en']))->readModel->id;
+        $admin = $this->createAdmin->execute(new CreatePlatformAdminRequest(DemoDirectory::ADMIN, 'Ada Admin', DemoDirectory::PASSWORD))->readModel->id;
+        $international = $this->createStructure->execute(new CreateStructureRequest($admin, 'ADESS-INT', 'ADESS International', 'international', ['fr', 'en']))->readModel->id;
         $structures = [
-            'ADESS-FR' => $this->createStructure->execute(new CreateStructureRequest('ADESS-FR', 'ADESS France', 'national', ['fr'], 'FR', $international))->readModel->id,
-            'ADESS-BE' => $this->createStructure->execute(new CreateStructureRequest('ADESS-BE', 'ADESS Belgique', 'national', ['fr', 'nl'], 'BE', $international))->readModel->id,
-            'ADESS-CI' => $this->createStructure->execute(new CreateStructureRequest('ADESS-CI', 'ADESS Côte d\'Ivoire', 'national', ['fr'], 'CI', $international))->readModel->id,
+            'ADESS-FR' => $this->createStructure->execute(new CreateStructureRequest($admin, 'ADESS-FR', 'ADESS France', 'national', ['fr'], 'FR', $international))->readModel->id,
+            'ADESS-BE' => $this->createStructure->execute(new CreateStructureRequest($admin, 'ADESS-BE', 'ADESS Belgique', 'national', ['fr', 'nl'], 'BE', $international))->readModel->id,
+            'ADESS-CI' => $this->createStructure->execute(new CreateStructureRequest($admin, 'ADESS-CI', 'ADESS Côte d\'Ivoire', 'national', ['fr'], 'CI', $international))->readModel->id,
         ];
 
-        $admin = $this->createAdmin->execute(new CreatePlatformAdminRequest(DemoDirectory::ADMIN, 'Ada Admin', DemoDirectory::PASSWORD))->readModel->id;
         $members = [
             DemoDirectory::COORDINATOR => ['Chloé Martin', 'ADESS-FR', 'coordinator'],
             DemoDirectory::STRUCTURE_ADMIN => ['Marc Durand', 'ADESS-FR', 'admin'],

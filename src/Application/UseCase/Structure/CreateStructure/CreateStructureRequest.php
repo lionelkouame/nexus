@@ -12,6 +12,7 @@ final readonly class CreateStructureRequest implements UseCaseRequestInterface
      * @param list<string> $languages
      */
     public function __construct(
+        public string $actorId,
         public string $code,
         public string $name,
         public string $type,

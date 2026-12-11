@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Behat\Context;
 
-use App\Application\UseCase\Structure\CreateStructure\CreateStructureRequest;
-use App\Application\UseCase\Structure\CreateStructure\CreateStructureUseCase;
 use App\Tests\Support\HabilitationFactory;
 use App\Tests\Support\SkillFactory;
+use App\Tests\Support\StructureFactory;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\TableNode;
 use Behat\Step\Given;
@@ -19,7 +18,7 @@ use Behat\Step\Given;
 final readonly class OrganisationContext implements Context
 {
     public function __construct(
-        private CreateStructureUseCase $createStructure,
+        private StructureFactory $structures,
         private HabilitationFactory $habilitations,
         private SkillFactory $skills,
         private SharedStorage $storage,
@@ -31,18 +30,17 @@ final readonly class OrganisationContext implements Context
         $internationalId = null;
         foreach ($table->getColumnsHash() as $row) {
             $international = 'internationale' === $row['type'];
-            $structure = $this->createStructure->execute(new CreateStructureRequest(
+            $structureId = $this->structures->create(
                 $row['code'],
                 $row['nom'],
-                $international ? 'international' : 'national',
                 array_map('trim', explode(',', $row['langues'])),
                 $international ? null : $row['pays'],
                 $international ? null : $internationalId,
-            ))->readModel;
+            );
             if ($international) {
-                $internationalId = $structure->id;
+                $internationalId = $structureId;
             }
-            $this->storage->set(self::key($row['code']), $structure->id);
+            $this->storage->set(self::key($row['code']), $structureId);
         }
     }
 

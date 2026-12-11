@@ -72,7 +72,7 @@ phpunit: ## Run PHPUnit only, pass the parameter "c=" to add options
 
 behat: ## Run the Behat acceptance scenarios in French (features/), pass "c=" to add options, e.g. make behat c="--tags=@identite"
 	@$(eval c ?=)
-	@$(DOCKER_COMP) exec -e APP_ENV=test php vendor/bin/behat --colors --format=progress $(c)
+	@$(DOCKER_COMP) exec -e APP_ENV=test php php -d memory_limit=512M vendor/bin/behat --colors --format=progress $(c)
 
 # Rebuilds the test database from the migrations, like the CI does before PHPUnit:
 # a schema left behind by another branch must not make unrelated tests fail, and a
