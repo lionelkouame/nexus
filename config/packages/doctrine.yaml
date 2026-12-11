@@ -28,6 +28,7 @@ doctrine:
             skill_id: App\Infrastructure\Persistence\Doctrine\Type\SkillIdType
             member_skill_id: App\Infrastructure\Persistence\Doctrine\Type\MemberSkillIdType
             slug: App\Infrastructure\Persistence\Doctrine\Type\SlugType
+            membership_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipIdType
             membership_application_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipApplicationIdType
             text_value: App\Infrastructure\Persistence\Doctrine\Type\TextValueType
             project_id: App\Infrastructure\Persistence\Doctrine\Type\ProjectIdType

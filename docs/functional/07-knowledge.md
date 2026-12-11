@@ -7,9 +7,9 @@
   brouillon se modifie.
 - **Lecture** : un visiteur ne voit que les fiches publiques validées ; un membre voit en plus
   celles que son niveau de diffusion lui ouvre :
-  - **membres du réseau** : toute personne ayant une **adhésion valide** (une habilitation) dans
-    au moins une structure. Un compte validé sans adhésion ne les lit pas (règle provisoire,
-    finalisée avec l'étape 3 : adhésion distincte de l'habilitation) ;
+  - **membres du réseau** : toute personne ayant une **adhésion active** dans au moins une
+    structure (LOT 01, étape 3). Un compte validé sans adhésion ne les lit pas, une habilitation
+    seule ne suffit pas, et une adhésion suspendue ou terminée retire cet accès ;
   - **structure** : les membres de la structure de la fiche ;
   - **restreinte** : les coordinateurs et administrateurs de la structure, et l'auteur.
 - **Qualification, validation, autorisation de diffusion, publication effective** sont distinctes.

@@ -76,6 +76,14 @@ final class DecisionRecord
     }
 
     /**
+     * A change of category or status of a membership, with the value it replaces.
+     */
+    public static function membershipChanged(DecisionRecordId $id, DecisionKind $kind, Membership $membership, string $previous, string $new, AccountId $decidedBy, \DateTimeImmutable $now): self
+    {
+        return new self($id, $kind, $membership->accountId(), $membership->structureId(), self::value($previous), self::value($new), $decidedBy, $now);
+    }
+
+    /**
      * A step of an exceptional access (request, approval, rejection, early revocation), kept in the
      * history of its beneficiary and of the structure; the value tells the role and the duration.
      */

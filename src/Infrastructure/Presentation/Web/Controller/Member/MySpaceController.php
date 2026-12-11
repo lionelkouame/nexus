@@ -6,6 +6,8 @@ namespace App\Infrastructure\Presentation\Web\Controller\Member;
 
 use App\Application\UseCase\Habilitation\ListMyHabilitations\ListMyHabilitationsRequest;
 use App\Application\UseCase\Habilitation\ListMyHabilitations\ListMyHabilitationsUseCase;
+use App\Application\UseCase\Membership\ListMyMemberships\ListMyMembershipsRequest;
+use App\Application\UseCase\Membership\ListMyMemberships\ListMyMembershipsUseCase;
 use App\Infrastructure\Security\Symfony\CurrentUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +23,7 @@ final class MySpaceController extends AbstractController
     public function __construct(
         private readonly ListMyHabilitationsUseCase $useCase,
         private readonly CurrentUser $currentUser,
+        private readonly ListMyMembershipsUseCase $memberships,
     ) {}
 
     #[Route('/mon-espace', name: 'my_space', methods: ['GET'])]
@@ -28,6 +31,7 @@ final class MySpaceController extends AbstractController
     {
         return $this->render('member/my_space.html.twig', [
             'habilitations' => $this->useCase->execute(new ListMyHabilitationsRequest($this->currentUser->id()))->readModel,
+            'memberships' => $this->memberships->execute(new ListMyMembershipsRequest($this->currentUser->id()))->readModel,
         ]);
     }
 }

@@ -21,7 +21,7 @@
                 {% if show_account %}<td>{{ decision.accountName }}</td>{% endif %}
                 {% if show_structure %}<td>{{ decision.structureCode ?? 'decision.platform'|trans }}</td>{% endif %}
                 <td>
-                    {% set prefix = decision.kind starts with 'account_' ? 'account.status.' : 'habilitation.roles.' %}
+                    {% set prefix = decision.kind starts with 'account_' ? 'account.status.' : (decision.kind == 'membership_category_changed' ? 'membership.category.' : (decision.kind starts with 'membership_' ? 'membership.status.' : 'habilitation.roles.')) %}
                     {% if decision.previousValue %}{{ (prefix ~ decision.previousValue)|trans }}{% endif %}
                     {% if decision.previousValue and decision.newValue %} → {% endif %}
                     {% if decision.newValue and decision.kind starts with 'exceptional_access_' %}{% set parts = decision.newValue|split(', ') %}{{ ('habilitation.roles.' ~ parts[0])|trans }}, {{ parts[1] ?? '' }}

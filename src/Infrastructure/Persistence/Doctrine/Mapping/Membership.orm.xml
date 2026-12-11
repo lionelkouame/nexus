@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\Membership" table="memberships">
+        <unique-constraints>
+            <unique-constraint name="uniq_memberships_account_structure" columns="account_id,structure_id"/>
+        </unique-constraints>
+        <indexes>
+            <index name="idx_memberships_structure" columns="structure_id,status"/>
+        </indexes>
+        <id name="id" type="membership_id" column="id"/>
+        <field name="accountId" type="account_id"/>
+        <field name="structureId" type="structure_id"/>
+        <field name="category" type="string" length="30" enum-type="App\Domain\ValueObject\Membership\MembershipCategory"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Membership\MembershipStatus"/>
+        <field name="effectiveFrom" type="datetime_immutable"/>
+    </entity>
+</doctrine-mapping>

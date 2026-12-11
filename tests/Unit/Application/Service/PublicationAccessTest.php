@@ -47,6 +47,6 @@ final class PublicationAccessTest extends TestCase
         $publications = self::createStub(PublicationRepositoryInterface::class);
         $publications->method('slugTaken')->willReturnCallback(static fn (StructureId $structure, LanguageCode $language, Slug $slug): bool => \in_array($slug->value(), $taken, true));
 
-        return new PublicationAccess($publications, self::createStub(BlogCategoryRepositoryInterface::class), self::createStub(PublicationRevisionRepositoryInterface::class), self::createStub(MediaRepositoryInterface::class), new AccessControl(self::createStub(AccountRepositoryInterface::class), self::createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()), self::createStub(WorkflowEngineInterface::class), self::createStub(IdGeneratorInterface::class), self::createStub(IdValidatorInterface::class));
+        return new PublicationAccess($publications, self::createStub(BlogCategoryRepositoryInterface::class), self::createStub(PublicationRevisionRepositoryInterface::class), self::createStub(MediaRepositoryInterface::class), new AccessControl(self::createStub(AccountRepositoryInterface::class), self::createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\AccessRegisters::dependencies()), self::createStub(WorkflowEngineInterface::class), self::createStub(IdGeneratorInterface::class), self::createStub(IdValidatorInterface::class));
     }
 }

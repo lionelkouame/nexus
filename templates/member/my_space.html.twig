@@ -9,6 +9,14 @@
         <input type="hidden" name="_token" value="{{ csrf_token('revoke-my-sessions') }}">
         <button type="submit" title="{{ 'member.space.revoke_sessions_help'|trans }}">{{ 'member.space.revoke_sessions'|trans }}</button>
     </form>
+    {% if memberships is not empty %}
+        <h2>{{ 'membership.mine'|trans }}</h2>
+        <ul>
+            {% for membership in memberships %}
+                <li>{{ membership.structureName }} : {{ ('membership.category.' ~ membership.category)|trans }} · <span class="badge">{{ ('membership.status.' ~ membership.status)|trans }}</span> · {{ 'membership.since'|trans({'%date%': membership.effectiveFrom|date('d/m/Y')}) }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
     <h2>{{ 'member.space.structures'|trans }}</h2>
     {% if habilitations is empty %}
         <p>{{ 'member.space.no_structure'|trans }} <a href="{{ path('structure_list') }}">{{ 'nav.network'|trans }}</a></p>

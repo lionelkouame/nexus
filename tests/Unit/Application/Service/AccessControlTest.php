@@ -7,6 +7,7 @@ namespace App\Tests\Unit\Application\Service;
 use App\Application\Service\Security\AccessControl;
 use App\Domain\Entity\Account;
 use App\Domain\Entity\Habilitation;
+use App\Domain\Entity\Membership;
 use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\Port\Repository\HabilitationRepositoryInterface;
@@ -15,10 +16,13 @@ use App\Domain\ValueObject\Account\AccountStatus;
 use App\Domain\ValueObject\Account\PasswordHash;
 use App\Domain\ValueObject\Habilitation\HabilitationId;
 use App\Domain\ValueObject\Habilitation\HabilitationRole;
+use App\Domain\ValueObject\Membership\MembershipId;
+use App\Domain\ValueObject\Membership\MembershipStatus;
 use App\Domain\ValueObject\Shared\EmailAddress;
 use App\Domain\ValueObject\Shared\Label;
 use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\ValueObject\Structure\StructureId;
+use App\Tests\Support\AccessRegisters;
 use PHPUnit\Framework\TestCase;
 
 final class AccessControlTest extends TestCase
@@ -33,7 +37,7 @@ final class AccessControlTest extends TestCase
             ? new Habilitation(HabilitationId::make('h'), $account, $structure, HabilitationRole::Coordinator, $account, new \DateTimeImmutable())
             : null);
         $habilitations->method('ofAccount')->willReturn([new Habilitation(HabilitationId::make('h'), $coordinator->id(), $france, HabilitationRole::Coordinator, $coordinator->id(), new \DateTimeImmutable())]);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies());
 
         self::assertTrue($accessControl->has($coordinator, $france, HabilitationRole::Member));
         self::assertTrue($accessControl->has($coordinator, $france, HabilitationRole::Coordinator));
@@ -50,7 +54,7 @@ final class AccessControlTest extends TestCase
         $admin = Account::platformAdministrator(AccountId::make('admin'), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), new \DateTimeImmutable());
         $habilitations = $this->createStub(HabilitationRepositoryInterface::class);
         $habilitations->method('ofAccount')->willReturn([]);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies());
         $any = StructureId::make('any');
 
         self::assertTrue($accessControl->hasAdministrativeRight($admin, $any, HabilitationRole::Admin));
@@ -72,23 +76,48 @@ final class AccessControlTest extends TestCase
         $habilitations->method('find')->willReturnCallback(static fn (AccountId $account, StructureId $structure): ?Habilitation => $structure->equals($france)
             ? new Habilitation(HabilitationId::make('h'), $account, $structure, HabilitationRole::Coordinator, $account, new \DateTimeImmutable())
             : null);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies());
 
         self::assertTrue($accessControl->hasAdministrativeRight($coordinator, $france, HabilitationRole::Coordinator));
         self::assertFalse($accessControl->hasAdministrativeRight($coordinator, $france, HabilitationRole::Admin));
         self::assertFalse($accessControl->hasAdministrativeRight($coordinator, StructureId::make('be'), HabilitationRole::Member));
     }
 
-    public function testAnActiveAccountWithoutHabilitationIsNotANetworkMember(): void
+    public function testOnlyAnActiveMembershipMakesANetworkMember(): void
     {
         $habilitations = $this->createStub(HabilitationRepositoryInterface::class);
-        $habilitations->method('ofAccount')->willReturnCallback(static fn (AccountId $account): array => 'member' === $account->value()
-            ? [new Habilitation(HabilitationId::make('h'), $account, StructureId::make('fr'), HabilitationRole::Member, $account, new \DateTimeImmutable())]
-            : []);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
+        $habilitations->method('ofAccount')->willReturnCallback(static fn (AccountId $account): array => [new Habilitation(HabilitationId::make('h'), $account, StructureId::make('fr'), HabilitationRole::Member, $account, new \DateTimeImmutable())]);
+        $suspended = Membership::start(MembershipId::make('m2'), AccountId::make('suspended'), StructureId::make('fr'), new \DateTimeImmutable());
+        $suspended->changeStatus(MembershipStatus::Suspended);
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies(
+            Membership::start(MembershipId::make('m1'), AccountId::make('member'), StructureId::make('fr'), new \DateTimeImmutable()),
+            $suspended,
+        ));
 
         self::assertTrue($accessControl->isNetworkMember(self::account('member')));
-        self::assertFalse($accessControl->isNetworkMember(self::account('visitor')));
+        self::assertFalse($accessControl->isNetworkMember(self::account('visitor')), 'A habilitation alone is not a membership.');
+        self::assertFalse($accessControl->isNetworkMember(self::account('suspended')));
+    }
+
+    public function testASuspendedOrEndedMembershipWithdrawsTheRolesInItsStructure(): void
+    {
+        $france = StructureId::make('fr');
+        $habilitations = $this->createStub(HabilitationRepositoryInterface::class);
+        $habilitations->method('find')->willReturnCallback(static fn (AccountId $account, StructureId $structure): Habilitation => new Habilitation(HabilitationId::make('h'), $account, $structure, HabilitationRole::Coordinator, $account, new \DateTimeImmutable()));
+        $habilitations->method('ofAccount')->willReturnCallback(static fn (AccountId $account): array => [new Habilitation(HabilitationId::make('h'), $account, $france, HabilitationRole::Coordinator, $account, new \DateTimeImmutable())]);
+        $membership = Membership::start(MembershipId::make('m'), AccountId::make('coordinator'), $france, new \DateTimeImmutable());
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies($membership));
+        $coordinator = self::account('coordinator');
+
+        self::assertTrue($accessControl->has($coordinator, $france, HabilitationRole::Coordinator));
+        $membership->changeStatus(MembershipStatus::Suspended);
+        self::assertNull($accessControl->roleIn($coordinator, $france));
+        self::assertSame([], $accessControl->readableStructures($coordinator));
+        $membership->changeStatus(MembershipStatus::Active);
+        self::assertTrue($accessControl->has($coordinator, $france, HabilitationRole::Coordinator), 'Reinstated, nothing was erased.');
+        $membership->changeStatus(MembershipStatus::Ended);
+        self::assertFalse($accessControl->has($coordinator, $france, HabilitationRole::Member));
+        self::assertTrue($accessControl->has(self::account('other'), $france, HabilitationRole::Member), 'A role given directly, without membership, applies.');
     }
 
     public function testAnInactiveAccountCannotAct(): void
@@ -98,7 +127,7 @@ final class AccessControlTest extends TestCase
         $accounts->method('get')->willReturn($pending);
 
         $this->expectException(ActionNotAllowedException::class);
-        (new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()))->actor('p');
+        (new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...AccessRegisters::dependencies()))->actor('p');
     }
 
     private static function account(string $id): Account

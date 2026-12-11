@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\ValueObject\Decision;
 
 use App\Domain\Exception\InvalidValueException;
+use App\Domain\ValueObject\Membership\MembershipStatus;
 
 /**
  * What a human decided about an account, a membership, a habilitation or an exceptional access.
@@ -19,6 +20,10 @@ enum DecisionKind: string
     case SecondFactorReset = 'second_factor_reset';
     case MembershipAccepted = 'membership_accepted';
     case MembershipRejected = 'membership_rejected';
+    case MembershipCategoryChanged = 'membership_category_changed';
+    case MembershipSuspended = 'membership_suspended';
+    case MembershipReinstated = 'membership_reinstated';
+    case MembershipEnded = 'membership_ended';
     case HabilitationGranted = 'habilitation_granted';
     case HabilitationChanged = 'habilitation_changed';
     case HabilitationRevoked = 'habilitation_revoked';
@@ -26,6 +31,15 @@ enum DecisionKind: string
     case ExceptionalAccessApproved = 'exceptional_access_approved';
     case ExceptionalAccessRejected = 'exceptional_access_rejected';
     case ExceptionalAccessRevoked = 'exceptional_access_revoked';
+
+    public static function ofMembershipStatus(MembershipStatus $status): self
+    {
+        return match ($status) {
+            MembershipStatus::Active => self::MembershipReinstated,
+            MembershipStatus::Suspended => self::MembershipSuspended,
+            MembershipStatus::Ended => self::MembershipEnded,
+        };
+    }
 
     /**
      * @throws InvalidValueException

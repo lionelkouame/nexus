@@ -10,20 +10,20 @@ use App\Application\UseCase\Structure\CreateStructure\CreateStructureUseCase;
 use App\Domain\Entity\Account;
 use App\Domain\Entity\Structure;
 use App\Domain\Exception\Security\ActionNotAllowedException;
-use App\Domain\Port\Repository\AccountRepositoryInterface;
-use App\Domain\Port\Repository\HabilitationRepositoryInterface;
-use App\Domain\ValueObject\Account\AccountId;
-use App\Domain\ValueObject\Account\AccountStatus;
-use App\Domain\ValueObject\Account\PasswordHash;
-use App\Domain\ValueObject\Shared\EmailAddress;
-use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\Exception\Structure\InvalidStructureHierarchyException;
 use App\Domain\Exception\Structure\StructureAlreadyExistsException;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Identity\IdGeneratorInterface;
 use App\Domain\Port\Identity\IdValidatorInterface;
+use App\Domain\Port\Repository\AccountRepositoryInterface;
+use App\Domain\Port\Repository\HabilitationRepositoryInterface;
 use App\Domain\Port\Repository\StructureRepositoryInterface;
+use App\Domain\ValueObject\Account\AccountId;
+use App\Domain\ValueObject\Account\AccountStatus;
+use App\Domain\ValueObject\Account\PasswordHash;
+use App\Domain\ValueObject\Shared\EmailAddress;
 use App\Domain\ValueObject\Shared\Label;
+use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\ValueObject\Shared\LanguageList;
 use App\Domain\ValueObject\Structure\StructureCode;
 use App\Domain\ValueObject\Structure\StructureId;
@@ -91,7 +91,7 @@ final class CreateStructureUseCaseTest extends TestCase
         $clock = $this->createStub(ClockInterface::class);
         $clock->method('now')->willReturn(new \DateTimeImmutable('2026-12-01'));
 
-        return new CreateStructureUseCase(new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()), $repository, $ids, $validator, $clock);
+        return new CreateStructureUseCase(new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\AccessRegisters::dependencies()), $repository, $ids, $validator, $clock);
     }
 
     private static function international(): Structure

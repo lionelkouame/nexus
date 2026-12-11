@@ -8,6 +8,8 @@ use App\Application\UseCase\Habilitation\GrantHabilitation\GrantHabilitationRequ
 use App\Application\UseCase\Habilitation\GrantHabilitation\GrantHabilitationUseCase;
 use App\Application\UseCase\Habilitation\ListStructureHabilitations\ListStructureHabilitationsRequest;
 use App\Application\UseCase\Habilitation\ListStructureHabilitations\ListStructureHabilitationsUseCase;
+use App\Application\UseCase\Membership\ListStructureMemberships\ListStructureMembershipsRequest;
+use App\Application\UseCase\Membership\ListStructureMemberships\ListStructureMembershipsUseCase;
 use App\Application\UseCase\Structure\GetStructure\GetStructureRequest;
 use App\Application\UseCase\Structure\GetStructure\GetStructureUseCase;
 use App\Domain\Exception\DomainException;
@@ -22,7 +24,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Members of a structure (coordinators and administrators), and the form giving a role (administrators).
+ * Members of a structure (coordinators and administrators): their roles and their memberships, with
+ * the forms giving a role and changing a membership (administrators).
  */
 #[IsGranted('ROLE_USER')]
 final class StructureMembersController extends AbstractController
@@ -31,6 +34,7 @@ final class StructureMembersController extends AbstractController
         private readonly GetStructureUseCase $getStructure,
         private readonly ListStructureHabilitationsUseCase $listMembers,
         private readonly GrantHabilitationUseCase $grant,
+        private readonly ListStructureMembershipsUseCase $listMemberships,
         private readonly CurrentUser $currentUser,
     ) {}
 
@@ -54,6 +58,14 @@ final class StructureMembersController extends AbstractController
             }
         }
 
-        return $this->render('structure/members.html.twig', ['structure' => $structure, 'members' => $members, 'form' => $form]);
+        $actorId = $this->currentUser->id();
+
+        return $this->render('structure/members.html.twig', [
+            'structure' => $structure,
+            'members' => $members,
+            'memberships' => $this->listMemberships->execute(new ListStructureMembershipsRequest($actorId, $id))->readModel,
+            'administers' => [] !== array_filter($members, static fn ($member): bool => $member->accountId === $actorId && 'admin' === $member->role),
+            'form' => $form,
+        ]);
     }
 }

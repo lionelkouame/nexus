@@ -149,6 +149,10 @@ decision:
         account_reinstated: Account reinstated
         membership_accepted: Membership accepted
         membership_rejected: Membership rejected
+        membership_category_changed: Membership category changed
+        membership_suspended: Membership suspended
+        membership_reinstated: Membership reinstated
+        membership_ended: Membership ended
         habilitation_granted: Role granted
         habilitation_changed: Role changed
         habilitation_revoked: Role withdrawn
@@ -187,6 +191,28 @@ skill:
         declared: Declared
         verified: Verified
 membership:
+    title: Memberships
+    intro: Membership is distinct from the role. Only an active membership gives the rights of a member; suspending or ending it withdraws the access to the structure without erasing anything.
+    mine: My memberships
+    since: "since %date%"
+    no_membership: No membership.
+    category_label: Category
+    status_label: Status
+    change_category: Change the category
+    suspend: Suspend
+    reinstate: Reinstate
+    end: End
+    changed: The membership has been changed.
+    category:
+        volunteer: Volunteer
+        expert_volunteer: Expert volunteer
+        benefactor_person: Benefactor (natural person)
+        benefactor_organisation: Benefactor (legal person)
+        honorary: Honorary member
+    status:
+        active: Active
+        suspended: Suspended
+        ended: Ended
     apply: Join
     apply_to: Join %name%
     motivation: Your motivation

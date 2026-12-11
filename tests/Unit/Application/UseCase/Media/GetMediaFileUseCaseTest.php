@@ -80,7 +80,7 @@ final class GetMediaFileUseCaseTest extends TestCase
         $clock = $this->createStub(ClockInterface::class);
         $clock->method('now')->willReturn(new \DateTimeImmutable());
 
-        return new GetMediaFileUseCase(new AccessControl($accounts, $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies()), $media, $publications, $storage, $clock);
+        return new GetMediaFileUseCase(new AccessControl($accounts, $habilitations, ...\App\Tests\Support\AccessRegisters::dependencies()), $media, $publications, $storage, $clock);
     }
 
     private static function account(string $id): Account

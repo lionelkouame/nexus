@@ -20,7 +20,13 @@ use App\Application\UseCase\Structure\CreateStructure\CreateStructureRequest;
 use App\Application\UseCase\Structure\CreateStructure\CreateStructureUseCase;
 use App\Application\UseCase\Theme\CreateTheme\CreateThemeRequest;
 use App\Application\UseCase\Theme\CreateTheme\CreateThemeUseCase;
+use App\Domain\Entity\Membership;
 use App\Domain\Exception\DomainException;
+use App\Domain\Port\Identity\IdGeneratorInterface;
+use App\Domain\Port\Repository\MembershipRepositoryInterface;
+use App\Domain\ValueObject\Account\AccountId;
+use App\Domain\ValueObject\Membership\MembershipId;
+use App\Domain\ValueObject\Structure\StructureId;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -40,6 +46,8 @@ final class NetworkFixtures extends Fixture
         private readonly CreateSkillUseCase $createSkill,
         private readonly CreateThemeUseCase $createTheme,
         private readonly SetAiBudgetUseCase $setAiBudget,
+        private readonly MembershipRepositoryInterface $memberships,
+        private readonly IdGeneratorInterface $idGenerator,
     ) {}
 
     /**
@@ -68,6 +76,7 @@ final class NetworkFixtures extends Fixture
             $this->review->execute(new ReviewAccountRequest($admin, $id, 'validate'));
             if (null !== $structure && null !== $role) {
                 $this->grant->execute(new GrantHabilitationRequest($admin, $structures[$structure], $email, $role));
+                $this->memberships->save(Membership::start(MembershipId::make($this->idGenerator->generate()), AccountId::make($id), StructureId::make($structures[$structure]), new \DateTimeImmutable()));
             }
         }
         $this->register->execute(new RegisterAccountRequest(DemoDirectory::PENDING, 'Paul Attente', DemoDirectory::PASSWORD));

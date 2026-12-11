@@ -149,6 +149,10 @@ decision:
         account_reinstated: Compte réintégré
         membership_accepted: Adhésion acceptée
         membership_rejected: Adhésion refusée
+        membership_category_changed: Catégorie d'adhésion modifiée
+        membership_suspended: Adhésion suspendue
+        membership_reinstated: Adhésion réactivée
+        membership_ended: Fin de l'adhésion
         habilitation_granted: Rôle attribué
         habilitation_changed: Rôle modifié
         habilitation_revoked: Rôle retiré
@@ -187,6 +191,28 @@ skill:
         declared: Déclarée
         verified: Vérifiée
 membership:
+    title: Adhésions
+    intro: L'adhésion est distincte du rôle. Seule une adhésion active donne les droits de membre ; la suspendre ou y mettre fin retire l'accès à la structure sans rien effacer.
+    mine: Mes adhésions
+    since: "depuis le %date%"
+    no_membership: Aucune adhésion.
+    category_label: Catégorie
+    status_label: Statut
+    change_category: Changer la catégorie
+    suspend: Suspendre
+    reinstate: Réactiver
+    end: Mettre fin
+    changed: L'adhésion a été modifiée.
+    category:
+        volunteer: Bénévole
+        expert_volunteer: Bénévole expert
+        benefactor_person: Bienfaiteur (personne physique)
+        benefactor_organisation: Bienfaiteur (personne morale)
+        honorary: Membre d'honneur
+    status:
+        active: Active
+        suspended: Suspendue
+        ended: Terminée
     apply: Adhérer
     apply_to: Adhérer à %name%
     motivation: Votre motivation

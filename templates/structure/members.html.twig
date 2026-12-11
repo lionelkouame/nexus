@@ -15,6 +15,42 @@
         </tbody>
     </table>
 
+    <h2>{{ 'membership.title'|trans }}</h2>
+    <p>{{ 'membership.intro'|trans }}</p>
+    <table>
+        <thead><tr><th>{{ 'account.display_name'|trans }}</th><th>{{ 'membership.category_label'|trans }}</th><th>{{ 'membership.status_label'|trans }}</th><th>{{ 'habilitation.since'|trans }}</th>{% if administers %}<th></th>{% endif %}</tr></thead>
+        <tbody>
+        {% for membership in memberships %}
+            <tr>
+                <td>{{ membership.accountName }}</td>
+                <td>{{ ('membership.category.' ~ membership.category)|trans }}</td>
+                <td><span class="badge">{{ ('membership.status.' ~ membership.status)|trans }}</span></td>
+                <td>{{ membership.effectiveFrom|date('d/m/Y') }}</td>
+                {% if administers %}
+                    <td>
+                        {% if membership.status != 'ended' and membership.accountId != app.user.id %}
+                            <form method="post" action="{{ path('structure_membership_change', {id: structure.id, membershipId: membership.id}) }}" class="inline">
+                                <label for="category-{{ membership.id }}" class="visually-hidden">{{ 'membership.category_label'|trans }}</label>
+                                <select id="category-{{ membership.id }}" name="category">
+                                    {% for category in ['volunteer', 'expert_volunteer', 'benefactor_person', 'benefactor_organisation', 'honorary'] %}
+                                        <option value="{{ category }}"{% if category == membership.category %} selected{% endif %}>{{ ('membership.category.' ~ category)|trans }}</option>
+                                    {% endfor %}
+                                </select>
+                                <input type="hidden" name="_token" value="{{ csrf_token('membership-' ~ membership.id) }}">
+                                <button type="submit" name="action" value="category">{{ 'membership.change_category'|trans }}</button>
+                                {% if membership.status == 'active' %}<button type="submit" name="action" value="suspended" class="danger">{{ 'membership.suspend'|trans }}</button>{% else %}<button type="submit" name="action" value="active">{{ 'membership.reinstate'|trans }}</button>{% endif %}
+                                <button type="submit" name="action" value="ended" class="danger">{{ 'membership.end'|trans }}</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr><td colspan="5">{{ 'membership.no_membership'|trans }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
     <h2>{{ 'habilitation.grant'|trans }}</h2>
     {{ form_start(form) }}
         {{ form_errors(form) }}

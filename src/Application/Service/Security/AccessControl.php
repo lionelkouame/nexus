@@ -5,17 +5,18 @@ declare(strict_types=1);
 namespace App\Application\Service\Security;
 
 use App\Domain\Entity\Account;
+use App\Domain\Entity\ExceptionalAccessUse;
 use App\Domain\Exception\Account\AccountNotFoundException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Exception\Security\ActionNotAllowedException;
-use App\Domain\Entity\ExceptionalAccessUse;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Identity\IdGeneratorInterface;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\Port\Repository\ExceptionalAccessRepositoryInterface;
 use App\Domain\Port\Repository\HabilitationRepositoryInterface;
-use App\Domain\ValueObject\ExceptionalAccess\ExceptionalAccessUseId;
+use App\Domain\Port\Repository\MembershipRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
+use App\Domain\ValueObject\ExceptionalAccess\ExceptionalAccessUseId;
 use App\Domain\ValueObject\Habilitation\HabilitationRole;
 use App\Domain\ValueObject\Structure\StructureId;
 
@@ -35,6 +36,7 @@ final readonly class AccessControl
     public function __construct(
         private AccountRepositoryInterface $accounts,
         private HabilitationRepositoryInterface $habilitations,
+        private MembershipRepositoryInterface $memberships,
         private ExceptionalAccessRepositoryInterface $exceptionalAccesses,
         private ClockInterface $clock,
         private IdGeneratorInterface $idGenerator,
@@ -81,14 +83,15 @@ final readonly class AccessControl
     }
 
     /**
-     * The actor's role in the structure: from their habilitation, otherwise from an exceptional
+     * The actor's role in the structure: from their habilitation (unless their membership there is
+     * suspended or ended, which withdraws it without erasing it), otherwise from an exceptional
      * access in force (approved by another administrator, limited in time), whose use is traced.
      * Null when they have neither.
      */
     public function roleIn(Account $actor, StructureId $structureId): ?HabilitationRole
     {
         $role = $this->habilitations->find($actor->id(), $structureId)?->role();
-        if (null !== $role) {
+        if (null !== $role && !$this->membershipWithdrawn($actor, $structureId)) {
             return $role;
         }
         $now = $this->clock->now();
@@ -144,12 +147,29 @@ final readonly class AccessControl
     }
 
     /**
-     * Whether the actor holds a habilitation in at least one structure: a valid membership of the
-     * network, which an active account alone is not.
+     * Whether the actor holds an active membership in at least one structure (LOT 01, step 3): an
+     * active account alone is not a member of the network, and neither is a habilitation.
      */
     public function isNetworkMember(Account $actor): bool
     {
-        return [] !== $this->habilitations->ofAccount($actor->id());
+        foreach ($this->memberships->ofAccount($actor->id()) as $membership) {
+            if ($membership->isActive()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * A suspended or ended membership in the structure withdraws the habilitation held there.
+     * Without any membership (a role given directly by an administrator), the habilitation applies.
+     */
+    private function membershipWithdrawn(Account $actor, StructureId $structureId): bool
+    {
+        $membership = $this->memberships->find($actor->id(), $structureId);
+
+        return null !== $membership && !$membership->isActive();
     }
 
     /**
@@ -173,6 +193,13 @@ final readonly class AccessControl
      */
     public function readableStructures(Account $actor): array
     {
-        return array_map(static fn ($habilitation): StructureId => $habilitation->structureId(), $this->habilitations->ofAccount($actor->id()));
+        $structures = [];
+        foreach ($this->habilitations->ofAccount($actor->id()) as $habilitation) {
+            if (!$this->membershipWithdrawn($actor, $habilitation->structureId())) {
+                $structures[] = $habilitation->structureId();
+            }
+        }
+
+        return $structures;
     }
 }
