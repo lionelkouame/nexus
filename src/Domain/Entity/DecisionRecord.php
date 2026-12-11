@@ -75,6 +75,15 @@ final class DecisionRecord
         return new self($id, DecisionKind::HabilitationRevoked, $accountId, $structureId, self::value($role->value), null, $decidedBy, $now);
     }
 
+    /**
+     * A step of an exceptional access (request, approval, rejection, early revocation), kept in the
+     * history of its beneficiary and of the structure; the value tells the role and the duration.
+     */
+    public static function exceptionalAccess(DecisionRecordId $id, DecisionKind $kind, ExceptionalAccess $access, AccountId $decidedBy, \DateTimeImmutable $now): self
+    {
+        return new self($id, $kind, $access->beneficiaryId(), $access->structureId(), null, self::value(\sprintf('%s, %d h', $access->role()->value, $access->hours())), $decidedBy, $now);
+    }
+
     public function id(): DecisionRecordId
     {
         return $this->id;

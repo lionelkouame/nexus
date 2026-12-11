@@ -52,6 +52,7 @@ services:
     App\Domain\Port\Repository\ContributionRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineContributionRepository'
     App\Domain\Port\Repository\DecisionRecordRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineDecisionRecordRepository'
     App\Domain\Port\Repository\ArticleDecisionRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineArticleDecisionRepository'
+    App\Domain\Port\Repository\ExceptionalAccessRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExceptionalAccessRepository'
     App\Domain\Port\Repository\ExerciseRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExerciseRepository'
     App\Domain\Port\Repository\HabilitationRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineHabilitationRepository'
     App\Domain\Port\Repository\KnowledgeArticleRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineKnowledgeArticleRepository'

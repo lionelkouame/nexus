@@ -154,6 +154,10 @@ decision:
         habilitation_revoked: Role withdrawn
         sessions_revoked: Sessions closed
         second_factor_reset: Two-factor authentication reset
+        exceptional_access_requested: Exceptional access requested
+        exceptional_access_approved: Exceptional access approved
+        exceptional_access_rejected: Exceptional access rejected
+        exceptional_access_revoked: Exceptional access revoked
 habilitation:
     role: Role
     since: Since
@@ -695,3 +699,32 @@ second_factor:
         title: Two-step verification
         help: Enter the code shown by your authenticator application, or a recovery code.
         submit: Verify
+exceptional_access:
+    title: Exceptional accesses
+    intro: Administering the platform gives no right on the content of a structure. An exceptional access is obtained on a justified request, approved beforehand by another platform administrator; it is valid for one structure and one role, at most 24 hours, ends by itself and every use is traced. An active two-factor authentication is required.
+    ask: Ask for an access
+    structure: Structure
+    role: Role
+    justification: Justification
+    hours: Duration (hours, at most 24)
+    submit: Ask for the access
+    list: Requests and accesses
+    none: No exceptional access.
+    beneficiary: Beneficiary
+    state: State
+    uses: Accesses made
+    approve: Approve
+    reject: Reject
+    revoke: End it
+    decided_by: "Decided by %name%"
+    until: "Until %date%"
+    requested: The exceptional access request is recorded; another administrator must approve it.
+    approved: The exceptional access is approved.
+    rejected: The exceptional access request is rejected.
+    revoked: The exceptional access has ended.
+    status:
+        requested: Waiting for approval
+        approved: In force
+        rejected: Rejected
+        revoked: Revoked
+        expired: Expired

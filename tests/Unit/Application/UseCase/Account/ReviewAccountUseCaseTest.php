@@ -101,6 +101,6 @@ final class ReviewAccountUseCaseTest extends TestCase
         $ids = $this->createStub(IdGeneratorInterface::class);
         $ids->method('generate')->willReturn('decision');
 
-        return new ReviewAccountUseCase($accounts, new AccessControl($accounts, $this->createStub(\App\Domain\Port\Repository\HabilitationRepositoryInterface::class)), $workflow, $clock, $events, $decisions, $transaction, $ids);
+        return new ReviewAccountUseCase($accounts, new AccessControl($accounts, $this->createStub(\App\Domain\Port\Repository\HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()), $workflow, $clock, $events, $decisions, $transaction, $ids);
     }
 }

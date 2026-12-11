@@ -33,7 +33,7 @@ final class AccessControlTest extends TestCase
             ? new Habilitation(HabilitationId::make('h'), $account, $structure, HabilitationRole::Coordinator, $account, new \DateTimeImmutable())
             : null);
         $habilitations->method('ofAccount')->willReturn([new Habilitation(HabilitationId::make('h'), $coordinator->id(), $france, HabilitationRole::Coordinator, $coordinator->id(), new \DateTimeImmutable())]);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations);
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
 
         self::assertTrue($accessControl->has($coordinator, $france, HabilitationRole::Member));
         self::assertTrue($accessControl->has($coordinator, $france, HabilitationRole::Coordinator));
@@ -50,7 +50,7 @@ final class AccessControlTest extends TestCase
         $admin = Account::platformAdministrator(AccountId::make('admin'), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), new \DateTimeImmutable());
         $habilitations = $this->createStub(HabilitationRepositoryInterface::class);
         $habilitations->method('ofAccount')->willReturn([]);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations);
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
         $any = StructureId::make('any');
 
         self::assertTrue($accessControl->hasAdministrativeRight($admin, $any, HabilitationRole::Admin));
@@ -72,7 +72,7 @@ final class AccessControlTest extends TestCase
         $habilitations->method('find')->willReturnCallback(static fn (AccountId $account, StructureId $structure): ?Habilitation => $structure->equals($france)
             ? new Habilitation(HabilitationId::make('h'), $account, $structure, HabilitationRole::Coordinator, $account, new \DateTimeImmutable())
             : null);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations);
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
 
         self::assertTrue($accessControl->hasAdministrativeRight($coordinator, $france, HabilitationRole::Coordinator));
         self::assertFalse($accessControl->hasAdministrativeRight($coordinator, $france, HabilitationRole::Admin));
@@ -85,7 +85,7 @@ final class AccessControlTest extends TestCase
         $habilitations->method('ofAccount')->willReturnCallback(static fn (AccountId $account): array => 'member' === $account->value()
             ? [new Habilitation(HabilitationId::make('h'), $account, StructureId::make('fr'), HabilitationRole::Member, $account, new \DateTimeImmutable())]
             : []);
-        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations);
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...\App\Tests\Support\NoExceptionalAccess::dependencies());
 
         self::assertTrue($accessControl->isNetworkMember(self::account('member')));
         self::assertFalse($accessControl->isNetworkMember(self::account('visitor')));
@@ -98,7 +98,7 @@ final class AccessControlTest extends TestCase
         $accounts->method('get')->willReturn($pending);
 
         $this->expectException(ActionNotAllowedException::class);
-        (new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class)))->actor('p');
+        (new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()))->actor('p');
     }
 
     private static function account(string $id): Account

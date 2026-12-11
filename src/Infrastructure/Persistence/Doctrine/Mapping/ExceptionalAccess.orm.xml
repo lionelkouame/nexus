@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\ExceptionalAccess" table="exceptional_accesses">
+        <indexes>
+            <index name="idx_exceptional_accesses_beneficiary" columns="beneficiary_id,structure_id,status"/>
+        </indexes>
+        <id name="id" type="exceptional_access_id" column="id"/>
+        <field name="beneficiaryId" type="account_id"/>
+        <field name="structureId" type="structure_id"/>
+        <field name="role" type="string" length="20" enum-type="App\Domain\ValueObject\Habilitation\HabilitationRole"/>
+        <field name="justification" type="text_value"/>
+        <field name="hours" type="smallint"/>
+        <field name="requestedAt" type="datetime_immutable"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\ExceptionalAccess\ExceptionalAccessStatus"/>
+        <field name="decidedBy" type="account_id" nullable="true"/>
+        <field name="decidedAt" type="datetime_immutable" nullable="true"/>
+        <field name="endsAt" type="datetime_immutable" nullable="true"/>
+        <field name="revokedBy" type="account_id" nullable="true"/>
+        <field name="revokedAt" type="datetime_immutable" nullable="true"/>
+        <field name="lastUsedAt" type="datetime_immutable" nullable="true"/>
+    </entity>
+</doctrine-mapping>

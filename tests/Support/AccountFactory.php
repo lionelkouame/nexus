@@ -11,6 +11,8 @@ use App\Application\UseCase\Account\RegisterAccount\RegisterAccountUseCase;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Account\AccountStatus;
+use App\Domain\ValueObject\Account\RecoveryCodes;
+use App\Domain\ValueObject\Account\TotpSecret;
 use App\Domain\ValueObject\Shared\EmailAddress;
 use App\Infrastructure\Security\Symfony\SecurityUser;
 
@@ -44,6 +46,17 @@ final readonly class AccountFactory
         }
 
         return $id;
+    }
+
+    /**
+     * Gives the account an active second factor, as if confirmed in an authenticator application.
+     */
+    public function withSecondFactor(string $email): void
+    {
+        $account = $this->accounts->findByEmail(new EmailAddress($email)) ?? throw new \LogicException('Unknown account.');
+        $account->proposeSecondFactor(new TotpSecret('JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP'));
+        $account->activateSecondFactor(1, RecoveryCodes::fromPlainCodes(['AAAAA-BBBBB']));
+        $this->accounts->save($account);
     }
 
     public function securityUser(string $email): SecurityUser

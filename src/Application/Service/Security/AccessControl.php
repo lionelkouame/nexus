@@ -8,8 +8,13 @@ use App\Domain\Entity\Account;
 use App\Domain\Exception\Account\AccountNotFoundException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Exception\Security\ActionNotAllowedException;
+use App\Domain\Entity\ExceptionalAccessUse;
+use App\Domain\Port\Clock\ClockInterface;
+use App\Domain\Port\Identity\IdGeneratorInterface;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
+use App\Domain\Port\Repository\ExceptionalAccessRepositoryInterface;
 use App\Domain\Port\Repository\HabilitationRepositoryInterface;
+use App\Domain\ValueObject\ExceptionalAccess\ExceptionalAccessUseId;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Habilitation\HabilitationRole;
 use App\Domain\ValueObject\Structure\StructureId;
@@ -22,13 +27,17 @@ use App\Domain\ValueObject\Structure\StructureId;
  * content) come only from the actor's habilitation (member < coordinator < admin). Administering
  * the platform grants no automatic right on that content: a platform administrator keeps only the
  * administrative rights (habilitations, decision history, AI usage) through the
- * "administrative" methods below.
+ * "administrative" methods below. Reaching the content without a habilitation takes an
+ * exceptional access (issue #100).
  */
 final readonly class AccessControl
 {
     public function __construct(
         private AccountRepositoryInterface $accounts,
         private HabilitationRepositoryInterface $habilitations,
+        private ExceptionalAccessRepositoryInterface $exceptionalAccesses,
+        private ClockInterface $clock,
+        private IdGeneratorInterface $idGenerator,
     ) {}
 
     /**
@@ -72,11 +81,31 @@ final readonly class AccessControl
     }
 
     /**
-     * The actor's role in the structure, from their habilitation only; null when they have none.
+     * The actor's role in the structure: from their habilitation, otherwise from an exceptional
+     * access in force (approved by another administrator, limited in time), whose use is traced.
+     * Null when they have neither.
      */
     public function roleIn(Account $actor, StructureId $structureId): ?HabilitationRole
     {
-        return $this->habilitations->find($actor->id(), $structureId)?->role();
+        $role = $this->habilitations->find($actor->id(), $structureId)?->role();
+        if (null !== $role) {
+            return $role;
+        }
+        $now = $this->clock->now();
+        $access = $this->exceptionalAccesses->activeFor($actor->id(), $structureId, $now);
+        if (null === $access) {
+            return null;
+        }
+        if ($access->recordUse($now)) {
+            $this->exceptionalAccesses->save($access);
+            try {
+                $this->exceptionalAccesses->addUse(new ExceptionalAccessUse(ExceptionalAccessUseId::make($this->idGenerator->generate()), $access->id(), $now));
+            } catch (InvalidValueException $exception) {
+                throw new \LogicException('A generated identifier is valid.', 0, $exception);
+            }
+        }
+
+        return $access->role();
     }
 
     public function has(Account $actor, StructureId $structureId, HabilitationRole $role): bool

@@ -18,6 +18,16 @@ final class ActionNotAllowedException extends ForbiddenException
         return new self('An inactive account cannot perform this action.');
     }
 
+    public static function ownExceptionalAccess(): self
+    {
+        return new self('An exceptional access is approved by another platform administrator than the person who asked for it.');
+    }
+
+    public static function secondFactorRequired(): self
+    {
+        return new self('This sensitive action requires an active two-factor authentication.');
+    }
+
     public static function ownSecondFactor(): self
     {
         return new self('An administrator does not reset their own second factor: deactivate it from your space with a valid code.');

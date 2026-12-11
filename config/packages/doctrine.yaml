@@ -23,6 +23,8 @@ doctrine:
             password_hash: App\Infrastructure\Persistence\Doctrine\Type\PasswordHashType
             # Habilitation
             habilitation_id: App\Infrastructure\Persistence\Doctrine\Type\HabilitationIdType
+            exceptional_access_id: App\Infrastructure\Persistence\Doctrine\Type\ExceptionalAccessIdType
+            exceptional_access_use_id: App\Infrastructure\Persistence\Doctrine\Type\ExceptionalAccessUseIdType
             skill_id: App\Infrastructure\Persistence\Doctrine\Type\SkillIdType
             member_skill_id: App\Infrastructure\Persistence\Doctrine\Type\MemberSkillIdType
             slug: App\Infrastructure\Persistence\Doctrine\Type\SlugType

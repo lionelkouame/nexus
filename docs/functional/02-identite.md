@@ -42,10 +42,22 @@
   cette structure, dont l'attribution est tracée dans l'historique des décisions.
 - **Personne ne s'attribue un accès.** Ni un administrateur de structure ni un administrateur de la
   plateforme ne peut attribuer ou modifier sa propre habilitation (403) : un autre administrateur
-  doit le faire. L'accès exceptionnel complet (demande justifiée, approbation préalable par une
-  personne compétente distincte, périmètre précis, 24 heures au plus, retrait automatique,
-  révocation anticipée, renouvellement par une nouvelle autorisation) relève de l'étape 5 du
-  LOT 01 ; il ne concerne pas les habilitations métier ordinaires.
+  doit le faire.
+- **Accès exceptionnel** (`/fr/admin/acces-exceptionnels`, `/api/v1/exceptional-accesses`,
+  LOT 01 étape 5). Un administrateur de la plateforme qui doit consulter le contenu d'une structure
+  sans y être habilité le demande avec une **justification** (20 caractères au moins), pour **une
+  structure** et **un rôle** (membre ou coordinateur, jamais administrateur de la structure),
+  pour **1 à 24 heures**. Rien ne s'ouvre avant l'**approbation préalable par un autre
+  administrateur de la plateforme** (personne ne décide de sa propre demande, 403). Demandeur et
+  approbateur doivent avoir la **double authentification** active (403 sinon). L'accès commence à
+  l'approbation, **prend fin de lui-même** à l'heure prévue (« Expiré »), peut être **révoqué
+  plus tôt** par son bénéficiaire ou un administrateur de la plateforme, et se **renouvelle par une
+  nouvelle demande**. Chaque usage (lecture ou action sur le contenu de la structure) est **tracé**
+  — les usages à moins d'une minute d'intervalle comptent pour un — et chaque étape (demande,
+  approbation, refus, révocation) figure dans l'historique des décisions du bénéficiaire et de la
+  structure. Choix provisoire, en attente de l'ADESS : la « personne compétente distincte » est un
+  autre administrateur de la plateforme. Les habilitations métier ordinaires ne sont pas
+  concernées.
 
 ## Compétences
 

@@ -154,6 +154,10 @@ decision:
         habilitation_revoked: Rôle retiré
         sessions_revoked: Sessions fermées
         second_factor_reset: Double authentification réinitialisée
+        exceptional_access_requested: Accès exceptionnel demandé
+        exceptional_access_approved: Accès exceptionnel approuvé
+        exceptional_access_rejected: Accès exceptionnel refusé
+        exceptional_access_revoked: Accès exceptionnel révoqué
 habilitation:
     role: Rôle
     since: Depuis le
@@ -695,3 +699,32 @@ second_factor:
         title: Vérification en deux étapes
         help: Entrez le code affiché par votre application d'authentification, ou un code de secours.
         submit: Vérifier
+exceptional_access:
+    title: Accès exceptionnels
+    intro: Administrer la plateforme ne donne aucun droit sur le contenu d'une structure. Un accès exceptionnel s'obtient sur demande justifiée, approuvée au préalable par un autre administrateur de la plateforme ; il vaut pour une structure et un rôle, au plus 24 heures, prend fin de lui-même et chaque usage est tracé. Il faut une double authentification active.
+    ask: Demander un accès
+    structure: Structure
+    role: Rôle
+    justification: Justification
+    hours: Durée (heures, 24 au plus)
+    submit: Demander l'accès
+    list: Demandes et accès
+    none: Aucun accès exceptionnel.
+    beneficiary: Bénéficiaire
+    state: État
+    uses: Accès effectués
+    approve: Approuver
+    reject: Refuser
+    revoke: Mettre fin
+    decided_by: "Décidé par %name%"
+    until: "Jusqu'au %date%"
+    requested: La demande d'accès exceptionnel est enregistrée ; un autre administrateur doit l'approuver.
+    approved: L'accès exceptionnel est approuvé.
+    rejected: La demande d'accès exceptionnel est refusée.
+    revoked: L'accès exceptionnel a pris fin.
+    status:
+        requested: En attente d'approbation
+        approved: En vigueur
+        rejected: Refusé
+        revoked: Révoqué
+        expired: Expiré

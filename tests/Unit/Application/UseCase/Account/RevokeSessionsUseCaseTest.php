@@ -98,6 +98,6 @@ final class RevokeSessionsUseCaseTest extends TestCase
         $ids = $this->createStub(IdGeneratorInterface::class);
         $ids->method('generate')->willReturn('decision');
 
-        return new RevokeSessionsUseCase($accounts, new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class)), $decisions, $transaction, $ids, $clock);
+        return new RevokeSessionsUseCase($accounts, new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...\App\Tests\Support\NoExceptionalAccess::dependencies()), $decisions, $transaction, $ids, $clock);
     }
 }

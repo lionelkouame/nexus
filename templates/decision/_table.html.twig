@@ -24,7 +24,8 @@
                     {% set prefix = decision.kind starts with 'account_' ? 'account.status.' : 'habilitation.roles.' %}
                     {% if decision.previousValue %}{{ (prefix ~ decision.previousValue)|trans }}{% endif %}
                     {% if decision.previousValue and decision.newValue %} → {% endif %}
-                    {% if decision.newValue %}{{ (prefix ~ decision.newValue)|trans }}{% endif %}
+                    {% if decision.newValue and decision.kind starts with 'exceptional_access_' %}{% set parts = decision.newValue|split(', ') %}{{ ('habilitation.roles.' ~ parts[0])|trans }}, {{ parts[1] ?? '' }}
+                    {% elseif decision.newValue %}{{ (prefix ~ decision.newValue)|trans }}{% endif %}
                 </td>
                 <td>{{ decision.decidedByName }}</td>
             </tr>

@@ -7,7 +7,7 @@ namespace App\Domain\ValueObject\Decision;
 use App\Domain\Exception\InvalidValueException;
 
 /**
- * What a human decided about an account, a membership or a habilitation.
+ * What a human decided about an account, a membership, a habilitation or an exceptional access.
  */
 enum DecisionKind: string
 {
@@ -22,6 +22,10 @@ enum DecisionKind: string
     case HabilitationGranted = 'habilitation_granted';
     case HabilitationChanged = 'habilitation_changed';
     case HabilitationRevoked = 'habilitation_revoked';
+    case ExceptionalAccessRequested = 'exceptional_access_requested';
+    case ExceptionalAccessApproved = 'exceptional_access_approved';
+    case ExceptionalAccessRejected = 'exceptional_access_rejected';
+    case ExceptionalAccessRevoked = 'exceptional_access_revoked';
 
     /**
      * @throws InvalidValueException

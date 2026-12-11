@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\ExceptionalAccessUse" table="exceptional_access_uses">
+        <indexes>
+            <index name="idx_exceptional_access_uses_access" columns="access_id,used_at"/>
+        </indexes>
+        <id name="id" type="exceptional_access_use_id" column="id"/>
+        <field name="accessId" type="exceptional_access_id"/>
+        <field name="usedAt" type="datetime_immutable"/>
+    </entity>
+</doctrine-mapping>

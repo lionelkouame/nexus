@@ -11,7 +11,7 @@
         <a class="stat" href="{{ path('structure_list') }}"><strong>{{ dashboard.nationalAssociations }}</strong> {{ 'admin.dashboard.national'|trans }}</a>
         <div class="stat"><strong>{{ dashboard.skills }}</strong> {{ 'admin.dashboard.skills'|trans }}</div>
     </div>
-    <p><a href="{{ path('admin_themes') }}">{{ 'theme.title'|trans }}</a></p>
+    <p><a href="{{ path('admin_themes') }}">{{ 'theme.title'|trans }}</a> · <a href="{{ path('admin_exceptional_accesses') }}">{{ 'exceptional_access.title'|trans }}</a></p>
 
     <h2>{{ 'admin.accounts.title'|trans }}</h2>
     <twig:AccountSearch />
