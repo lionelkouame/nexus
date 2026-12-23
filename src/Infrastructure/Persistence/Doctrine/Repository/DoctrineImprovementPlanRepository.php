@@ -7,6 +7,7 @@ namespace App\Infrastructure\Persistence\Doctrine\Repository;
 use App\Domain\Entity\ActionProof;
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
+use App\Domain\Entity\PlanReexamination;
 use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\Improvement\PlanActionNotFoundException;
@@ -82,6 +83,22 @@ final readonly class DoctrineImprovementPlanRepository implements ImprovementPla
     public function reviewsOf(OrganisationId $organisationId): array
     {
         return $this->entityManager->getRepository(PlanReview::class)->findBy(['organisationId' => $organisationId], ['createdAt' => 'ASC', 'id' => 'ASC']);
+    }
+
+    public function addReexamination(PlanReexamination $reexamination): void
+    {
+        $this->entityManager->persist($reexamination);
+        $this->entityManager->flush();
+    }
+
+    public function reexaminationsOf(PlanSuggestionId $suggestionId): array
+    {
+        return $this->entityManager->getRepository(PlanReexamination::class)->findBy(['suggestionId' => $suggestionId], ['decidedAt' => 'ASC', 'id' => 'ASC']);
+    }
+
+    public function findActionOf(PlanSuggestionId $suggestionId): ?PlanAction
+    {
+        return $this->entityManager->getRepository(PlanAction::class)->findOneBy(['suggestionId' => $suggestionId]);
     }
 
     public function addEvent(PlanEvent $event): void

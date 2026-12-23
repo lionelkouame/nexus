@@ -118,3 +118,72 @@ Fonctionnalité: Plan d'amélioration d'une organisation
     Quand je visite la page "/fr/mon-espace/notifications"
     Alors je vois "0 notification(s) non lue(s)"
     Et je vois "sans objet"
+
+  Scénario: Une référence modifiée est à réexaminer, et seule l'organisation décide de la suite
+    Étant donné les comptes suivants existent :
+      | email            | nom               | statut |
+      | chloe@adess.test | Chloé Coordination | actif  |
+    Et les habilitations suivantes existent :
+      | email            | structure | rôle          |
+      | chloe@adess.test | ADESS-FR  | coordinateur  |
+    Et je suis connecté en tant que "chloe@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/structures/{structure_ADESS_FR}/watched-sources" avec le corps :
+      """
+      {"name": "Source fictive", "publisher": "Organisme fictif", "address": "https://source.example/", "territory": "France", "frequency": "monthly"}
+      """
+    Et je mémorise "id" sous "source"
+    Étant donné je suis connecté en tant que "marc@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/watched-sources/{source}/decision" avec le corps :
+      """
+      {"decision": "authorise"}
+      """
+    Étant donné je suis connecté en tant que "chloe@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/watched-sources/{source}/changes" avec le corps :
+      """
+      {"nature": "publication", "reference": "SIM-REF-01 v1", "summary": "Première version fictive"}
+      """
+    Et je mémorise "changes.0.id" sous "version_1"
+    Étant donné je suis connecté en tant que "marc@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/source-changes/{version_1}/decision" avec le corps :
+      """
+      {"decision": "validate"}
+      """
+    Et j'envoie une requête "POST" sur "/api/v1/source-changes/{version_1}/decision" avec le corps :
+      """
+      {"decision": "activate"}
+      """
+    Étant donné je suis connecté en tant que "olga@adess.test"
+    Quand je visite la page "{plan}"
+    Et je remplis "Intitulé" avec "Plan de continuité"
+    Et je remplis "Contenu de la suggestion" avec "Suggestion fictive."
+    Et je sélectionne "SIM-REF-01 v1 · Source fictive" dans "Référence active de l'association"
+    Et je soumets le formulaire avec le bouton "Ajouter au plan"
+    Alors je vois "SIM-REF-01 v1"
+    Et je ne vois pas "À réexaminer"
+    Étant donné je suis connecté en tant que "chloe@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/watched-sources/{source}/changes" avec le corps :
+      """
+      {"nature": "modification", "reference": "SIM-REF-01 v2", "summary": "Seconde version fictive"}
+      """
+    Et je mémorise "changes.0.id" sous "version_2"
+    Étant donné je suis connecté en tant que "olga@adess.test"
+    Quand je visite la page "{plan}"
+    Alors je vois "À réexaminer"
+    Et je vois "Contenu non validé"
+    Et je ne vois pas "Seconde version fictive"
+    Étant donné je suis connecté en tant que "marc@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/source-changes/{version_2}/decision" avec le corps :
+      """
+      {"decision": "validate"}
+      """
+    Et j'envoie une requête "POST" sur "/api/v1/source-changes/{version_2}/decision" avec le corps :
+      """
+      {"decision": "activate"}
+      """
+    Étant donné je suis connecté en tant que "olga@adess.test"
+    Quand je visite la page "{plan}"
+    Alors je vois "Seconde version fictive"
+    Quand je remplis "Motif de la décision sur l'évolution 1.1" avec "La nouvelle version nous concerne"
+    Et je soumets le formulaire avec le bouton "Remplacer la suggestion (évolution 1.1)"
+    Alors je vois "Une nouvelle suggestion remplace l'ancienne ; elle reste à décider."
+    Et je vois "Suggestion 2"

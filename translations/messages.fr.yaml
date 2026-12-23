@@ -1152,6 +1152,36 @@ improvement:
         postpone: "Reporter la suggestion %number%"
         refuse: "Refuser la suggestion %number%"
         withdraw: "Retirer la suggestion %number%"
+    to_reexamine: À réexaminer
+    evolution_title: "Évolution %number%"
+    evolution_kind:
+        signal: évolution signalée, non confirmée
+        replaced: nouvelle version en vigueur dans l'association
+        repealed: abrogation confirmée
+        no_longer_valid: validité non établie
+    evolution_note:
+        signal: "Rien n'est confirmé : son contenu reste à valider ou son usage à autoriser."
+        replaced: "La référence a été remplacée. À vous de juger si cela concerne votre organisation."
+        repealed: "La référence est abrogée. À vous de juger ce que cela change pour votre organisation."
+        no_longer_valid: "L'association ne peut plus établir que cette référence est valable."
+    evolution_source: Source et territoire
+    source_unreachable: "source inaccessible au dernier contrôle"
+    evolution_before: Référence de la suggestion
+    evolution_after: Référence nouvelle
+    content_not_validated: Contenu non validé
+    evolution_decision: Votre décision
+    evolution_outcome:
+        keep: Aucun changement
+        postpone: Reportée
+        reopen: Action rouverte
+        replace: Remplacée par une nouvelle suggestion
+    evolution_reason: "Motif de la décision sur l'évolution %number%"
+    evolution_review_on: "Date de réexamen de l'évolution %number% (pour un report)"
+    reexamine:
+        keep: "Ne rien changer (évolution %number%)"
+        postpone: "Reporter l'examen de l'évolution %number%"
+        reopen: "Rouvrir l'action liée à l'évolution %number%"
+        replace: "Remplacer la suggestion (évolution %number%)"
     reviews: Révisions
     reviews_rule: "Les documents, exercices et RETEX que l'organisation a décidé de revoir. Une révision en retard n'a aucun autre effet qu'une relance."
     review_number: "Révision %number%"
@@ -1183,6 +1213,8 @@ improvement:
         due_early: échéance à venir
         due_near: échéance proche
         overdue: échéance dépassée
+        evolution_signal: évolution signalée
+        evolution_confirmed: évolution confirmée
     note: Noter une suggestion
     note_submit: Ajouter au plan
     send: Envoyer une suggestion
@@ -1204,6 +1236,10 @@ improvement:
         reschedule: "L'échéance est reportée."
         reassign: "L'action est réaffectée."
         add_proof: Le justificatif est ajouté.
+        reexamine_keep: "La décision est enregistrée : rien ne change."
+        reexamine_postpone: "L'examen de l'évolution est reporté."
+        reexamine_reopen: "L'action est rouverte ; ses justificatifs sont conservés."
+        reexamine_replace: "Une nouvelle suggestion remplace l'ancienne ; elle reste à décider."
         schedule_review: La révision est programmée.
         record_review: Le résultat de la révision est enregistré.
     history: Historique
@@ -1222,6 +1258,7 @@ improvement:
         action_reopened: Action rouverte
         action_rescheduled: Échéance reportée
         action_reassigned: Responsable changé
+        suggestion_reexamined: Évolution de la référence examinée
         review_scheduled: Révision programmée
         review_recorded: Révision enregistrée
 concurrency:

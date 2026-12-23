@@ -10,14 +10,19 @@ use App\Application\UseCase\Improvement\DecidePlanSuggestion\DecidePlanSuggestio
 use App\Application\UseCase\Improvement\DecidePlanSuggestion\DecidePlanSuggestionUseCase;
 use App\Application\UseCase\Improvement\RecordPlanReview\RecordPlanReviewRequest;
 use App\Application\UseCase\Improvement\RecordPlanReview\RecordPlanReviewUseCase;
+use App\Application\UseCase\Improvement\ReexamineSuggestion\ReexamineSuggestionRequest;
+use App\Application\UseCase\Improvement\ReexamineSuggestion\ReexamineSuggestionUseCase;
 use App\Application\UseCase\Improvement\SchedulePlanReview\SchedulePlanReviewRequest;
 use App\Application\UseCase\Improvement\SchedulePlanReview\SchedulePlanReviewUseCase;
 use App\Domain\Entity\Notification;
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanSuggestion;
+use App\Domain\Entity\SourceChange;
+use App\Domain\Entity\WatchedSource;
 use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
 use App\Domain\Port\Repository\NotificationRepositoryInterface;
 use App\Domain\Port\Repository\OrganisationRepositoryInterface;
+use App\Domain\Port\Repository\WatchedSourceRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Improvement\PlanActionId;
 use App\Domain\ValueObject\Improvement\PlanSuggestionId;
@@ -32,6 +37,12 @@ use App\Domain\ValueObject\Organisation\OrganisationId;
 use App\Domain\ValueObject\Shared\Day;
 use App\Domain\ValueObject\Shared\Label;
 use App\Domain\ValueObject\Shared\Text;
+use App\Domain\ValueObject\Watch\ChangeDates;
+use App\Domain\ValueObject\Watch\ChangeNature;
+use App\Domain\ValueObject\Watch\CheckFrequency;
+use App\Domain\ValueObject\Watch\SourceAddress;
+use App\Domain\ValueObject\Watch\SourceChangeId;
+use App\Domain\ValueObject\Watch\WatchedSourceId;
 use App\Tests\Api\DatabaseResetTrait;
 use App\Tests\Support\AccountFactory;
 use App\Tests\Support\OrganisationFactory;
@@ -136,6 +147,35 @@ final class PlanRemindersTest extends KernelTestCase
         self::assertSame(['due_early', 'due_near', 'overdue'], array_column($recorded->reminders, 'step'));
         self::assertSame([true, true, true], array_column($recorded->reminders, 'settled'));
         self::assertSame([0, 0], [$this->remindOn(60), \count($this->unread($this->olga))]);
+    }
+
+    public function testAnEvolutionOfTheReferenceIsReportedThenConfirmed(): void
+    {
+        $sources = $this->service(WatchedSourceRepositoryInterface::class);
+        $france = $this->service(OrganisationRepositoryInterface::class)->get(OrganisationId::make($this->alpha))->structureId();
+        $source = new WatchedSource(WatchedSourceId::make(Uuid::v7()->toRfc4122()), $france, new Label('Source fictive'), new Label('Organisme fictif'), new SourceAddress('https://source.example/'), new Label('France'), CheckFrequency::Monthly, AccountId::make($this->olga), new \DateTimeImmutable());
+        $sources->save($source);
+        [$first, $second] = array_map(fn (int $number): SourceChange => new SourceChange(SourceChangeId::make(Uuid::v7()->toRfc4122()), $source->id(), $number, ChangeNature::Publication, new Label('SIM-REF-01 v'.$number), new Text('Fictif'), null, new ChangeDates(), AccountId::make($this->olga), new \DateTimeImmutable(self::day(0).' 10:00')), [1, 2]);
+        $first->validate();
+        $first->activate(new \DateTimeImmutable());
+        $sources->saveChange($first);
+        $id = PlanSuggestionId::make(Uuid::v7()->toRfc4122());
+        $suggestion = new PlanSuggestion($id, OrganisationId::make($this->alpha), SuggestionOrigin::Organisation, new Label('Continuité'), new Text('Fictif'), new SuggestionBasis(SuggestionNature::VoluntaryOrientation, SuggestionFinding::Missing, $first->reference(), sourceChangeId: $first->id()), AccountId::make($this->olga), new \DateTimeImmutable(self::day(0).' 10:00'));
+        $suggestion->postpone(new Text('Fictif'), new Day(self::day(200)), new \DateTimeImmutable());
+        $this->plans()->saveSuggestion($suggestion);
+
+        self::assertSame(0, $this->remindOn(0));
+        $sources->saveChange($second);
+        self::assertSame([1, 0], [$this->remindOn(1), $this->remindOn(2)]);
+        $second->validate();
+        $second->activate(new \DateTimeImmutable());
+        $first->replace();
+        $sources->saveChange($first);
+        $sources->saveChange($second);
+        self::assertSame([1, 0], [$this->remindOn(3), $this->remindOn(4)]);
+        $this->service(ReexamineSuggestionUseCase::class)->execute(new ReexamineSuggestionRequest($this->olga, $id->value(), $second->id()->value(), 'replaced', 'postpone', 'Fictif', self::day(20)));
+        self::assertSame([], $this->unread($this->olga));
+        self::assertSame([0, 1, 0], [$this->remindOn(19), $this->remindOn(20), $this->remindOn(21)]);
     }
 
     private function remindOn(int $day): int

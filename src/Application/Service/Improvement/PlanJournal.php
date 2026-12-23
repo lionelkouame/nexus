@@ -7,6 +7,7 @@ namespace App\Application\Service\Improvement;
 use App\Domain\Entity\ActionProof;
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
+use App\Domain\Entity\PlanReexamination;
 use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\InvalidValueException;
@@ -54,6 +55,24 @@ final readonly class PlanJournal
                 $this->plans->addProof($proof);
             }
             $this->event($action->organisationId(), $action->id()->value(), $kind, $note, $actorId, $now);
+        });
+    }
+
+    /**
+     * A decision after a reference evolved, with what it changes: the action, the former suggestion
+     * and the new one that takes its place.
+     *
+     * @param list<array{PlanAction|PlanSuggestion, PlanEventKind}> $changed
+     */
+    public function reexamination(PlanReexamination $reexamination, array $changed): void
+    {
+        $this->transaction->run(function () use ($reexamination, $changed): void {
+            $this->plans->addReexamination($reexamination);
+            $this->event($reexamination->organisationId(), $reexamination->suggestionId()->value(), PlanEventKind::SuggestionReexamined, $reexamination->reason(), $reexamination->decidedBy(), $reexamination->decidedAt());
+            foreach ($changed as [$subject, $kind]) {
+                $subject instanceof PlanAction ? $this->plans->saveAction($subject) : $this->plans->saveSuggestion($subject);
+                $this->event($subject->organisationId(), $subject->id()->value(), $kind, $reexamination->reason(), $reexamination->decidedBy(), $reexamination->decidedAt());
+            }
         });
     }
 

@@ -68,6 +68,26 @@ final class InvalidPlanException extends InvalidDataException
         return new self('The next review cannot be in the past.');
     }
 
+    public static function unknownEvolution(): self
+    {
+        return new self('This evolution of the reference is not to be examined for this suggestion.');
+    }
+
+    public static function unconfirmedEvolution(): self
+    {
+        return new self('This evolution is not confirmed: keep the action as it is or decide later.');
+    }
+
+    public static function nothingToReopen(): self
+    {
+        return new self('There is no completed action to reopen.');
+    }
+
+    public static function noReplacement(): self
+    {
+        return new self('No new reference is in use: there is nothing to replace this one with.');
+    }
+
     public static function noProof(): self
     {
         return new self('Add a proof before verifying the action.');

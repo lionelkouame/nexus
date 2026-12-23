@@ -6,7 +6,7 @@ namespace App\Domain\ReadModel\Improvement;
 
 /**
  * An action of the plan. "completion" is what is established (none, declared or verified), kept once
- * closed; "late" is deduced from the due date.
+ * closed; "late" is deduced from the due date; "toReexamine" says that the reference behind it evolved.
  */
 final readonly class PlanActionDetails
 {
@@ -32,5 +32,6 @@ final readonly class PlanActionDetails
         public array $proofs,
         public array $history,
         public array $reminders,
+        public bool $toReexamine,
     ) {}
 }

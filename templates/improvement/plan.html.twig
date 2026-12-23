@@ -13,7 +13,7 @@
         {% set pending = action.status in ['to_do', 'in_progress', 'reopened'] %}
         <article class="card">
             <h3>{{ 'improvement.action_number'|trans({'%number%': n}) }} · {{ action.title }}</h3>
-            <p><span class="badge">{{ ('improvement.action_status.' ~ action.status)|trans }}</span>{% if action.late %} <span class="badge">{{ 'improvement.late'|trans }}</span>{% endif %} {{ ('improvement.completion.' ~ action.completion)|trans }}</p>
+            <p><span class="badge">{{ ('improvement.action_status.' ~ action.status)|trans }}</span>{% if action.late %} <span class="badge">{{ 'improvement.late'|trans }}</span>{% endif %}{% if action.toReexamine %} <span class="badge">{{ 'improvement.to_reexamine'|trans }}</span>{% endif %} {{ ('improvement.completion.' ~ action.completion)|trans }}</p>
             <dl>
                 <dt>{{ 'improvement.responsible'|trans }}</dt><dd>{{ action.responsibleName }}{% if not action.responsibleHasAccess %} <span class="badge">{{ 'improvement.no_access'|trans }}</span>{% endif %}</dd>
                 <dt>{{ 'improvement.due_on'|trans }}</dt><dd>{{ action.dueOn ? action.dueOn|date('d/m/Y') : 'improvement.no_due_date'|trans }}{% if action.initialDueOn and action.initialDueOn != action.dueOn %} <span class="muted">{{ 'improvement.initial_due_on'|trans({'%date%': action.initialDueOn|date('d/m/Y')}) }}</span>{% endif %}</dd>
@@ -132,6 +132,10 @@
                     <button type="submit" name="action" value="withdraw" class="danger">{{ 'improvement.decision.withdraw'|trans({'%number%': n}) }}</button>
                     </form>
                 {% endif %}
+                {% set action = plan.actions|find(action => action.suggestionId == suggestion.id) %}
+                {% for evolution in suggestion.evolutions %}
+                    {{ include('improvement/_evolution.html.twig', {suggestion: suggestion, evolution: evolution, n: n ~ '.' ~ loop.index, completed: action and action.status in ['declared_done', 'verified', 'closed']}, with_context: false) }}
+                {% endfor %}
                 {{ include('improvement/_history.html.twig', {history: suggestion.history, reminders: suggestion.reminders}, with_context: false) }}
             </article>
         {% else %}

@@ -7,6 +7,7 @@ namespace App\Domain\Port\Repository;
 use App\Domain\Entity\ActionProof;
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
+use App\Domain\Entity\PlanReexamination;
 use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\Improvement\PlanActionNotFoundException;
@@ -64,6 +65,15 @@ interface ImprovementPlanRepositoryInterface
      * @return list<PlanReview> from the oldest
      */
     public function reviewsOf(OrganisationId $organisationId): array;
+
+    public function addReexamination(PlanReexamination $reexamination): void;
+
+    /**
+     * @return list<PlanReexamination> from the oldest
+     */
+    public function reexaminationsOf(PlanSuggestionId $suggestionId): array;
+
+    public function findActionOf(PlanSuggestionId $suggestionId): ?PlanAction;
 
     public function addEvent(PlanEvent $event): void;
 

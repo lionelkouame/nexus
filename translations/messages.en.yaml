@@ -1152,6 +1152,36 @@ improvement:
         postpone: "Postpone suggestion %number%"
         refuse: "Refuse suggestion %number%"
         withdraw: "Withdraw suggestion %number%"
+    to_reexamine: To re-examine
+    evolution_title: "Evolution %number%"
+    evolution_kind:
+        signal: change reported, not confirmed
+        replaced: new version in use in the association
+        repealed: confirmed repeal
+        no_longer_valid: validity not established
+    evolution_note:
+        signal: "Nothing is confirmed: its content is still to be validated or its use to be authorised."
+        replaced: The reference was replaced. It is for you to judge whether this concerns your organisation.
+        repealed: The reference is repealed. It is for you to judge what this changes for your organisation.
+        no_longer_valid: The association can no longer establish that this reference is valid.
+    evolution_source: Source and territory
+    source_unreachable: source unreachable at the last check
+    evolution_before: Reference of the suggestion
+    evolution_after: New reference
+    content_not_validated: Content not validated
+    evolution_decision: Your decision
+    evolution_outcome:
+        keep: No change
+        postpone: Postponed
+        reopen: Action reopened
+        replace: Replaced by a new suggestion
+    evolution_reason: "Reason for the decision on evolution %number%"
+    evolution_review_on: "Day when evolution %number% is examined again (for a postponement)"
+    reexamine:
+        keep: "Change nothing (evolution %number%)"
+        postpone: "Postpone the examination of evolution %number%"
+        reopen: "Reopen the action linked to evolution %number%"
+        replace: "Replace the suggestion (evolution %number%)"
     reviews: Reviews
     reviews_rule: The documents, exercises and exercise reviews that the organisation decided to review again. A late review has no other effect than a reminder.
     review_number: "Review %number%"
@@ -1183,6 +1213,8 @@ improvement:
         due_early: due date ahead
         due_near: due date near
         overdue: due date passed
+        evolution_signal: change reported
+        evolution_confirmed: change confirmed
     note: Note a suggestion
     note_submit: Add to the plan
     send: Send a suggestion
@@ -1204,6 +1236,10 @@ improvement:
         reschedule: The due date is postponed.
         reassign: The action is reassigned.
         add_proof: The proof is added.
+        reexamine_keep: "The decision is recorded: nothing changes."
+        reexamine_postpone: The examination of the evolution is postponed.
+        reexamine_reopen: The action is reopened; its proofs are kept.
+        reexamine_replace: A new suggestion replaces the former one; it is still to be decided.
         schedule_review: The review is planned.
         record_review: The result of the review is recorded.
     history: History
@@ -1222,6 +1258,7 @@ improvement:
         action_reopened: Action reopened
         action_rescheduled: Due date postponed
         action_reassigned: Person in charge changed
+        suggestion_reexamined: Evolution of the reference examined
         review_scheduled: Review planned
         review_recorded: Review recorded
 concurrency:

@@ -11,6 +11,7 @@ final readonly class PlanSuggestionOutput
     /**
      * @param list<PlanEventOutput> $history
      * @param list<PlanReminderOutput> $reminders
+     * @param list<PlanEvolutionOutput> $evolutions
      */
     public function __construct(
         public string $id,
@@ -32,6 +33,7 @@ final readonly class PlanSuggestionOutput
         public string $submittedAt,
         public array $history,
         public array $reminders,
+        public array $evolutions,
     ) {}
 
     public static function fromReadModel(PlanSuggestionDetails $suggestion): self
@@ -56,6 +58,7 @@ final readonly class PlanSuggestionOutput
             $suggestion->submittedAt->format(\DATE_ATOM),
             array_map(PlanEventOutput::fromReadModel(...), $suggestion->history),
             array_map(PlanReminderOutput::fromReadModel(...), $suggestion->reminders),
+            array_map(PlanEvolutionOutput::fromReadModel(...), $suggestion->evolutions),
         );
     }
 }
