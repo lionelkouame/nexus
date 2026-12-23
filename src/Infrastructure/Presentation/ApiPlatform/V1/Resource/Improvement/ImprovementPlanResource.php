@@ -16,6 +16,7 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\R
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SchedulePlanReviewProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SubmitSuggestionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\GetImprovementPlanProvider;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\GetPlanReportProvider;
 
 /**
  * The improvement plan of an organisation: a single list of suggestions, decisions and actions
@@ -97,6 +98,13 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\Ge
             output: PlanSuggestionOutput::class,
             read: false,
             processor: ReexamineSuggestionProcessor::class,
+        ),
+        new Get(
+            uriTemplate: '/organisations/{id}/plan-report',
+            openapi: new Operation(tags: self::TAGS, summary: 'The private report over a period: "from" and "to" (YYYY-MM-DD), the current month by default (representatives)'),
+            security: "is_granted('ROLE_USER')",
+            output: PlanReportOutput::class,
+            provider: GetPlanReportProvider::class,
         ),
     ],
     routePrefix: '/v1',

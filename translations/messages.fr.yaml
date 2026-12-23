@@ -1261,6 +1261,55 @@ improvement:
         suggestion_reexamined: Évolution de la référence examinée
         review_scheduled: Révision programmée
         review_recorded: Révision enregistrée
+report:
+    title: Rapport privé de progression
+    back: ← Plan d'amélioration
+    period: Période
+    generated_at: Actualisé le
+    limits_text: "Ce rapport porte sur les actions documentées dans le plan. Il ne mesure ni la conformité, ni l'efficacité, ni la résilience de l'organisation."
+    from: Du
+    to: Au
+    show: Afficher la période
+    last:
+        month: Mois dernier
+        quarter: Trimestre dernier
+        year: Année dernière
+    retained: Actions acceptées retenues
+    done_rate: Taux réalisé (déclaré ou vérifié)
+    verified_rate: Taux vérifié
+    rate: "%rate% %"
+    not_computable: Non calculable
+    late: En retard
+    late_of_open: "%late% sur %open% ouverte(s)"
+    effectiveness: Efficacité
+    not_assessed: Non évaluée par la plateforme
+    states: État des actions
+    state: État
+    at: "Au %date%"
+    progress:
+        verified: Réalisée et vérifiée
+        declared: Réalisée, déclarée seulement
+        open_on_time: Ouverte, échéance à venir
+        open_late: Ouverte, en retard
+        open_without_due_date: Ouverte, sans échéance
+        abandoned: Close sans réalisation (hors calcul)
+    postponed: "Actions ouvertes dont l'échéance a été reportée : %count%."
+    was_postponed: échéance reportée
+    actions: Actions
+    action: Action
+    responsible: Responsable
+    due_on: Échéance
+    expected_proof: Justificatif attendu
+    proofs: Justificatifs
+    decided: Pendant la période
+    nothing_decided: Aucun événement.
+    today: À ce jour
+    undecided: Suggestions à décider
+    to_reexamine: Suggestions à réexaminer
+    reviews_late: Révisions en retard
+    reviews_to_come: Révisions programmées
+    export: Exporter en CSV
+    export_rule: "L'export est réservé aux représentants. Une fois téléchargé, le fichier est sous votre responsabilité."
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

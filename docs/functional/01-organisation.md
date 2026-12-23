@@ -118,3 +118,21 @@ veille de l'association n'apprend ni quelles organisations ni quelles actions so
 - Les représentants reçoivent une relance au signalement, puis une à la confirmation.
 - Une suggestion refusée ou retirée, ou une action abandonnée, n'est plus concernée. Une source
   écrite à la main ne peut pas être suivie.
+
+### Rapport privé
+
+`/fr/organisations/{id}/espace/rapport`, pour les **représentants seulement**, à l'écran ou en CSV
+(LOT 04, § 6). La période est libre ; le dernier mois, trimestre ou année complets sont proposés.
+
+- **Taux réalisé** : actions réalisées, déclarées ou vérifiées, sur les actions acceptées retenues.
+  **Taux vérifié** : actions vérifiées, sur le même dénominateur. Sans action retenue : « non
+  calculable ».
+- Chaque action compte **une fois**, dans un seul état. Close après réalisation, elle reste
+  réalisée ; rouverte, elle ne l'est plus. Close **sans** réalisation, elle est comptée à part, hors
+  du dénominateur. Une suggestion non acceptée n'y entre jamais.
+- Échéance absente, échéance reportée et retard sont distingués.
+- L'état à une date se **recalcule depuis l'historique** : la comparaison avec la veille de la
+  période suit donc la même méthode, et un rapport passé donne toujours le même résultat.
+- Les suggestions à décider ou à réexaminer et les révisions sont données **à ce jour**.
+- Aucun score, aucun classement, aucune mesure de conformité. L'efficacité est « non évaluée ».
+- Le rapport ne part jamais tout seul : ni envoi périodique, ni partage avec l'association.
