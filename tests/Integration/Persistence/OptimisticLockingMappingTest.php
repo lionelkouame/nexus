@@ -17,6 +17,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
 {
     /** Written once, never changed: insert-only records, or replaced by a new row. */
     private const array NEVER_CHANGED = [
+        'ActionProof',
         'ActivityLogEntry',
         'AiUsage',
         'ArticleDecision',
@@ -33,6 +34,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
         'Notification',
         'OrganisationCheck',
         'OrganisationEvent',
+        'PlanEvent',
         'Project',
         'PublicationRevision',
         'Skill',
@@ -63,7 +65,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
 
         $versioned = array_filter($entityManager->getMetadataFactory()->getAllMetadata(), static fn (ClassMetadata $metadata): bool => $metadata->isVersioned);
-        self::assertCount(25, $versioned);
+        self::assertCount(27, $versioned);
         foreach ($versioned as $metadata) {
             self::assertSame('version', $metadata->versionField, $metadata->getName());
             self::assertSame('integer', $metadata->getTypeOfField('version'), $metadata->getName());

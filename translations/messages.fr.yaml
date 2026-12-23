@@ -1055,6 +1055,138 @@ organisation:
         access_refused: Accès refusé
         access_accepted: Engagements acceptés
         access_revoked: Accès retiré
+improvement:
+    title: Plan d'amélioration
+    back: ← Espace privé
+    intro: "La liste unique des suggestions, des décisions et des actions de l'organisation. Elle décide seule : un silence, un retard ou un refus n'a aucune autre conséquence. Ce plan n'établit pas une conformité."
+    unknown: Non renseigné
+    actions: Actions
+    no_action: Aucune action.
+    action_number: "Action %number%"
+    action_status:
+        to_do: À faire
+        in_progress: En cours
+        declared_done: Réalisée (déclarée)
+        verified: Vérifiée sur preuve
+        closed: Close
+        reopened: Rouverte
+    late: En retard
+    completion:
+        none: "Réalisation non établie."
+        declared: "Réalisation déclarée, non vérifiée."
+        verified: "Réalisation vérifiée sur preuve. Son efficacité n'est pas évaluée."
+    responsible: Responsable
+    no_access: "Sans accès en vigueur : à réaffecter"
+    responsible_field: "Responsable (%number%)"
+    due_on: Échéance
+    due_on_field: "Échéance de l'action, si elle est fixée (%number%)"
+    no_due_date: Aucune échéance
+    initial_due_on: "(reportée, initialement le %date%)"
+    new_due_on: "Nouvelle échéance de l'action %number%"
+    reschedule_reason: "Motif du report de l'action %number%"
+    expected_proof: Justificatif attendu
+    expected_proof_field: "Justificatif attendu (%number%)"
+    related_item: Procédure ou exercice lié
+    related_item_field: "Procédure ou exercice lié (%number%)"
+    proofs: Justificatifs
+    no_proof: Aucun justificatif
+    former_proof: avant réouverture
+    proof_field: "Référence du justificatif de l'action %number%"
+    action_reason: "Motif pour l'action %number% (obligatoire pour rouvrir ou clore sans réalisation)"
+    step:
+        add_proof: "Ajouter le justificatif à l'action %number%"
+        start: "Commencer l'action %number%"
+        declare: "Déclarer l'action %number% réalisée"
+        verify: "Vérifier l'action %number% sur preuve"
+        close: "Clore l'action %number%"
+        reopen: "Rouvrir l'action %number%"
+        reschedule: "Reporter l'action %number%"
+        reassign: "Réaffecter l'action %number%"
+    suggestions: Suggestions
+    no_suggestion: Aucune suggestion.
+    suggestion_number: "Suggestion %number%"
+    suggestion_title: Intitulé
+    suggestion_status:
+        received: Reçue
+        consulted: Consultée
+        accepted: Acceptée
+        postponed: Reportée
+        refused: Refusée
+        withdrawn: Retirée
+    content: Contenu de la suggestion
+    nature_label: Portée
+    nature:
+        potential_obligation: Obligation potentielle
+        confirmed_obligation: Obligation confirmée pour le périmètre examiné
+        voluntary_orientation: Orientation volontaire
+        insufficient_information: Information insuffisante
+    finding_label: Constat
+    finding:
+        documented: Documenté
+        missing: Manquant
+        to_verify: À vérifier
+        not_assessed: Non évalué
+        not_applicable: Non applicable
+    origin_label: Origine
+    origin:
+        association: Envoyée par l'association
+        organisation: Notée par l'organisation
+        exercise_review: "Tirée du RETEX d'un exercice"
+    reference: Source et version
+    reference_active: "Référence active de l'association"
+    no_reference: Aucune
+    reference_other: Autre source et version
+    applicability: Applicabilité
+    limits: Limites
+    justification: Justification
+    justification_field: "Justification (obligatoire si non applicable ou si l'obligation est confirmée)"
+    decision_reason: Motif de la décision
+    review_on: À réexaminer le
+    review_on_field: "Date de réexamen de la suggestion %number% (pour un report)"
+    suggestion_reason: "Motif pour la suggestion %number% (obligatoire sauf consultation)"
+    decision:
+        consult: "Marquer la suggestion %number% comme consultée"
+        accept: "Accepter la suggestion %number%"
+        postpone: "Reporter la suggestion %number%"
+        refuse: "Refuser la suggestion %number%"
+        withdraw: "Retirer la suggestion %number%"
+    note: Noter une suggestion
+    note_submit: Ajouter au plan
+    send: Envoyer une suggestion
+    send_rule: "L'organisation la reçoit dans son espace privé et en décide seule. Vous ne verrez pas sa décision."
+    send_submit: "Envoyer à l'organisation"
+    done:
+        noted: La suggestion est ajoutée au plan.
+        sent: "La suggestion est envoyée. L'organisation en décide seule."
+        consult: La suggestion est marquée comme consultée.
+        accept: "La suggestion est acceptée ; une action est ouverte."
+        postpone: La suggestion est reportée.
+        refuse: La suggestion est refusée.
+        withdraw: La suggestion est retirée.
+        start: "L'action est en cours."
+        declare: "L'action est déclarée réalisée ; elle reste à vérifier."
+        verify: "L'action est vérifiée sur preuve."
+        close: "L'action est close."
+        reopen: "L'action est rouverte ; ses justificatifs sont conservés."
+        reschedule: "L'échéance est reportée."
+        reassign: "L'action est réaffectée."
+        add_proof: Le justificatif est ajouté.
+    history: Historique
+    event:
+        suggestion_received: Suggestion reçue
+        suggestion_consulted: Suggestion consultée
+        suggestion_accepted: Suggestion acceptée
+        suggestion_postponed: Suggestion reportée
+        suggestion_refused: Suggestion refusée
+        suggestion_withdrawn: Suggestion retirée
+        action_started: Action commencée
+        action_proof_added: Justificatif ajouté
+        action_declared: Réalisation déclarée
+        action_verified: Réalisation vérifiée
+        action_closed: Action close
+        action_reopened: Action rouverte
+        action_rescheduled: Échéance reportée
+        action_reassigned: Responsable changé
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

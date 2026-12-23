@@ -10,6 +10,7 @@ use App\Domain\Entity\Account;
 use App\Domain\Entity\Organisation;
 use App\Domain\Entity\OrganisationAccess;
 use App\Domain\Exception\InvalidValueException;
+use App\Domain\Exception\Organisation\InvalidOrganisationException;
 use App\Domain\Exception\Organisation\OrganisationNotFoundException;
 use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Port\Clock\ClockInterface;
@@ -60,6 +61,24 @@ final readonly class OrganisationAccessControl
     {
         $organisation = $this->record($actor, $id);
         $this->accessControl->require($actor, $organisation->structureId(), HabilitationRole::Admin);
+
+        return $organisation;
+    }
+
+    /**
+     * The one-way slot of the space (ADR 0026): the administrators of the structure may leave a
+     * suggestion there, and read nothing back.
+     *
+     * @throws OrganisationNotFoundException
+     * @throws ActionNotAllowedException
+     * @throws InvalidOrganisationException when the organisation is not admitted
+     */
+    public function slot(Account $actor, string $id): Organisation
+    {
+        $organisation = $this->administered($actor, $id);
+        if (!$organisation->isAdmitted()) {
+            throw InvalidOrganisationException::notAdmitted();
+        }
 
         return $organisation;
     }

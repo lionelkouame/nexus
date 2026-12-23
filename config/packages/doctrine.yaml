@@ -40,6 +40,10 @@ doctrine:
             eligibility_criterion_id: App\Infrastructure\Persistence\Doctrine\Type\EligibilityCriterionIdType
             organisation_check_id: App\Infrastructure\Persistence\Doctrine\Type\OrganisationCheckIdType
             organisation_event_id: App\Infrastructure\Persistence\Doctrine\Type\OrganisationEventIdType
+            plan_suggestion_id: App\Infrastructure\Persistence\Doctrine\Type\PlanSuggestionIdType
+            plan_action_id: App\Infrastructure\Persistence\Doctrine\Type\PlanActionIdType
+            action_proof_id: App\Infrastructure\Persistence\Doctrine\Type\ActionProofIdType
+            plan_event_id: App\Infrastructure\Persistence\Doctrine\Type\PlanEventIdType
             membership_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipIdType
             mandate_id: App\Infrastructure\Persistence\Doctrine\Type\MandateIdType
             delegation_id: App\Infrastructure\Persistence\Doctrine\Type\DelegationIdType

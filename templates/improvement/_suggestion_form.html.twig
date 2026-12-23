@@ -1,0 +1,43 @@
+<form method="post" action="{{ path('suggestion_submit', {id: organisation_id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('suggestion-' ~ organisation_id) }}">
+    <input type="hidden" name="from" value="{{ from }}">
+    <div class="field">
+        <label for="title">{{ 'improvement.suggestion_title'|trans }}</label>
+        <input type="text" id="title" name="title" maxlength="200" required>
+    </div>
+    <div class="field">
+        <label for="content">{{ 'improvement.content'|trans }}</label>
+        <textarea id="content" name="content" rows="3" maxlength="5000" required></textarea>
+    </div>
+    <div class="field">
+        <label for="nature">{{ 'improvement.nature_label'|trans }}</label>
+        <select id="nature" name="nature">{% for nature in natures %}<option value="{{ nature }}"{{ nature == 'insufficient_information' ? ' selected' }}>{{ ('improvement.nature.' ~ nature)|trans }}</option>{% endfor %}</select>
+    </div>
+    <div class="field">
+        <label for="finding">{{ 'improvement.finding_label'|trans }}</label>
+        <select id="finding" name="finding">{% for finding in findings %}<option value="{{ finding }}"{{ finding == 'not_assessed' ? ' selected' }}>{{ ('improvement.finding.' ~ finding)|trans }}</option>{% endfor %}</select>
+    </div>
+    {% if references is not empty %}
+        <div class="field">
+            <label for="reference_id">{{ 'improvement.reference_active'|trans }}</label>
+            <select id="reference_id" name="reference_id"><option value="">{{ 'improvement.no_reference'|trans }}</option>{% for reference in references %}<option value="{{ reference.id }}">{{ reference.reference }} · {{ reference.source }}</option>{% endfor %}</select>
+        </div>
+    {% endif %}
+    <div class="field">
+        <label for="source">{{ 'improvement.reference_other'|trans }}</label>
+        <input type="text" id="source" name="source" maxlength="200">
+    </div>
+    <div class="field">
+        <label for="applicability">{{ 'improvement.applicability'|trans }}</label>
+        <textarea id="applicability" name="applicability" rows="3" maxlength="2000"></textarea>
+    </div>
+    <div class="field">
+        <label for="limits">{{ 'improvement.limits'|trans }}</label>
+        <textarea id="limits" name="limits" rows="3" maxlength="2000"></textarea>
+    </div>
+    <div class="field">
+        <label for="justification">{{ 'improvement.justification_field'|trans }}</label>
+        <textarea id="justification" name="justification" rows="3" maxlength="2000"></textarea>
+    </div>
+    <button type="submit">{{ submit|trans }}</button>
+</form>

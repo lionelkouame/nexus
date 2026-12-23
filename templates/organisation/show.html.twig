@@ -83,6 +83,12 @@
         </form>
     {% endif %}
 
+    {% if organisation.administers and organisation.status == 'admitted' %}
+        <h2>{{ 'improvement.send'|trans }}</h2>
+        <p>{{ 'improvement.send_rule'|trans }}</p>
+        {{ include('improvement/_suggestion_form.html.twig', {organisation_id: organisation.id, from: 'organisation_show', references: [], natures: natures, findings: findings, submit: 'improvement.send_submit'}, with_context: false) }}
+    {% endif %}
+
     <h2>{{ 'organisation.history'|trans }}</h2>
     {{ include('organisation/_history.html.twig', {history: organisation.history}, with_context: false) }}
 {% endblock %}

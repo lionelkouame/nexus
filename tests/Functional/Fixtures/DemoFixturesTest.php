@@ -71,6 +71,16 @@ final class DemoFixturesTest extends ApiTestCase
         $client->loginUser(self::accounts()->securityUser(DemoDirectory::STRUCTURE_ADMIN));
         self::assertSame([true, false], array_column($client->request('GET', "/api/v1/structures/{$structure}/organisations", ['headers' => self::json()])->toArray(), 'eligible'), 'Two fictitious organisations, one of them eligible.');
 
+        $client->loginUser(self::accounts()->securityUser(DemoDirectory::REPRESENTATIVE));
+        $spaces = $client->request('GET', '/api/v1/me/organisations', ['headers' => self::json()])->toArray();
+        self::assertIsArray($spaces[0]);
+        self::assertIsString($spaces[0]['organisationId']);
+        $plan = $client->request('GET', "/api/v1/organisations/{$spaces[0]['organisationId']}/plan", ['headers' => self::json()])->toArray();
+        self::assertIsArray($plan['suggestions']);
+        self::assertSame(['accepted', 'received'], array_column($plan['suggestions'], 'status'));
+        self::assertIsArray($plan['actions']);
+        self::assertCount(1, $plan['actions'], 'One fictitious action, from the accepted suggestion.');
+
         $client->loginUser(self::accounts()->securityUser(DemoDirectory::VOLUNTEER));
         self::assertNotEmpty($client->request('GET', '/api/v1/me/attestations', ['headers' => self::json()])->toArray());
         self::assertCount(1, $client->request('GET', "/api/v1/structures/{$structure}/documents", ['headers' => self::json()])->toArray(), 'A member sees the charter in force only.');
