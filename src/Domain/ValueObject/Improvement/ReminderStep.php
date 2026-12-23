@@ -6,7 +6,8 @@ namespace App\Domain\ValueObject\Improvement;
 
 /**
  * Which reminder is due: a suggestion waits for a decision (twice), the day set to examine a postponed
- * one has come, or a due date is near (twice) or past.
+ * one has come, a due date is near (twice) or past, or the reference behind a suggestion evolved.
+ * An evolution reported and the same one confirmed are two different reminders.
  */
 enum ReminderStep: string
 {
@@ -16,4 +17,6 @@ enum ReminderStep: string
     case DueEarly = 'due_early';
     case DueNear = 'due_near';
     case Overdue = 'overdue';
+    case EvolutionSignal = 'evolution_signal';
+    case EvolutionConfirmed = 'evolution_confirmed';
 }

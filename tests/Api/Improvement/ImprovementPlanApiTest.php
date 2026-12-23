@@ -13,9 +13,10 @@ use App\Tests\Support\OrganisationFactory;
 /**
  * The improvement plan of an organisation (issue #132, LOT 04 § 1). Fictitious data only.
  *
- * @phpstan-type Suggestion array{id: string, status: string, origin: string, reference: ?string, publishedOn: ?string, reviewOn: ?string, history: list<array{kind: string, note: ?string}>}
- * @phpstan-type Action array{id: string, suggestionId: string, status: string, completion: string, late: bool, dueOn: ?string, initialDueOn: ?string, responsibleName: string, responsibleHasAccess: bool, proofs: list<array{reference: string, current: bool}>, history: list<array{kind: string, note: ?string}>}
- * @phpstan-type Body array{id: string, status: string, completion: string, origin: string, reference: ?string, publishedOn: ?string, reviewOn: ?string, dueOn: ?string, initialDueOn: ?string, manages: bool, suggestions: list<Suggestion>, actions: list<Action>, references: list<array{id: string, reference: string}>, people: list<array{accessId: string, name: string}>, proofs: list<array{reference: string, current: bool}>, history: list<array{kind: string, note: ?string}>}
+ * @phpstan-type Evolution array{changeId: string, kind: string, pending: bool, reference: string, summary: ?string, outcome: ?string, reviewOn: ?string}
+ * @phpstan-type Suggestion array{id: string, evolutions: list<Evolution>, status: string, origin: string, reference: ?string, publishedOn: ?string, reviewOn: ?string, history: list<array{kind: string, note: ?string}>}
+ * @phpstan-type Action array{id: string, toReexamine: bool, suggestionId: string, status: string, completion: string, late: bool, dueOn: ?string, initialDueOn: ?string, responsibleName: string, responsibleHasAccess: bool, proofs: list<array{reference: string, current: bool}>, history: list<array{kind: string, note: ?string}>}
+ * @phpstan-type Body array{id: string, evolutions: list<Evolution>, status: string, completion: string, origin: string, reference: ?string, publishedOn: ?string, reviewOn: ?string, dueOn: ?string, initialDueOn: ?string, manages: bool, suggestions: list<Suggestion>, actions: list<Action>, references: list<array{id: string, reference: string}>, people: list<array{accessId: string, name: string}>, proofs: list<array{reference: string, current: bool}>, history: list<array{kind: string, note: ?string}>}
  */
 final class ImprovementPlanApiTest extends ApiTestCase
 {
@@ -164,6 +165,89 @@ final class ImprovementPlanApiTest extends ApiTestCase
         $this->post($client, "/api/v1/organisations/{$alpha}/suggestions", ['lessonId' => self::UNKNOWN] + $body, 422);
     }
 
+    public function testAReferenceThatEvolvesIsExaminedByTheOrganisationAlone(): void
+    {
+        $client = static::createClient();
+        [$alpha, $omar, $france] = $this->alpha();
+        $first = $this->activeReference($client, $france);
+        $plan = "/api/v1/organisations/{$alpha}/plan";
+        $this->as($client, 'olga@adess.test');
+        $suggestion = $this->post($client, "/api/v1/organisations/{$alpha}/suggestions", ['referenceId' => $first] + self::SUGGESTION, 201)['id'];
+        $this->post($client, "/api/v1/plan-suggestions/{$suggestion}/decision", ['decision' => 'accept', 'responsible' => $omar, 'expectedProof' => 'Plan daté'], 200);
+        $action = $this->get($client, $plan)['actions'][0]['id'];
+        self::assertFalse($this->get($client, $plan)['actions'][0]['toReexamine']);
+        $this->as($client, 'omar@adess.test');
+        $this->post($client, "/api/v1/plan-actions/{$action}/proofs", ['reference' => 'Plan fictif v1'], 201);
+        $this->post($client, "/api/v1/plan-actions/{$action}/progress", ['step' => 'declare'], 200);
+        $this->as($client, 'olga@adess.test');
+        $this->post($client, "/api/v1/plan-actions/{$action}/progress", ['step' => 'verify'], 200);
+
+        $second = $this->reportSecondVersion($client, $france);
+        $this->as($client, 'olga@adess.test');
+        $body = $this->get($client, $plan);
+        self::assertSame([['signal', true, 'SIM-REF-01 v2', null]], array_map(static fn (array $evolution): array => [$evolution['kind'], $evolution['pending'], $evolution['reference'], $evolution['summary']], $body['suggestions'][0]['evolutions']), 'A content not validated is not shown.');
+        self::assertSame([true, 'verified'], [$body['actions'][0]['toReexamine'], $body['actions'][0]['status']], 'Nothing is reopened by itself.');
+        $url = "/api/v1/plan-suggestions/{$suggestion}/reexamination";
+        $signal = ['changeId' => $second, 'evolution' => 'signal', 'reason' => 'Motif privé fictif'];
+        foreach (['reopen', 'replace', 'postpone', 'unknown'] as $outcome) {
+            $this->post($client, $url, ['outcome' => $outcome] + $signal, 422);
+        }
+        $this->post($client, $url, ['outcome' => 'keep', 'reason' => ''] + $signal, 422);
+        $this->post($client, $url, ['outcome' => 'keep', 'changeId' => $first] + $signal, 422);
+        self::assertFalse($this->post($client, $url, ['outcome' => 'keep'] + $signal, 200)['evolutions'][0]['pending']);
+
+        $this->activate($client, $second);
+        $this->as($client, 'olga@adess.test');
+        $evolution = $this->get($client, $plan)['suggestions'][0]['evolutions'][0];
+        self::assertSame(['replaced', true, 'Seconde version fictive'], [$evolution['kind'], $evolution['pending'], $evolution['summary']]);
+        $confirmed = ['changeId' => $second, 'evolution' => 'replaced', 'outcome' => 'reopen', 'reason' => 'Motif privé fictif'];
+        foreach (['omar', 'marc', 'chloe'] as $other) {
+            $this->as($client, $other.'@adess.test');
+            $this->post($client, $url, $confirmed, 404);
+        }
+        $this->as($client, 'olga@adess.test');
+        self::assertSame('reopen', $this->post($client, $url, $confirmed, 200)['evolutions'][0]['outcome']);
+        $reopened = $this->get($client, $plan)['actions'][0];
+        self::assertSame(['reopened', 'none', false, [false]], [$reopened['status'], $reopened['completion'], $reopened['toReexamine'], array_column($reopened['proofs'], 'current')], 'The former proof is kept.');
+        $this->post($client, $url, $confirmed, 422);
+
+        $this->as($client, 'marc@adess.test');
+        $watch = (string) $client->request('GET', "/api/v1/structures/{$france}/watched-sources", ['headers' => self::json()])->getContent();
+        self::assertStringNotContainsString('Alpha', $watch);
+        self::assertStringNotContainsString('Motif privé fictif', $watch);
+    }
+
+    public function testASuggestionIsReplacedByANewOneOnTheReferenceInUse(): void
+    {
+        $client = static::createClient();
+        [$alpha, , $france] = $this->alpha();
+        $first = $this->activeReference($client, $france);
+        $this->as($client, 'olga@adess.test');
+        $suggestions = "/api/v1/organisations/{$alpha}/suggestions";
+        $replaced = $this->post($client, $suggestions, ['referenceId' => $first] + self::SUGGESTION, 201)['id'];
+        $refused = $this->post($client, $suggestions, ['referenceId' => $first] + self::SUGGESTION, 201)['id'];
+        $this->post($client, "/api/v1/plan-suggestions/{$refused}/decision", ['decision' => 'refuse', 'reason' => 'Hors périmètre'], 200);
+        $second = $this->reportSecondVersion($client, $france);
+        $this->activate($client, $second);
+
+        $this->as($client, 'olga@adess.test');
+        $body = ['changeId' => $second, 'evolution' => 'replaced', 'outcome' => 'replace', 'reason' => 'Nouvelle version'];
+        $this->post($client, "/api/v1/plan-suggestions/{$refused}/reexamination", $body, 422);
+        $this->post($client, "/api/v1/plan-suggestions/{$replaced}/reexamination", ['outcome' => 'reopen'] + $body, 422);
+        $this->post($client, "/api/v1/plan-suggestions/{$replaced}/reexamination", $body, 200);
+        $plan = $this->get($client, "/api/v1/organisations/{$alpha}/plan");
+        self::assertSame([['withdrawn', 'refused', 'received'], ['SIM-REF-01 v1', 'SIM-REF-01 v1', 'SIM-REF-01 v2'], []], [array_column($plan['suggestions'], 'status'), array_column($plan['suggestions'], 'reference'), $plan['actions']]);
+
+        $this->as($client, 'marc@adess.test');
+        $this->post($client, "/api/v1/source-changes/{$second}/decision", ['decision' => 'withdraw', 'reason' => 'Validité non établie'], 200);
+        $this->as($client, 'olga@adess.test');
+        $latest = $plan['suggestions'][2]['id'];
+        $gone = ['changeId' => $second, 'evolution' => 'no_longer_valid', 'reason' => 'Fictif'];
+        $this->post($client, "/api/v1/plan-suggestions/{$latest}/reexamination", ['outcome' => 'replace'] + $gone, 422);
+        $postponed = $this->post($client, "/api/v1/plan-suggestions/{$latest}/reexamination", ['outcome' => 'postpone', 'reviewOn' => self::day(10)] + $gone, 200)['evolutions'][0];
+        self::assertSame([false, self::day(10)], [$postponed['pending'], $postponed['reviewOn']]);
+    }
+
     public function testARepresentativePlansReviewsAndNotesTheirResult(): void
     {
         $client = static::createClient();
@@ -233,6 +317,28 @@ final class ImprovementPlanApiTest extends ApiTestCase
         $this->post($client, "/api/v1/source-changes/{$changes[0]['id']}/decision", ['decision' => 'activate'], 200);
 
         return $changes[0]['id'];
+    }
+
+    /**
+     * @return string the id of a second version, reported and not validated
+     */
+    private function reportSecondVersion(Client $client, string $france): string
+    {
+        $this->as($client, 'chloe@adess.test');
+        $sources = $client->request('GET', "/api/v1/structures/{$france}/watched-sources", ['headers' => self::json()])->toArray();
+        \assert(\is_array($sources[0]) && \is_string($sources[0]['id']));
+        $changes = $client->request('POST', "/api/v1/watched-sources/{$sources[0]['id']}/changes", ['headers' => self::json(), 'json' => ['nature' => 'modification', 'reference' => 'SIM-REF-01 v2', 'summary' => 'Seconde version fictive']])->toArray()['changes'];
+        \assert(\is_array($changes) && \is_array($changes[0]) && \is_string($changes[0]['id']));
+
+        return $changes[0]['id'];
+    }
+
+    private function activate(Client $client, string $change): void
+    {
+        $this->as($client, 'remi@adess.test');
+        $this->post($client, "/api/v1/source-changes/{$change}/decision", ['decision' => 'validate'], 200);
+        $this->as($client, 'marc@adess.test');
+        $this->post($client, "/api/v1/source-changes/{$change}/decision", ['decision' => 'activate'], 200);
     }
 
     /**

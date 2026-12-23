@@ -1,0 +1,38 @@
+<section class="card">
+    <h4>{{ 'improvement.evolution_title'|trans({'%number%': n}) }} · {{ ('improvement.evolution_kind.' ~ evolution.kind)|trans }}</h4>
+    <p>{% if evolution.pending %}<span class="badge">{{ 'improvement.to_reexamine'|trans }}</span> {% endif %}{{ ('improvement.evolution_note.' ~ evolution.kind)|trans }}</p>
+    <dl>
+        <dt>{{ 'improvement.evolution_source'|trans }}</dt><dd>{{ evolution.sourceName }} · {{ evolution.publisher }} · {{ evolution.territory }}{% if evolution.sourceUnreachable %} · {{ 'improvement.source_unreachable'|trans }}{% endif %}</dd>
+        <dt>{{ 'improvement.evolution_before'|trans }}</dt><dd>{{ suggestion.reference }}{% if suggestion.publishedOn %} · {{ suggestion.publishedOn|date('d/m/Y') }}{% endif %}</dd>
+        {% if evolution.kind != 'no_longer_valid' %}
+            <dt>{{ 'improvement.evolution_after'|trans }}</dt><dd>{{ evolution.reference }} · {{ ('watch.nature.' ~ evolution.nature)|trans }}</dd>
+            <dt>{{ 'watch.summary'|trans }}</dt><dd>{{ evolution.summary ?? 'improvement.content_not_validated'|trans }}</dd>
+        {% endif %}
+        {% if evolution.summary %}
+            <dt>{{ 'watch.limits'|trans }}</dt><dd>{{ evolution.limits ?? 'improvement.unknown'|trans }}</dd>
+            {% for label, day in {published_on: evolution.publishedOn, in_force_on: evolution.inForceOn, applies_on: evolution.appliesOn, transposed_by: evolution.transposedBy} %}
+                <dt>{{ ('watch.' ~ label)|trans }}</dt><dd>{{ day ? day|date('d/m/Y') : 'improvement.unknown'|trans }}</dd>
+            {% endfor %}
+        {% endif %}
+        {% if evolution.outcome %}<dt>{{ 'improvement.evolution_decision'|trans }}</dt><dd>{{ ('improvement.evolution_outcome.' ~ evolution.outcome)|trans }}{% if evolution.reviewOn %} · {{ evolution.reviewOn|date('d/m/Y') }}{% endif %} · {{ evolution.reason }}</dd>{% endif %}
+    </dl>
+    {% if evolution.pending %}
+        <form method="post" action="{{ path('improvement_plan_action', {id: suggestion.organisationId, subject: suggestion.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ suggestion.id) }}">
+            <input type="hidden" name="change_id" value="{{ evolution.changeId }}">
+            <input type="hidden" name="evolution" value="{{ evolution.kind }}">
+            <div class="field">
+                <label for="evolution-reason-{{ n|replace({'.': '-'}) }}">{{ 'improvement.evolution_reason'|trans({'%number%': n}) }}</label>
+                <input type="text" id="evolution-reason-{{ n|replace({'.': '-'}) }}" name="reason" maxlength="2000" required>
+            </div>
+            <div class="field">
+                <label for="evolution-review-{{ n|replace({'.': '-'}) }}">{{ 'improvement.evolution_review_on'|trans({'%number%': n}) }}</label>
+                <input type="date" id="evolution-review-{{ n|replace({'.': '-'}) }}" name="review_on">
+            </div>
+            <button type="submit" name="action" value="reexamine_keep">{{ 'improvement.reexamine.keep'|trans({'%number%': n}) }}</button>
+            <button type="submit" name="action" value="reexamine_postpone">{{ 'improvement.reexamine.postpone'|trans({'%number%': n}) }}</button>
+            {% if evolution.kind != 'signal' and completed %}<button type="submit" name="action" value="reexamine_reopen">{{ 'improvement.reexamine.reopen'|trans({'%number%': n}) }}</button>{% endif %}
+            {% if evolution.kind == 'replaced' %}<button type="submit" name="action" value="reexamine_replace">{{ 'improvement.reexamine.replace'|trans({'%number%': n}) }}</button>{% endif %}
+        </form>
+    {% endif %}
+</section>

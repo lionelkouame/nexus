@@ -30,6 +30,7 @@ final readonly class PlanActionOutput
         public array $proofs,
         public array $history,
         public array $reminders,
+        public bool $toReexamine,
     ) {}
 
     public static function fromReadModel(PlanActionDetails $action): self
@@ -51,6 +52,7 @@ final readonly class PlanActionOutput
             array_map(ActionProofOutput::fromReadModel(...), $action->proofs),
             array_map(PlanEventOutput::fromReadModel(...), $action->history),
             array_map(PlanReminderOutput::fromReadModel(...), $action->reminders),
+            $action->toReexamine,
         );
     }
 }

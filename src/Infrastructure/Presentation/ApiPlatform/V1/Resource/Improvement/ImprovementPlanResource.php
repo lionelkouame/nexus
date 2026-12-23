@@ -12,6 +12,7 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\A
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\AdvancePlanActionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\DecidePlanSuggestionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\RecordPlanReviewProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\ReexamineSuggestionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SchedulePlanReviewProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SubmitSuggestionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\GetImprovementPlanProvider;
@@ -86,6 +87,16 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\Ge
             output: PlanReviewOutput::class,
             read: false,
             processor: RecordPlanReviewProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/plan-suggestions/{id}/reexamination',
+            openapi: new Operation(tags: self::TAGS, summary: 'Decide what an evolution of the reference changes: keep, postpone, reopen the action or replace the suggestion (representatives)'),
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: ReexamineSuggestionInput::class,
+            output: PlanSuggestionOutput::class,
+            read: false,
+            processor: ReexamineSuggestionProcessor::class,
         ),
     ],
     routePrefix: '/v1',

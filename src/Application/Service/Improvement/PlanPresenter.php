@@ -14,6 +14,7 @@ use App\Domain\Entity\PlanReminder;
 use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\Account\AccountNotFoundException;
+use App\Domain\Exception\Improvement\PlanSuggestionNotFoundException;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
@@ -23,6 +24,7 @@ use App\Domain\ReadModel\Improvement\ActionProofDetails;
 use App\Domain\ReadModel\Improvement\ImprovementPlan;
 use App\Domain\ReadModel\Improvement\PlanActionDetails;
 use App\Domain\ReadModel\Improvement\PlanEventDetails;
+use App\Domain\ReadModel\Improvement\PlanEvolutionDetails;
 use App\Domain\ReadModel\Improvement\PlanPerson;
 use App\Domain\ReadModel\Improvement\PlanReminderDetails;
 use App\Domain\ReadModel\Improvement\PlanReviewDetails;
@@ -40,6 +42,7 @@ final readonly class PlanPresenter
         private OrganisationRepositoryInterface $organisations,
         private ImprovementPlanRepositoryInterface $plans,
         private PlanReferences $references,
+        private PlanEvolutions $evolutions,
         private PlanReminderRepositoryInterface $reminders,
         private AccountRepositoryInterface $accounts,
         private ClockInterface $clock,
@@ -103,6 +106,7 @@ final readonly class PlanPresenter
             $suggestion->submittedAt(),
             $this->history($suggestion->organisationId(), $suggestion->id()->value()),
             $this->remindersOf($suggestion->id()->value()),
+            array_map(self::evolution(...), $this->evolutions->of($suggestion)),
         );
     }
 
@@ -131,6 +135,7 @@ final readonly class PlanPresenter
             $proofs,
             $this->history($action->organisationId(), $action->id()->value()),
             $this->remindersOf($action->id()->value()),
+            $this->isToReexamine($action),
         );
     }
 
@@ -152,6 +157,45 @@ final readonly class PlanPresenter
             $this->remindersOf($review->id()->value()),
             $this->history($review->organisationId(), $review->id()->value()),
         );
+    }
+
+    private static function evolution(PlanEvolution $evolution): PlanEvolutionDetails
+    {
+        $change = $evolution->change;
+        $known = $evolution->kind->isConfirmed();
+        $dates = $change->dates();
+
+        return new PlanEvolutionDetails(
+            $change->id()->value(),
+            $evolution->kind->value,
+            $evolution->pending,
+            $evolution->source->name()->value(),
+            $evolution->source->publisher()->value(),
+            $evolution->source->territory()->value(),
+            $evolution->source->lastCheckFailed(),
+            $change->nature()->value,
+            $change->reference()->value(),
+            $known ? $change->summary()->value() : null,
+            $known ? $change->limits()?->value() : null,
+            $known ? $dates->publishedOn?->value() : null,
+            $known ? $dates->inForceOn?->value() : null,
+            $known ? $dates->appliesOn?->value() : null,
+            $known ? $dates->transposedBy?->value() : null,
+            $evolution->decision?->outcome()->value,
+            $evolution->decision?->reason()->value(),
+            $evolution->decision?->reviewOn()?->value(),
+        );
+    }
+
+    private function isToReexamine(PlanAction $action): bool
+    {
+        try {
+            $suggestion = $this->plans->getSuggestion($action->suggestionId());
+        } catch (PlanSuggestionNotFoundException) {
+            return false;
+        }
+
+        return array_any($this->evolutions->of($suggestion), static fn (PlanEvolution $evolution): bool => $evolution->pending);
     }
 
     /**

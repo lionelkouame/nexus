@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Improvement\RemindImprovementPlans;
 
+use App\Application\Service\Improvement\PlanEvolutions;
 use App\Application\Service\Improvement\PlanReminders;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
@@ -49,6 +50,7 @@ final readonly class RemindImprovementPlansUseCase implements UseCaseInterface
         private NotificationRepositoryInterface $notifications,
         private AccountRepositoryInterface $accounts,
         private PlanReminders $settlement,
+        private PlanEvolutions $evolutions,
         private TransactionInterface $transaction,
         private IdGeneratorInterface $idGenerator,
         private ClockInterface $clock,
@@ -140,6 +142,15 @@ final readonly class RemindImprovementPlansUseCase implements UseCaseInterface
             };
             if (null !== $step) {
                 $due[] = new DueReminder($suggestion->id()->value(), $step, $reference);
+            }
+            foreach ($this->evolutions->of($suggestion) as $evolution) {
+                if (!$evolution->pending) {
+                    continue;
+                }
+                $postponedTo = $evolution->decision?->reviewOn();
+                $due[] = null === $postponedTo
+                    ? new DueReminder($suggestion->id()->value(), $evolution->kind->isConfirmed() ? ReminderStep::EvolutionConfirmed : ReminderStep::EvolutionSignal, Day::of($evolution->change->reportedAt()), $evolution->change->number())
+                    : new DueReminder($suggestion->id()->value(), ReminderStep::ReviewDay, $postponedTo, $evolution->change->number());
             }
         }
         foreach ($this->plans->reviewsOf($organisationId) as $review) {

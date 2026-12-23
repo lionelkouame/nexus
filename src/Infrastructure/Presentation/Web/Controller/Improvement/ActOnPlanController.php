@@ -12,6 +12,8 @@ use App\Application\UseCase\Improvement\DecidePlanSuggestion\DecidePlanSuggestio
 use App\Application\UseCase\Improvement\DecidePlanSuggestion\DecidePlanSuggestionUseCase;
 use App\Application\UseCase\Improvement\RecordPlanReview\RecordPlanReviewRequest;
 use App\Application\UseCase\Improvement\RecordPlanReview\RecordPlanReviewUseCase;
+use App\Application\UseCase\Improvement\ReexamineSuggestion\ReexamineSuggestionRequest;
+use App\Application\UseCase\Improvement\ReexamineSuggestion\ReexamineSuggestionUseCase;
 use App\Application\UseCase\Improvement\SchedulePlanReview\SchedulePlanReviewRequest;
 use App\Application\UseCase\Improvement\SchedulePlanReview\SchedulePlanReviewUseCase;
 use App\Domain\Exception\DomainException;
@@ -33,6 +35,7 @@ final class ActOnPlanController extends AbstractController
         private readonly DecidePlanSuggestionUseCase $decide,
         private readonly AdvancePlanActionUseCase $advance,
         private readonly AddActionProofUseCase $addProof,
+        private readonly ReexamineSuggestionUseCase $reexamine,
         private readonly SchedulePlanReviewUseCase $scheduleReview,
         private readonly RecordPlanReviewUseCase $recordReview,
         private readonly CurrentUser $currentUser,
@@ -49,6 +52,7 @@ final class ActOnPlanController extends AbstractController
                 match ($action) {
                     'consult', 'accept', 'postpone', 'refuse', 'withdraw' => $this->decide->execute(new DecidePlanSuggestionRequest($actor, $subject, $action, $post->getString('reason'), $post->getString('review_on'), $post->getString('responsible'), $post->getString('due_on'), $post->getString('expected_proof'), $post->getString('related_item'))),
                     'start', 'declare', 'verify', 'close', 'reopen', 'reschedule', 'reassign' => $this->advance->execute(new AdvancePlanActionRequest($actor, $subject, $action, $post->getString('reason'), $post->getString('due_on'), $post->getString('responsible'))),
+                    'reexamine_keep', 'reexamine_postpone', 'reexamine_reopen', 'reexamine_replace' => $this->reexamine->execute(new ReexamineSuggestionRequest($actor, $subject, $post->getString('change_id'), $post->getString('evolution'), substr($action, 10), $post->getString('reason'), $post->getString('review_on'))),
                     'schedule_review' => $this->scheduleReview->execute(new SchedulePlanReviewRequest($actor, $id, $post->getString('kind'), $post->getString('item'), $post->getString('next_review_on'), $post->getString('last_reviewed_on'))),
                     'record_review' => $this->recordReview->execute(new RecordPlanReviewRequest($actor, $subject, $post->getString('outcome'), $post->getString('follow_up'), $post->getString('next_review_on'))),
                     'add_proof' => $this->addProof->execute(new AddActionProofRequest($actor, $subject, $post->getString('proof'))),

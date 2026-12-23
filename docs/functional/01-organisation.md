@@ -95,3 +95,26 @@ rien** et n'a aucun autre effet.
   nom, rien n'en est copié.
 - Délais réglables pour toute la plateforme : `PLAN_REMINDER_WAITING_FIRST`,
   `PLAN_REMINDER_WAITING_SECOND`, `PLAN_REMINDER_DUE_EARLY`, `PLAN_REMINDER_DUE_NEAR` (en jours).
+
+### Évolution d'une référence
+
+Quand la référence active copiée dans une suggestion évolue, la suggestion et son action passent
+« à réexaminer » (LOT 04, § 4). Le rapprochement se calcule **dans l'espace privé, à la lecture** : la
+veille de l'association n'apprend ni quelles organisations ni quelles actions sont concernées.
+
+| Évolution                                   | Ce que l'organisation voit                      | Décisions possibles                                    |
+| ------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------ |
+| Signalée, à vérifier ou pas encore en usage | Référence et nature, « contenu non validé »     | Ne rien changer, reporter                              |
+| Nouvelle version en usage                   | Comparaison : résumé, limites, dates distinctes | Ne rien changer, reporter, rouvrir l'action, remplacer |
+| Abrogation au contenu validé                | Idem                                            | Ne rien changer, reporter, rouvrir l'action            |
+| Validité non établie (référence retirée)    | La référence concernée                          | Ne rien changer, reporter, rouvrir l'action            |
+
+- **Rien ne se rouvre tout seul.** Un représentant décide, avec un motif. Les justificatifs et
+  l'historique restent.
+- **Rouvrir** vaut pour une action réalisée ou close. **Remplacer** clôt l'action en cours, retire la
+  suggestion si elle attendait encore, et crée une nouvelle suggestion sur la version en usage :
+  elle reste à décider, avec une portée « information insuffisante ».
+- Une décision vaut pour cette évolution. Un signal écarté puis confirmé est de nouveau à examiner.
+- Les représentants reçoivent une relance au signalement, puis une à la confirmation.
+- Une suggestion refusée ou retirée, ou une action abandonnée, n'est plus concernée. Une source
+  écrite à la main ne peut pas être suivie.

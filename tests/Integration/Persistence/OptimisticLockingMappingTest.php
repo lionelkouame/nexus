@@ -35,6 +35,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
         'OrganisationCheck',
         'OrganisationEvent',
         'PlanEvent',
+        'PlanReexamination',
         'Project',
         'PublicationRevision',
         'Skill',

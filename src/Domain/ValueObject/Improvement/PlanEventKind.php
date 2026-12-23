@@ -23,6 +23,7 @@ enum PlanEventKind: string
     case ActionReopened = 'action_reopened';
     case ActionRescheduled = 'action_rescheduled';
     case ActionReassigned = 'action_reassigned';
+    case SuggestionReexamined = 'suggestion_reexamined';
     case ReviewScheduled = 'review_scheduled';
     case ReviewRecorded = 'review_recorded';
 
@@ -40,6 +41,7 @@ enum PlanEventKind: string
             self::ActionClosed,
             self::ActionRescheduled,
             self::ActionReassigned,
+            self::SuggestionReexamined,
             self::ReviewRecorded,
         ], true);
     }

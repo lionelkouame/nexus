@@ -12,6 +12,7 @@ final readonly class PlanSuggestionDetails
     /**
      * @param list<PlanEventDetails> $history
      * @param list<PlanReminderDetails> $reminders
+     * @param list<PlanEvolutionDetails> $evolutions
      */
     public function __construct(
         public string $id,
@@ -33,5 +34,6 @@ final readonly class PlanSuggestionDetails
         public \DateTimeImmutable $submittedAt,
         public array $history,
         public array $reminders,
+        public array $evolutions,
     ) {}
 }

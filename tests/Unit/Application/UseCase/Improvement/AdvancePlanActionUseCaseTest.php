@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Application\UseCase\Improvement;
 
 use App\Application\Service\Improvement\PlanAccess;
+use App\Application\Service\Improvement\PlanEvolutions;
 use App\Application\Service\Improvement\PlanJournal;
 use App\Application\Service\Improvement\PlanPresenter;
 use App\Application\Service\Improvement\PlanReferences;
@@ -23,6 +24,7 @@ use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
 use App\Domain\Exception\Improvement\InvalidPlanException;
 use App\Domain\Exception\Improvement\PlanActionNotFoundException;
+use App\Domain\Exception\Improvement\PlanSuggestionNotFoundException;
 use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Identity\IdGeneratorInterface;
@@ -137,6 +139,7 @@ final class AdvancePlanActionUseCaseTest extends TestCase
         $organisations->method('accessesOfAccount')->willReturnCallback(static fn (AccountId $id): array => isset($accesses[$id->value()]) ? [$accesses[$id->value()]] : []);
         $plans = $this->createStub(ImprovementPlanRepositoryInterface::class);
         $plans->method('getAction')->willReturn($action);
+        $plans->method('getSuggestion')->willThrowException(PlanSuggestionNotFoundException::withId('s'));
         $plans->method('proofsOf')->willReturn($proofs);
         $plans->method('addEvent')->willReturnCallback(function (PlanEvent $event): void {
             $this->events[] = $event->kind();
@@ -149,9 +152,10 @@ final class AdvancePlanActionUseCaseTest extends TestCase
         $validator->method('isValid')->willReturn(true);
         $clock = $this->createStub(ClockInterface::class);
         $clock->method('now')->willReturn($now);
+        $sources = $this->createStub(WatchedSourceRepositoryInterface::class);
         $control = new OrganisationAccessControl($accessControl, new CompetentAuthority($this->createStub(MandateRepositoryInterface::class), $accounts, $clock), $organisations, $validator, $clock);
 
-        return new AdvancePlanActionUseCase($accessControl, new PlanAccess($control, $organisations, $plans, $validator), $plans, new PlanJournal($plans, new PlanReminders($this->createStub(PlanReminderRepositoryInterface::class), $this->createStub(NotificationRepositoryInterface::class)), $transaction, $ids), new PlanPresenter($control, $organisations, $plans, new PlanReferences($this->createStub(WatchedSourceRepositoryInterface::class)), $this->createStub(PlanReminderRepositoryInterface::class), $accounts, $clock), $clock);
+        return new AdvancePlanActionUseCase($accessControl, new PlanAccess($control, $organisations, $plans, $validator), $plans, new PlanJournal($plans, new PlanReminders($this->createStub(PlanReminderRepositoryInterface::class), $this->createStub(NotificationRepositoryInterface::class)), $transaction, $ids), new PlanPresenter($control, $organisations, $plans, new PlanReferences($sources), new PlanEvolutions($sources, $plans, $clock), $this->createStub(PlanReminderRepositoryInterface::class), $accounts, $clock), $clock);
     }
 
     private static function action(): PlanAction
