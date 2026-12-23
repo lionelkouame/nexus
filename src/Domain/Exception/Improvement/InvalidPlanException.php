@@ -58,6 +58,16 @@ final class InvalidPlanException extends InvalidDataException
         return new self('The due date cannot be in the past.');
     }
 
+    public static function reviewedInTheFuture(): self
+    {
+        return new self('The last review cannot be in the future.');
+    }
+
+    public static function nextReviewInThePast(): self
+    {
+        return new self('The next review cannot be in the past.');
+    }
+
     public static function noProof(): self
     {
         return new self('Add a proof before verifying the action.');

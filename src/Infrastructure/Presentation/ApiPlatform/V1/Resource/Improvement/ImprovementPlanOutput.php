@@ -13,6 +13,7 @@ final readonly class ImprovementPlanOutput
      * @param list<PlanActionOutput> $actions
      * @param list<PlanReferenceOutput> $references
      * @param list<PlanPersonOutput> $people
+     * @param list<PlanReviewOutput> $reviews
      */
     public function __construct(
         public string $organisationId,
@@ -22,6 +23,7 @@ final readonly class ImprovementPlanOutput
         public array $actions,
         public array $references,
         public array $people,
+        public array $reviews,
     ) {}
 
     public static function fromReadModel(ImprovementPlan $plan): self
@@ -34,6 +36,7 @@ final readonly class ImprovementPlanOutput
             array_map(PlanActionOutput::fromReadModel(...), $plan->actions),
             array_map(PlanReferenceOutput::fromReadModel(...), $plan->references),
             array_map(PlanPersonOutput::fromReadModel(...), $plan->people),
+            array_map(PlanReviewOutput::fromReadModel(...), $plan->reviews),
         );
     }
 }

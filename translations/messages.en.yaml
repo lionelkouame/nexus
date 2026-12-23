@@ -320,6 +320,7 @@ attestation:
     issued: The attestation has been issued.
     issued_list: Issued attestations
 notification:
+    closed: without object
     title: Notifications
     unread: "%count% unread notification(s)"
     read_all: Mark all as read
@@ -332,6 +333,7 @@ notification:
         mission_assigned: "You have been assigned to the mission “%subject%”."
         contribution_validated: "Your contribution to the mission “%subject%” has been validated."
         mission_due_soon: "The mission “%subject%” is due soon."
+        plan_reminder: 'Something is waiting for you in the improvement plan of "%subject%".'
 preference:
     title: My preferences
     help: Quiet hours are UTC hours (0 to 23); leave them empty to have none.
@@ -1150,6 +1152,37 @@ improvement:
         postpone: "Postpone suggestion %number%"
         refuse: "Refuse suggestion %number%"
         withdraw: "Withdraw suggestion %number%"
+    reviews: Reviews
+    reviews_rule: The documents, exercises and exercise reviews that the organisation decided to review again. A late review has no other effect than a reminder.
+    review_number: "Review %number%"
+    review_kind_label: What to review
+    review_kind:
+        document: Document
+        exercise: Exercise
+        exercise_review: Exercise review
+    review_item: Name of the item
+    review_overdue: Late review
+    last_reviewed_on: Last review
+    last_reviewed_field: "Last review, if it is known"
+    next_review_on: Next review
+    next_review_field: "Next review of item %number%, if there is one"
+    no_next_review: Not planned
+    outcome: Result
+    outcome_field: "Result of review %number%"
+    follow_up: What follows
+    follow_up_field: "What follows review %number%"
+    record_review: "Record review %number%"
+    no_review: No review planned.
+    schedule_review: Plan the review
+    reminders: "Reminders sent:"
+    reminder_settled: without object
+    reminder:
+        waiting_first: "first reminder, no decision"
+        waiting_second: "second reminder, no decision"
+        review_day: day of re-examination
+        due_early: due date ahead
+        due_near: due date near
+        overdue: due date passed
     note: Note a suggestion
     note_submit: Add to the plan
     send: Send a suggestion
@@ -1171,6 +1204,8 @@ improvement:
         reschedule: The due date is postponed.
         reassign: The action is reassigned.
         add_proof: The proof is added.
+        schedule_review: The review is planned.
+        record_review: The result of the review is recorded.
     history: History
     event:
         suggestion_received: Suggestion received
@@ -1187,6 +1222,8 @@ improvement:
         action_reopened: Action reopened
         action_rescheduled: Due date postponed
         action_reassigned: Person in charge changed
+        review_scheduled: Review planned
+        review_recorded: Review recorded
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

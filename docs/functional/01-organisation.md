@@ -71,3 +71,27 @@ un refus n'a aucun autre effet, et le plan n'établit **aucune conformité** ni 
 - **Lecture** : les représentants voient tout le plan ; une autre personne de l'espace ne voit que
   les actions dont elle est responsable. Pour tous les autres, rien n'existe (404).
 - Un justificatif est pour l'instant une **référence**, pas un fichier déposé.
+
+### Relances et révisions
+
+Chaque matin, `app:plans:remind` signale ce qui attend (LOT 04, § 2). Une relance **ne décide de
+rien** et n'a aucun autre effet.
+
+| Ce qui attend                                       | Relances par défaut                          | Destinataire                                                 |
+| --------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------ |
+| Suggestion sans décision, consultée ou non          | J+7, puis J+15                               | Représentants                                                |
+| Suggestion reportée                                 | Le jour de réexamen choisi                   | Représentants                                                |
+| Action à réaliser                                   | J−30, J−7, puis une fois l'échéance dépassée | Responsable ; à défaut d'accès en vigueur, les représentants |
+| Révision d'un document, d'un exercice ou d'un RETEX | J−30, J−7, puis une fois dépassée            | Représentants                                                |
+
+- Une seule notification par personne et par organisation à chaque passage. La même relance n'est
+  jamais envoyée deux fois ; une nouvelle échéance ou une réouverture a les siennes. Après un
+  passage manqué, seule la relance du jour part.
+- La notification et l'e-mail récapitulatif nomment **l'organisation, jamais le contenu** du plan.
+- Une décision, un report, une réalisation déclarée, une réaffectation ou la perte de l'accès arrête
+  les relances : la notification devient « sans objet » et ne part plus par e-mail. Elle n'est pas
+  marquée comme lue. Le plan garde la trace des envois, distincts de la consultation et de la décision.
+- **Révisions** : dernière revue, prochaine revue, résultat et suite. L'élément est désigné par son
+  nom, rien n'en est copié.
+- Délais réglables pour toute la plateforme : `PLAN_REMINDER_WAITING_FIRST`,
+  `PLAN_REMINDER_WAITING_SECOND`, `PLAN_REMINDER_DUE_EARLY`, `PLAN_REMINDER_DUE_NEAR` (en jours).

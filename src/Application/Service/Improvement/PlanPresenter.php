@@ -10,17 +10,22 @@ use App\Domain\Entity\ActionProof;
 use App\Domain\Entity\Organisation;
 use App\Domain\Entity\OrganisationAccess;
 use App\Domain\Entity\PlanAction;
+use App\Domain\Entity\PlanReminder;
+use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\Account\AccountNotFoundException;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
 use App\Domain\Port\Repository\OrganisationRepositoryInterface;
+use App\Domain\Port\Repository\PlanReminderRepositoryInterface;
 use App\Domain\ReadModel\Improvement\ActionProofDetails;
 use App\Domain\ReadModel\Improvement\ImprovementPlan;
 use App\Domain\ReadModel\Improvement\PlanActionDetails;
 use App\Domain\ReadModel\Improvement\PlanEventDetails;
 use App\Domain\ReadModel\Improvement\PlanPerson;
+use App\Domain\ReadModel\Improvement\PlanReminderDetails;
+use App\Domain\ReadModel\Improvement\PlanReviewDetails;
 use App\Domain\ReadModel\Improvement\PlanSuggestionDetails;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Organisation\OrganisationId;
@@ -35,6 +40,7 @@ final readonly class PlanPresenter
         private OrganisationRepositoryInterface $organisations,
         private ImprovementPlanRepositoryInterface $plans,
         private PlanReferences $references,
+        private PlanReminderRepositoryInterface $reminders,
         private AccountRepositoryInterface $accounts,
         private ClockInterface $clock,
     ) {}
@@ -68,6 +74,7 @@ final readonly class PlanPresenter
             $actions,
             $manages ? $this->references->of($organisation) : [],
             $people,
+            $manages ? array_map($this->review(...), $this->plans->reviewsOf($organisation->id())) : [],
         );
     }
 
@@ -95,6 +102,7 @@ final readonly class PlanPresenter
             $this->name($suggestion->submittedBy()),
             $suggestion->submittedAt(),
             $this->history($suggestion->organisationId(), $suggestion->id()->value()),
+            $this->remindersOf($suggestion->id()->value()),
         );
     }
 
@@ -122,7 +130,38 @@ final readonly class PlanPresenter
             $action->isLateAt($now),
             $proofs,
             $this->history($action->organisationId(), $action->id()->value()),
+            $this->remindersOf($action->id()->value()),
         );
+    }
+
+    /**
+     * @throws AccountNotFoundException
+     */
+    public function review(PlanReview $review): PlanReviewDetails
+    {
+        return new PlanReviewDetails(
+            $review->id()->value(),
+            $review->organisationId()->value(),
+            $review->kind()->value,
+            $review->title()->value(),
+            $review->lastReviewedOn()?->value(),
+            $review->nextReviewOn()?->value(),
+            $review->outcome()?->value(),
+            $review->followUp()?->value(),
+            $review->isOverdueAt($this->clock->now()),
+            $this->remindersOf($review->id()->value()),
+            $this->history($review->organisationId(), $review->id()->value()),
+        );
+    }
+
+    /**
+     * @return list<PlanReminderDetails>
+     *
+     * @throws AccountNotFoundException
+     */
+    private function remindersOf(string $subjectId): array
+    {
+        return array_map(fn (PlanReminder $reminder): PlanReminderDetails => new PlanReminderDetails($reminder->step()->value, $this->name($reminder->recipientId()), $reminder->sentAt(), null !== $reminder->settledAt()), $this->reminders->ofSubject($subjectId));
     }
 
     /**

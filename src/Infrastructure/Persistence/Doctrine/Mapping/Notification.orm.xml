@@ -12,5 +12,6 @@
         <field name="subject" type="string" length="200"/>
         <field name="createdAt" type="datetime_immutable"/>
         <field name="readAt" type="datetime_immutable" nullable="true"/>
+        <field name="closedAt" type="datetime_immutable" nullable="true"/>
     </entity>
 </doctrine-mapping>

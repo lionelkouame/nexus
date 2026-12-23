@@ -14,10 +14,11 @@ final readonly class NotificationDetails
         public string $subject,
         public bool $read,
         public \DateTimeImmutable $createdAt,
+        public bool $closed = false,
     ) {}
 
     public static function of(Notification $notification): self
     {
-        return new self($notification->id()->value(), $notification->type()->value, $notification->subject(), $notification->isRead(), $notification->createdAt());
+        return new self($notification->id()->value(), $notification->type()->value, $notification->subject(), $notification->isRead(), $notification->createdAt(), $notification->isClosed());
     }
 }

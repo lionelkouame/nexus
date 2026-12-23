@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\ValueObject\Improvement;
 
 /**
- * What happened to a suggestion or to an action of the plan.
+ * What happened to a suggestion, an action or a review of the plan.
  */
 enum PlanEventKind: string
 {
@@ -23,4 +23,24 @@ enum PlanEventKind: string
     case ActionReopened = 'action_reopened';
     case ActionRescheduled = 'action_rescheduled';
     case ActionReassigned = 'action_reassigned';
+    case ReviewScheduled = 'review_scheduled';
+    case ReviewRecorded = 'review_recorded';
+
+    /**
+     * Whether the reminders already sent about the subject have no object any more.
+     */
+    public function endsReminders(): bool
+    {
+        return \in_array($this, [
+            self::SuggestionAccepted,
+            self::SuggestionPostponed,
+            self::SuggestionRefused,
+            self::SuggestionWithdrawn,
+            self::ActionDeclared,
+            self::ActionClosed,
+            self::ActionRescheduled,
+            self::ActionReassigned,
+            self::ReviewRecorded,
+        ], true);
+    }
 }

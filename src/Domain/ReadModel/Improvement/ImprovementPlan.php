@@ -15,6 +15,7 @@ final readonly class ImprovementPlan
      * @param list<PlanActionDetails>     $actions
      * @param list<PlanReference>         $references  offered to the representatives
      * @param list<PlanPerson>            $people      offered to the representatives
+     * @param list<PlanReviewDetails>     $reviews     shown to the representatives
      */
     public function __construct(
         public string $organisationId,
@@ -24,5 +25,6 @@ final readonly class ImprovementPlan
         public array $actions,
         public array $references,
         public array $people,
+        public array $reviews,
     ) {}
 }

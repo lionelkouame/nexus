@@ -15,4 +15,5 @@ enum NotificationType: string
     case MissionAssigned = 'mission_assigned';
     case ContributionValidated = 'contribution_validated';
     case MissionDueSoon = 'mission_due_soon';
+    case PlanReminder = 'plan_reminder';
 }

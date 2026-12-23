@@ -7,22 +7,27 @@ namespace App\Application\Service\Improvement;
 use App\Domain\Entity\ActionProof;
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
+use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
+use App\Domain\Exception\InvalidValueException;
 use App\Domain\Port\Identity\IdGeneratorInterface;
 use App\Domain\Port\Persistence\TransactionInterface;
 use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Improvement\PlanEventId;
 use App\Domain\ValueObject\Improvement\PlanEventKind;
+use App\Domain\ValueObject\Organisation\OrganisationId;
 use App\Domain\ValueObject\Shared\Text;
 
 /**
- * Saves what a decision touched in a plan and its history, all together or not at all.
+ * Saves what a decision touched in a plan and its history, and stops the reminders it leaves without
+ * object, all together or not at all.
  */
 final readonly class PlanJournal
 {
     public function __construct(
         private ImprovementPlanRepositoryInterface $plans,
+        private PlanReminders $reminders,
         private TransactionInterface $transaction,
         private IdGeneratorInterface $idGenerator,
     ) {}
@@ -37,7 +42,7 @@ final readonly class PlanJournal
             if (null !== $opened) {
                 $this->plans->saveAction($opened);
             }
-            $this->plans->addEvent(new PlanEvent(PlanEventId::make($this->idGenerator->generate()), $suggestion->organisationId(), $suggestion->id()->value(), $kind, $note, $actorId, $now));
+            $this->event($suggestion->organisationId(), $suggestion->id()->value(), $kind, $note, $actorId, $now);
         });
     }
 
@@ -48,7 +53,26 @@ final readonly class PlanJournal
             if (null !== $proof) {
                 $this->plans->addProof($proof);
             }
-            $this->plans->addEvent(new PlanEvent(PlanEventId::make($this->idGenerator->generate()), $action->organisationId(), $action->id()->value(), $kind, $note, $actorId, $now));
+            $this->event($action->organisationId(), $action->id()->value(), $kind, $note, $actorId, $now);
         });
+    }
+
+    public function review(PlanReview $review, PlanEventKind $kind, ?Text $note, AccountId $actorId, \DateTimeImmutable $now): void
+    {
+        $this->transaction->run(function () use ($review, $kind, $note, $actorId, $now): void {
+            $this->plans->saveReview($review);
+            $this->event($review->organisationId(), $review->id()->value(), $kind, $note, $actorId, $now);
+        });
+    }
+
+    /**
+     * @throws InvalidValueException
+     */
+    private function event(OrganisationId $organisationId, string $subjectId, PlanEventKind $kind, ?Text $note, AccountId $actorId, \DateTimeImmutable $now): void
+    {
+        $this->plans->addEvent(new PlanEvent(PlanEventId::make($this->idGenerator->generate()), $organisationId, $subjectId, $kind, $note, $actorId, $now));
+        if ($kind->endsReminders()) {
+            $this->reminders->settleSubject($subjectId, $now);
+        }
     }
 }

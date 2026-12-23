@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\PlanReminder" table="plan_reminders">
+        <indexes>
+            <index name="idx_plan_reminders_organisation" columns="organisation_id"/>
+            <index name="idx_plan_reminders_notification" columns="notification_id"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_plan_reminders_step" columns="subject_id,recipient_id,step,reference_on,round"/>
+        </unique-constraints>
+        <id name="id" type="plan_reminder_id" column="id"/>
+        <field name="organisationId" type="organisation_id"/>
+        <field name="subjectId" type="guid"/>
+        <field name="step" type="string" length="20" enum-type="App\Domain\ValueObject\Improvement\ReminderStep"/>
+        <field name="referenceOn" type="day"/>
+        <field name="round" type="integer"/>
+        <field name="recipientId" type="account_id"/>
+        <field name="notificationId" type="notification_id"/>
+        <field name="sentAt" type="datetime_immutable"/>
+        <field name="settledAt" type="datetime_immutable" nullable="true"/>
+        <field name="version" type="integer" version="true"/>
+    </entity>
+</doctrine-mapping>

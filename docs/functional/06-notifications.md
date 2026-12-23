@@ -8,3 +8,5 @@
 - Le **récapitulatif** est envoyé par une tâche planifiée horaire
   (`app:notifications:send-digests`, Symfony Scheduler) qui respecte la fréquence et la plage de
   silence de chacun.
+- Les **relances du plan d'amélioration** d'une organisation ([espace privé](01-organisation.md))
+  arrivent au même endroit. Une notification devenue **sans objet** n'est plus comptée ni envoyée.

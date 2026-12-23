@@ -11,6 +11,8 @@ use ApiPlatform\OpenApi\Model\Operation;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\AddActionProofProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\AdvancePlanActionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\DecidePlanSuggestionProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\RecordPlanReviewProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SchedulePlanReviewProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SubmitSuggestionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\GetImprovementPlanProvider;
 
@@ -65,6 +67,25 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\Ge
             output: PlanActionOutput::class,
             read: false,
             processor: AddActionProofProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/organisations/{id}/plan-reviews',
+            openapi: new Operation(tags: self::TAGS, summary: 'Plan the review of a document, an exercise or an exercise review (representatives)'),
+            security: "is_granted('ROLE_USER')",
+            input: SchedulePlanReviewInput::class,
+            output: PlanReviewOutput::class,
+            read: false,
+            processor: SchedulePlanReviewProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/plan-reviews/{id}/result',
+            openapi: new Operation(tags: self::TAGS, summary: 'Note the result of a review made today, what follows and the next one (representatives)'),
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: RecordPlanReviewInput::class,
+            output: PlanReviewOutput::class,
+            read: false,
+            processor: RecordPlanReviewProcessor::class,
         ),
     ],
     routePrefix: '/v1',

@@ -320,6 +320,7 @@ attestation:
     issued: L'attestation a été délivrée.
     issued_list: Attestations délivrées
 notification:
+    closed: sans objet
     title: Notifications
     unread: "%count% notification(s) non lue(s)"
     read_all: Tout marquer comme lu
@@ -332,6 +333,7 @@ notification:
         mission_assigned: "Vous avez été affecté à la mission « %subject% »."
         contribution_validated: "Votre contribution à la mission « %subject% » a été validée."
         mission_due_soon: "La mission « %subject% » arrive à échéance."
+        plan_reminder: "Des éléments vous attendent dans le plan d'amélioration de « %subject% »."
 preference:
     title: Mes préférences
     help: Les heures de silence sont exprimées en heures UTC (de 0 à 23) ; laissez-les vides pour ne pas en avoir.
@@ -1150,6 +1152,37 @@ improvement:
         postpone: "Reporter la suggestion %number%"
         refuse: "Refuser la suggestion %number%"
         withdraw: "Retirer la suggestion %number%"
+    reviews: Révisions
+    reviews_rule: "Les documents, exercices et RETEX que l'organisation a décidé de revoir. Une révision en retard n'a aucun autre effet qu'une relance."
+    review_number: "Révision %number%"
+    review_kind_label: Élément à revoir
+    review_kind:
+        document: Document
+        exercise: Exercice
+        exercise_review: RETEX
+    review_item: "Nom de l'élément"
+    review_overdue: Révision en retard
+    last_reviewed_on: Dernière revue
+    last_reviewed_field: "Dernière revue, si elle est connue"
+    next_review_on: Prochaine revue
+    next_review_field: "Prochaine revue de l'élément %number%, s'il y en a une"
+    no_next_review: Non programmée
+    outcome: Résultat
+    outcome_field: "Résultat de la révision %number%"
+    follow_up: Suite
+    follow_up_field: "Suite de la révision %number%"
+    record_review: "Enregistrer la révision %number%"
+    no_review: Aucune révision programmée.
+    schedule_review: Programmer la révision
+    reminders: "Relances envoyées :"
+    reminder_settled: sans objet
+    reminder:
+        waiting_first: "première relance, sans décision"
+        waiting_second: "seconde relance, sans décision"
+        review_day: jour de réexamen
+        due_early: échéance à venir
+        due_near: échéance proche
+        overdue: échéance dépassée
     note: Noter une suggestion
     note_submit: Ajouter au plan
     send: Envoyer une suggestion
@@ -1171,6 +1204,8 @@ improvement:
         reschedule: "L'échéance est reportée."
         reassign: "L'action est réaffectée."
         add_proof: Le justificatif est ajouté.
+        schedule_review: La révision est programmée.
+        record_review: Le résultat de la révision est enregistré.
     history: Historique
     event:
         suggestion_received: Suggestion reçue
@@ -1187,6 +1222,8 @@ improvement:
         action_reopened: Action rouverte
         action_rescheduled: Échéance reportée
         action_reassigned: Responsable changé
+        review_scheduled: Révision programmée
+        review_recorded: Révision enregistrée
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

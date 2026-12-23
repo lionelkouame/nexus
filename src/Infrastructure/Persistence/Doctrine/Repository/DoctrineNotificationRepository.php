@@ -35,11 +35,11 @@ final readonly class DoctrineNotificationRepository implements NotificationRepos
 
     public function unreadOf(AccountId $accountId): array
     {
-        return $this->entityManager->getRepository(Notification::class)->findBy(['accountId' => $accountId, 'readAt' => null]);
+        return $this->entityManager->getRepository(Notification::class)->findBy(['accountId' => $accountId, 'readAt' => null, 'closedAt' => null]);
     }
 
     public function countUnread(AccountId $accountId): int
     {
-        return $this->entityManager->getRepository(Notification::class)->count(['accountId' => $accountId, 'readAt' => null]);
+        return $this->entityManager->getRepository(Notification::class)->count(['accountId' => $accountId, 'readAt' => null, 'closedAt' => null]);
     }
 }

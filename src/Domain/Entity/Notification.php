@@ -14,6 +14,7 @@ use App\Domain\ValueObject\Notification\NotificationType;
 final class Notification
 {
     private ?\DateTimeImmutable $readAt = null;
+    private ?\DateTimeImmutable $closedAt = null;
 
     public function __construct(
         private NotificationId $id,
@@ -33,6 +34,19 @@ final class Notification
     public function isRead(): bool
     {
         return null !== $this->readAt;
+    }
+
+    /**
+     * It has no object any more: it is not counted nor emailed again. That is not reading it.
+     */
+    public function close(\DateTimeImmutable $now): void
+    {
+        $this->closedAt ??= $now;
+    }
+
+    public function isClosed(): bool
+    {
+        return null !== $this->closedAt;
     }
 
     public function belongsTo(AccountId $accountId): bool

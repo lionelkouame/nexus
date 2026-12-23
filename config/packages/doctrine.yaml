@@ -44,6 +44,8 @@ doctrine:
             plan_action_id: App\Infrastructure\Persistence\Doctrine\Type\PlanActionIdType
             action_proof_id: App\Infrastructure\Persistence\Doctrine\Type\ActionProofIdType
             plan_event_id: App\Infrastructure\Persistence\Doctrine\Type\PlanEventIdType
+            plan_review_id: App\Infrastructure\Persistence\Doctrine\Type\PlanReviewIdType
+            plan_reminder_id: App\Infrastructure\Persistence\Doctrine\Type\PlanReminderIdType
             membership_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipIdType
             mandate_id: App\Infrastructure\Persistence\Doctrine\Type\MandateIdType
             delegation_id: App\Infrastructure\Persistence\Doctrine\Type\DelegationIdType
