@@ -938,6 +938,8 @@ watch:
         change_rejected: "Change %number% rejected"
         change_withdrawn: "Change %number% withdrawn"
 organisation:
+    fictitious: Fictitious
+    fictitious_field: Fictitious organisation (demonstration or training), never counted in the reports
     title: Member organisations
     intro: The organisations attached to this national association. You see their administrative record, never the content of their private space.
     none: No organisation is registered.
@@ -1413,6 +1415,50 @@ expertise:
         validate: The version is validated and delivered to the organisation.
         request_changes: Changes are asked for.
         assign: The person is assigned.
+collective:
+    sharing: Shared indicators
+    sharing_rule: You choose, indicator by indicator, what the association may count. Without an answer nothing is counted, and nothing is held against you. A withdrawal works at once, for past periods too. Your plan and your report stay private.
+    save: Save my choices
+    saved: Your choices are saved.
+    decisions: Decisions taken
+    no_decision: No decision.
+    level:
+        none: Do not share
+        national: With the national association (totals)
+        international: With the national association, and anonymised with ADESS International
+    indicator:
+        observed_activity: Observed activity
+        requests: Requests for expertise
+        documented_actions: Documented actions and exercises
+        collective_needs: Collective needs
+    measure:
+        active_organisations: Organisations whose plan was used over the period
+        expertise_requests: Requests for expertise sent
+        actions_followed: Actions followed at the end of the period
+        actions_documented: Of which with at least one proof
+        actions_verified: Of which verified
+        need_guide: Guides asked for
+        need_template: Templates asked for
+        need_recommendation: Recommendations asked for
+        need_fictitious_exercise: Fictitious exercises asked for
+    state:
+        shared: Shared
+        no_activity: No activity
+        no_data: No data
+        not_shared: Not shared or withdrawn
+        no_answer: No answer
+    national: Collective report
+    national_rule: These totals come only from the organisations that allowed each indicator. They are no score, no ranking and no opinion on compliance. No answer does not mean no activity.
+    organisations: "%count% admitted organisation(s)."
+    fictitious_excluded: "%count% fictitious organisation(s) excluded."
+    not_available: Not available
+    international: International report
+    international_rule: Anonymised totals, from the organisations that allowed it. A figure that fewer than %threshold% organisations account for is not published.
+    quarter: "Finished quarter (for example: 2026-Q3)"
+    others: Other associations, together
+    published_total: Published total
+    not_published: Not published
+    withheld: "Part of it is not published: fewer than %threshold% organisations are concerned."
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

@@ -17,4 +17,11 @@ final class EnvironmentComponentAccessTest extends TestCase
             self::assertFalse(new EnvironmentComponentAccess($value)->isOpen(Component::GlobalCrisis), $value);
         }
     }
+
+    public function testTheInternationalReportsStayClosedUntilTheyAreOpened(): void
+    {
+        self::assertFalse(new EnvironmentComponentAccess('demonstration')->isOpen(Component::InternationalReports));
+        self::assertFalse(new EnvironmentComponentAccess('closed', 'demonstration')->isOpen(Component::InternationalReports));
+        self::assertTrue(new EnvironmentComponentAccess('closed', 'open')->isOpen(Component::InternationalReports));
+    }
 }

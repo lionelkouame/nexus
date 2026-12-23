@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'collective.national'|trans }} · {{ report.structureName }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'collective.national'|trans }} · {{ report.structureName }}</h1>
+    <p>{{ 'report.period'|trans }} : {{ report.from|date('d/m/Y') }} – {{ report.to|date('d/m/Y') }}. {{ 'report.generated_at'|trans }} : {{ report.generatedAt|date('d/m/Y H:i') }}.</p>
+    <p>{{ 'collective.national_rule'|trans }}</p>
+    <form method="get">
+        <div class="field">
+            <label for="from">{{ 'report.from'|trans }}</label>
+            <input type="date" id="from" name="from" value="{{ report.from }}">
+        </div>
+        <div class="field">
+            <label for="to">{{ 'report.to'|trans }}</label>
+            <input type="date" id="to" name="to" value="{{ report.to }}">
+        </div>
+        <button type="submit">{{ 'report.show'|trans }}</button>
+    </form>
+    <p>{{ 'collective.organisations'|trans({'%count%': report.organisations}) }} {{ 'collective.fictitious_excluded'|trans({'%count%': report.fictitiousExcluded}) }}</p>
+    {% for figures in report.indicators %}
+        <h2>{{ ('collective.indicator.' ~ figures.indicator)|trans }}</h2>
+        <table>
+            <tbody>
+                {% for measure, value in figures.measures %}
+                    <tr><th scope="row">{{ ('collective.measure.' ~ measure)|trans }}</th><td>{{ value ?? 'collective.not_available'|trans }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p>{% for state, count in figures.answers %}{{ ('collective.state.' ~ state)|trans }} : {{ count }}{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
+    {% endfor %}
+{% endblock %}

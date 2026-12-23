@@ -63,6 +63,12 @@ services:
     App\Domain\Port\Repository\ImprovementPlanRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineImprovementPlanRepository'
     App\Domain\Port\Repository\PlanReminderRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrinePlanReminderRepository'
     App\Domain\Port\Repository\ExpertiseRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExpertiseRepository'
+    App\Domain\Port\Repository\IndicatorSharingRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineIndicatorSharingRepository'
+
+    # Under this number of organisations, an international figure is not published (LOT 04, § 7).
+    App\Domain\ValueObject\Report\SmallCountThreshold:
+        arguments:
+            $value: '%env(int:COLLECTIVE_REPORT_THRESHOLD)%'
     App\Domain\Port\Repository\ArticleDecisionRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineArticleDecisionRepository'
     App\Domain\Port\Repository\ExceptionalAccessRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExceptionalAccessRepository'
     App\Domain\Port\Repository\MembershipRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineMembershipRepository'

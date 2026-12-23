@@ -27,6 +27,6 @@ final readonly class RegisterOrganisationProcessor implements ProcessorInterface
      */
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): OrganisationOutput
     {
-        return OrganisationOutput::fromReadModel($this->useCase->execute(new RegisterOrganisationRequest($this->currentUser->id(), $uriVariables['structureId'] ?? '', $data->name, $data->legalIdentifier))->readModel);
+        return OrganisationOutput::fromReadModel($this->useCase->execute(new RegisterOrganisationRequest($this->currentUser->id(), $uriVariables['structureId'] ?? '', $data->name, $data->legalIdentifier, $data->fictitious))->readModel);
     }
 }

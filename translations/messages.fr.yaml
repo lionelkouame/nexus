@@ -938,6 +938,8 @@ watch:
         change_rejected: "Évolution %number% rejetée"
         change_withdrawn: "Évolution %number% retirée"
 organisation:
+    fictitious: Fictive
+    fictitious_field: "Organisation fictive (démonstration ou formation), jamais comptée dans les bilans"
     title: Organisations adhérentes
     intro: "Les organisations rattachées à cette association nationale. Vous voyez leur dossier administratif, jamais le contenu de leur espace privé."
     none: Aucune organisation enregistrée.
@@ -1413,6 +1415,50 @@ expertise:
         validate: "La version est validée et remise à l'organisation."
         request_changes: La reprise est demandée.
         assign: La personne est affectée.
+collective:
+    sharing: "Indicateurs partagés"
+    sharing_rule: "Vous choisissez, indicateur par indicateur, ce que l'association peut compter. Sans réponse, rien n'est compté et rien ne vous est reproché. Un retrait prend effet tout de suite, y compris pour les périodes passées. Votre plan et votre rapport restent privés."
+    save: Enregistrer mes choix
+    saved: Vos choix sont enregistrés.
+    decisions: Décisions prises
+    no_decision: Aucune décision.
+    level:
+        none: Ne pas partager
+        national: "Avec l'association nationale (totaux)"
+        international: "Avec l'association nationale, et ADESS International sous forme anonymisée"
+    indicator:
+        observed_activity: Activité observée
+        requests: "Demandes d'expertise"
+        documented_actions: Actions et exercices documentés
+        collective_needs: Besoins collectifs
+    measure:
+        active_organisations: Organisations dont le plan a vécu sur la période
+        expertise_requests: "Demandes d'expertise envoyées"
+        actions_followed: Actions suivies en fin de période
+        actions_documented: Dont avec au moins une preuve
+        actions_verified: Dont vérifiées
+        need_guide: Guides demandés
+        need_template: Trames demandées
+        need_recommendation: Recommandations demandées
+        need_fictitious_exercise: Exercices fictifs demandés
+    state:
+        shared: Partagé
+        no_activity: Aucune activité
+        no_data: Données absentes
+        not_shared: Non partagé ou retiré
+        no_answer: Sans réponse
+    national: Bilan collectif
+    national_rule: "Ces totaux viennent des seules organisations qui ont autorisé chaque indicateur. Ils ne sont ni un score, ni un classement, ni un avis de conformité. L'absence de réponse n'est pas une absence d'activité."
+    organisations: "%count% organisation(s) admise(s)."
+    fictitious_excluded: "%count% organisation(s) fictive(s) exclue(s)."
+    not_available: Non disponible
+    international: Bilan international
+    international_rule: "Totaux anonymisés, issus des organisations qui l'ont autorisé. Un chiffre porté par moins de %threshold% organisations n'est pas publié."
+    quarter: "Trimestre terminé (exemple : 2026-Q3)"
+    others: Autres associations, regroupées
+    published_total: Total publié
+    not_published: Non publié
+    withheld: "Une partie n'est pas publiée : moins de %threshold% organisations concernées."
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

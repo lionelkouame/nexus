@@ -13,5 +13,6 @@ final readonly class RegisterOrganisationRequest implements UseCaseRequestInterf
         public string $structureId,
         public string $name,
         public string $legalIdentifier,
+        public bool $fictitious = false,
     ) {}
 }

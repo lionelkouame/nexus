@@ -12,6 +12,7 @@
         <field name="legalIdentifier" type="label" length="50"/>
         <field name="registeredBy" type="account_id"/>
         <field name="registeredAt" type="datetime_immutable"/>
+        <field name="fictitious" type="boolean"/>
         <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Organisation\OrganisationStatus"/>
         <field name="agreementReference" type="label" nullable="true"/>
         <field name="eligibility" type="string" length="20" enum-type="App\Domain\ValueObject\Organisation\EligibilityDecision"/>

@@ -35,5 +35,6 @@ final readonly class OrganisationRecord
         public array $history,
         public bool $administers,
         public bool $decides,
+        public bool $fictitious,
     ) {}
 }

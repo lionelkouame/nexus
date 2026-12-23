@@ -5,7 +5,7 @@
 {% block body %}
     <p><a href="{{ path('structure_organisations', {id: organisation.structureId}) }}">{{ 'organisation.back'|trans }}</a></p>
     <h1>{{ organisation.name }}</h1>
-    <p><span class="badge">{{ ('organisation.status.' ~ organisation.status)|trans }}</span> {{ organisation.legalIdentifier }}{% if organisation.agreementReference %} · {{ organisation.agreementReference }}{% endif %}</p>
+    <p><span class="badge">{{ ('organisation.status.' ~ organisation.status)|trans }}</span>{% if organisation.fictitious %} <span class="badge">{{ 'organisation.fictitious'|trans }}</span>{% endif %} {{ organisation.legalIdentifier }}{% if organisation.agreementReference %} · {{ organisation.agreementReference }}{% endif %}</p>
     <p class="muted">{{ 'organisation.record_notice'|trans }}</p>
 
     {% if organisation.administers and organisation.status != 'ended' %}

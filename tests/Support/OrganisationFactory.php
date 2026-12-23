@@ -31,10 +31,10 @@ final readonly class OrganisationFactory
     /**
      * @return string the organisation id
      */
-    public function admitted(string $structureId, string $representative, string $name = 'Alpha fictive'): string
+    public function admitted(string $structureId, string $representative, string $name = 'Alpha fictive', bool $fictitious = false, ?\DateTimeImmutable $registeredAt = null): string
     {
         $account = $this->account($representative);
-        $organisation = new Organisation(OrganisationId::make(self::id()), StructureId::make($structureId), new Label($name), new Label('FICTIF-'.substr(self::id(), -12)), $account, new \DateTimeImmutable());
+        $organisation = new Organisation(OrganisationId::make(self::id()), StructureId::make($structureId), new Label($name), new Label('FICTIF-'.substr(self::id(), -12)), $account, $registeredAt ?? new \DateTimeImmutable(), $fictitious);
         $organisation->admit(new Label('Convention fictive'));
         $this->organisations->save($organisation);
         $this->access($organisation->id()->value(), $representative, true);

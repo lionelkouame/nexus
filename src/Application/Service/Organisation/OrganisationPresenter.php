@@ -51,6 +51,7 @@ final readonly class OrganisationPresenter
             array_map($this->event(...), $this->organisations->eventsOf($organisation->id())),
             $this->access->administers($reader, $organisation->structureId()),
             $this->access->decides($reader, $organisation->structureId()),
+            $organisation->isFictitious(),
         );
     }
 

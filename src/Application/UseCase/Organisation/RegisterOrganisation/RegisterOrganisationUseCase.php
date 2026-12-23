@@ -68,7 +68,7 @@ final readonly class RegisterOrganisationUseCase implements UseCaseInterface
             throw InvalidOrganisationException::nationalStructureOnly();
         }
         $now = $this->clock->now();
-        $organisation = new Organisation(OrganisationId::make($this->idGenerator->generate()), $structure->id(), new Label($request->name), new Label($request->legalIdentifier, 50), $actor->id(), $now);
+        $organisation = new Organisation(OrganisationId::make($this->idGenerator->generate()), $structure->id(), new Label($request->name), new Label($request->legalIdentifier, 50), $actor->id(), $now, $request->fictitious);
         $this->journal->organisation($organisation, OrganisationEventKind::Registered, null, $actor->id(), $now);
 
         return new RegisterOrganisationResponse($this->presenter->record($actor, $organisation));

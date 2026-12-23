@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'collective.sharing'|trans }} · {{ sharing.organisationName }}{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('organisation_space', {id: sharing.organisationId}) }}">{{ 'improvement.back'|trans }}</a></p>
+    <h1>{{ 'collective.sharing'|trans }} · {{ sharing.organisationName }}</h1>
+    <p>{{ 'collective.sharing_rule'|trans }}</p>
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('sharing-' ~ sharing.organisationId) }}">
+        {% for indicator, level in sharing.levels %}
+            <div class="field">
+                <label for="{{ indicator }}">{{ ('collective.indicator.' ~ indicator)|trans }}</label>
+                <select id="{{ indicator }}" name="{{ indicator }}">
+                    {% if level is null %}<option value="">{{ 'collective.state.no_answer'|trans }}</option>{% endif %}
+                    {% for choice in choices %}<option value="{{ choice }}"{% if choice == level %} selected{% endif %}>{{ ('collective.level.' ~ choice)|trans }}</option>{% endfor %}
+                </select>
+            </div>
+        {% endfor %}
+        <button type="submit">{{ 'collective.save'|trans }}</button>
+    </form>
+    <h2>{{ 'collective.decisions'|trans }}</h2>
+    <ul>
+        {% for decision in sharing.decisions %}
+            <li>{{ decision.decidedAt|date('d/m/Y H:i') }} · {{ ('collective.indicator.' ~ decision.indicator)|trans }} : {{ ('collective.level.' ~ decision.level)|trans }} · {{ decision.decidedByName }}</li>
+        {% else %}
+            <li>{{ 'collective.no_decision'|trans }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

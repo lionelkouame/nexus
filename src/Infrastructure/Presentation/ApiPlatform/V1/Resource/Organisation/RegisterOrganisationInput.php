@@ -15,4 +15,7 @@ final class RegisterOrganisationInput
     #[Assert\NotBlank]
     #[Assert\Length(max: 50)]
     public string $legalIdentifier = '';
+
+    /** For a demonstration or a training: never counted in the reports. */
+    public bool $fictitious = false;
 }

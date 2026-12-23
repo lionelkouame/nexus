@@ -136,3 +136,28 @@ veille de l'association n'apprend ni quelles organisations ni quelles actions so
 - Les suggestions à décider ou à réexaminer et les révisions sont données **à ce jour**.
 - Aucun score, aucun classement, aucune mesure de conformité. L'efficacité est « non évaluée ».
 - Le rapport ne part jamais tout seul : ni envoi périodique, ni partage avec l'association.
+
+### Bilans collectifs
+
+Une organisation choisit, **indicateur par indicateur**, ce qui peut être compté hors de son espace
+(`/fr/organisations/{id}/espace/partage`, LOT 04, § 7). Quatre indicateurs existent : activité
+observée, demandes d'expertise, actions et exercices documentés, besoins collectifs. Chacun est
+partagé avec l'association nationale, avec elle et ADESS International, ou pas du tout. Un plan
+n'est pas même lu pour un indicateur non partagé. Rien n'étant stocké, un **retrait prend effet tout
+de suite**, y compris pour les périodes passées.
+
+- **Bilan national** (`/fr/structures/{id}/bilan-collectif`, administrateurs de l'association) : des
+  totaux, sans nommer d'organisation. Il distingue *partagé*, *aucune activité*, *données absentes*,
+  *non partagé ou retiré* et *sans réponse*. Un total que personne ne partage est « non disponible »,
+  jamais zéro.
+- **Bilan international** (`/fr/bilan-international`, administrateurs d'International) : fermé tant que
+  `INTERNATIONAL_REPORTS_ACCESS` ne vaut pas `open`. Il porte sur un **trimestre terminé**. Un chiffre
+  n'est publié que si au moins `COLLECTIVE_REPORT_THRESHOLD` organisations y contribuent (5 par
+  défaut, 3 au minimum, **valeur à fixer par l'ADESS**). Les autres associations sont regroupées selon
+  la même règle, et le total n'additionne que ce qui est publié.
+- Une organisation enregistrée comme **fictive** n'est comptée dans aucun bilan ; seul leur nombre est
+  indiqué au bilan national.
+
+Aucun score, taux, classement ni avis de conformité n'est produit. Limite connue : comparer deux
+éditions d'un même trimestre, avant et après un retrait, peut révéler la part de l'organisation qui
+s'est retirée.
