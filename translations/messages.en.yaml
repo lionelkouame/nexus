@@ -710,6 +710,8 @@ media:
     none: The media library is empty.
 second_factor:
     title: Two-factor authentication
+    mandatory_notice: Two-factor authentication is mandatory to administer the platform or a structure and to exercise a power held by mandate or by delegation. Until it is active, these rights wait.
+    mandatory_help: An administrative account, or a person who holds a power by mandate or by delegation, cannot deactivate it.
     intro: After your password, a one-time code from your authenticator application (FreeOTP, Aegis, Google Authenticator…) will be asked.
     code: Verification code
     state_on: Two-factor authentication active

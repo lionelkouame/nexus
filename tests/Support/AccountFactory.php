@@ -30,12 +30,20 @@ final readonly class AccountFactory
     ) {}
 
     /**
+     * A platform administrator is given a second factor, mandatory for their role (issue #121),
+     * unless $secondFactor says otherwise.
+     *
      * @return string the account id
      */
-    public function create(string $email, string $name = 'Membre ADESS', string $status = 'active', bool $platformAdmin = false): string
+    public function create(string $email, string $name = 'Membre ADESS', string $status = 'active', bool $platformAdmin = false, ?bool $secondFactor = null): string
     {
         if ($platformAdmin) {
-            return $this->createAdmin->execute(new CreatePlatformAdminRequest($email, $name, self::PASSWORD))->readModel->id;
+            $id = $this->createAdmin->execute(new CreatePlatformAdminRequest($email, $name, self::PASSWORD))->readModel->id;
+            if ($secondFactor ?? true) {
+                $this->withSecondFactor($email);
+            }
+
+            return $id;
         }
         $id = $this->register->execute(new RegisterAccountRequest($email, $name, self::PASSWORD))->readModel->id;
         $wanted = AccountStatus::from($status);
@@ -43,6 +51,9 @@ final readonly class AccountFactory
             $account = $this->accounts->get(AccountId::make($id));
             $account->setStatus($wanted);
             $this->accounts->save($account);
+        }
+        if (true === $secondFactor) {
+            $this->withSecondFactor($email);
         }
 
         return $id;
@@ -54,6 +65,9 @@ final readonly class AccountFactory
     public function withSecondFactor(string $email): void
     {
         $account = $this->accounts->findByEmail(new EmailAddress($email)) ?? throw new \LogicException('Unknown account.');
+        if ($account->hasSecondFactor()) {
+            return;
+        }
         $account->proposeSecondFactor(new TotpSecret('JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP'));
         $account->activateSecondFactor(1, RecoveryCodes::fromPlainCodes(['AAAAA-BBBBB']));
         $this->accounts->save($account);

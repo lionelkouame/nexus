@@ -78,6 +78,10 @@ final readonly class GrantDelegationUseCase implements UseCaseInterface
         }
         $power = Power::tryFrom($request->power) ?? throw InvalidMandateException::unknownPower();
         $mandate = $this->authority->mandateGiving($actor, $structure->id(), $power) ?? throw ActionNotAllowedException::competentAuthorityOnly();
+        // Delegating a power is exercising it: it takes the second factor, like any privileged act.
+        if (!$actor->hasSecondFactor()) {
+            throw ActionNotAllowedException::secondFactorRequired();
+        }
 
         $delegate = str_contains($request->delegate, '@')
             ? ($this->accounts->findByEmail(new EmailAddress($request->delegate)) ?? throw AccountNotFoundException::withEmail())

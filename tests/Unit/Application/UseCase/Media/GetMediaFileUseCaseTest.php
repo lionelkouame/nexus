@@ -29,6 +29,7 @@ use App\Domain\ValueObject\Shared\EmailAddress;
 use App\Domain\ValueObject\Shared\Label;
 use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\ValueObject\Structure\StructureId;
+use App\Tests\Support\SecondFactor;
 use PHPUnit\Framework\TestCase;
 
 final class GetMediaFileUseCaseTest extends TestCase
@@ -86,7 +87,7 @@ final class GetMediaFileUseCaseTest extends TestCase
     private static function account(string $id): Account
     {
         if ('platform' === $id) {
-            return Account::platformAdministrator(AccountId::make($id), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), new \DateTimeImmutable());
+            return SecondFactor::enrol(Account::platformAdministrator(AccountId::make($id), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), new \DateTimeImmutable()));
         }
         $account = Account::register(AccountId::make($id), new EmailAddress($id.'@adess.test'), new Label($id), new PasswordHash('h'), new LanguageCode('fr'), new \DateTimeImmutable());
         $account->setStatus(AccountStatus::Active);

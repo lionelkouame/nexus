@@ -27,6 +27,7 @@ use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\ValueObject\Shared\LanguageList;
 use App\Domain\ValueObject\Structure\StructureCode;
 use App\Domain\ValueObject\Structure\StructureId;
+use App\Tests\Support\SecondFactor;
 use PHPUnit\Framework\TestCase;
 
 final class CreateStructureUseCaseTest extends TestCase
@@ -79,7 +80,7 @@ final class CreateStructureUseCaseTest extends TestCase
     private function useCase(StructureRepositoryInterface $repository): CreateStructureUseCase
     {
         $now = new \DateTimeImmutable('2026-12-01');
-        $admin = Account::platformAdministrator(AccountId::make('admin'), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), $now);
+        $admin = SecondFactor::enrol(Account::platformAdministrator(AccountId::make('admin'), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), $now));
         $member = Account::register(AccountId::make('lea'), new EmailAddress('lea@adess.test'), new Label('Léa'), new PasswordHash('h'), new LanguageCode('fr'), $now);
         $member->setStatus(AccountStatus::Active);
         $accounts = $this->createStub(AccountRepositoryInterface::class);

@@ -23,6 +23,7 @@ use App\Domain\ValueObject\Shared\Label;
 use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\ValueObject\Structure\StructureId;
 use App\Tests\Support\AccessRegisters;
+use App\Tests\Support\SecondFactor;
 use PHPUnit\Framework\TestCase;
 
 final class AccessControlTest extends TestCase
@@ -57,6 +58,11 @@ final class AccessControlTest extends TestCase
         $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies());
         $any = StructureId::make('any');
 
+        self::assertFalse($accessControl->hasAdministrativeRight($admin, $any, HabilitationRole::Admin), 'Not without a second factor.');
+        self::assertFalse($accessControl->actsAsPlatformAdmin($admin));
+        self::assertTrue($accessControl->isAdministrative($admin));
+        SecondFactor::enrol($admin);
+        self::assertTrue($accessControl->actsAsPlatformAdmin($admin));
         self::assertTrue($accessControl->hasAdministrativeRight($admin, $any, HabilitationRole::Admin));
         self::assertFalse($accessControl->has($admin, $any, HabilitationRole::Member));
         self::assertNull($accessControl->roleIn($admin, $any));
@@ -128,6 +134,32 @@ final class AccessControlTest extends TestCase
 
         $this->expectException(ActionNotAllowedException::class);
         (new AccessControl($accounts, $this->createStub(HabilitationRepositoryInterface::class), ...AccessRegisters::dependencies()))->actor('p');
+    }
+
+    public function testAdministeringAStructureTakesASecondFactor(): void
+    {
+        $marc = self::account('marc');
+        $france = StructureId::make('fr');
+        $habilitation = new Habilitation(HabilitationId::make('h'), $marc->id(), $france, HabilitationRole::Admin, $marc->id(), new \DateTimeImmutable());
+        $habilitations = $this->createStub(HabilitationRepositoryInterface::class);
+        $habilitations->method('find')->willReturn($habilitation);
+        $habilitations->method('ofAccount')->willReturn([$habilitation]);
+        $accessControl = new AccessControl($this->createStub(AccountRepositoryInterface::class), $habilitations, ...AccessRegisters::dependencies());
+
+        self::assertTrue($accessControl->isAdministrative($marc));
+        self::assertFalse($accessControl->has($marc, $france, HabilitationRole::Admin));
+        self::assertFalse($accessControl->hasAdministrativeRight($marc, $france, HabilitationRole::Admin));
+        self::assertTrue($accessControl->has($marc, $france, HabilitationRole::Coordinator), 'The ordinary uses stay open.');
+        try {
+            $accessControl->require($marc, $france, HabilitationRole::Admin);
+            self::fail('The second factor is required.');
+        } catch (ActionNotAllowedException $exception) {
+            self::assertSame('This sensitive action requires an active two-factor authentication.', $exception->getMessage());
+        }
+
+        SecondFactor::enrol($marc);
+        self::assertTrue($accessControl->has($marc, $france, HabilitationRole::Admin));
+        $accessControl->requireAdministrativeRight($marc, $france, HabilitationRole::Admin);
     }
 
     private static function account(string $id): Account

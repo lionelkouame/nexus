@@ -11,10 +11,10 @@ Fonctionnalité: Mandats, fonctions et délégations
       | ADESS-INT | ADESS International | internationale |      | en,fr   |
       | ADESS-FR  | ADESS France        | nationale      | FR   | fr      |
     Et les comptes suivants existent :
-      | email            | nom                 | statut | administrateur |
-      | marc@adess.test  | Marc Administrateur | actif  | non            |
-      | paule@adess.test | Paule Présidente    | actif  | non            |
-      | chloe@adess.test | Chloé Coordinatrice | actif  | non            |
+      | email            | nom                 | statut | administrateur | double authentification |
+      | marc@adess.test  | Marc Administrateur | actif  | non            | oui                     |
+      | paule@adess.test | Paule Présidente    | actif  | non            | oui                     |
+      | chloe@adess.test | Chloé Coordinatrice | actif  | non            | non                     |
     Et les habilitations suivantes existent :
       | email            | structure | rôle           |
       | marc@adess.test  | ADESS-FR  | administrateur |

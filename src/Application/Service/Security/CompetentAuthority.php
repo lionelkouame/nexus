@@ -56,13 +56,20 @@ final readonly class CompetentAuthority
     }
 
     /**
+     * Exercising a power is a privileged access: it takes an active second factor.
+     *
      * @return string the title under which the account holds the power
      *
      * @throws ActionNotAllowedException
      */
     public function require(Account $account, StructureId $structureId, Power $power): string
     {
-        return $this->titleOf($account, $structureId, $power) ?? throw ActionNotAllowedException::competentAuthorityOnly();
+        $title = $this->titleOf($account, $structureId, $power) ?? throw ActionNotAllowedException::competentAuthorityOnly();
+        if (!$account->hasSecondFactor()) {
+            throw ActionNotAllowedException::secondFactorRequired();
+        }
+
+        return $title;
     }
 
     /**

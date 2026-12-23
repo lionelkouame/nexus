@@ -17,7 +17,25 @@
   fois l'application. La personne la désactive avec un code valide ; un administrateur de la
   plateforme la réinitialise pour un autre compte (appareil perdu), ce qui ferme aussi ses sessions
   et figure dans l'historique des décisions. La clé n'apparaît plus après l'activation. La double
-  validation humaine des actes critiques (PAT-03) est un contrôle distinct, non traité ici.
+  validation humaine des actes critiques (PAT-03) est un contrôle distinct, non traité ici : une
+  double authentification ne vaut jamais double validation.
+- **Double authentification obligatoire** (complément du 14 décembre 2026, Q4). Elle est
+  **obligatoire pour les comptes administratifs** — administrateur de la plateforme, administrateur
+  d'une structure — et pour **tout accès privilégié** : accès exceptionnel, exercice d'un pouvoir
+  tenu par mandat ou par délégation. Sans elle, aucun de ces droits ne s'exerce (403 « This
+  sensitive action requires an active two-factor authentication. ») : le compte garde ses usages
+  courants, dont l'activation elle-même, et ses droits restent en attente ; un administrateur de
+  structure garde ce que fait un coordinateur. Un administrateur de la plateforme qui ouvre le
+  back-office sans l'avoir activée est conduit à la page d'activation, et « Mon espace » rappelle
+  l'obligation. **Un compte courant n'a aucune obligation.** Un compte administratif, ou une
+  personne qui tient un pouvoir, **ne la désactive pas** (403). La **récupération** après perte de
+  l'appareil passe par la réinitialisation par un autre administrateur de la plateforme : elle
+  ferme les sessions et **suspend les droits administratifs et privilégiés jusqu'à la nouvelle
+  activation** ; un accès exceptionnel en cours cesse de s'appliquer. Seule exception : mettre fin
+  à un accès exceptionnel reste possible sans elle, car cela ne fait que fermer un droit. Les dispositifs existants
+  (TOTP, codes de secours, vérification en deux étapes à la connexion) sont conservés. La
+  séparation entre compte privilégié et compte d'usage courant d'une même personne relève de
+  l'organisation : la plateforme ne l'impose pas.
 - **Déconnexion à distance.** Depuis « Mon espace », un membre ferme toutes ses sessions ouvertes
   (« Se déconnecter de tous mes appareils ») ; un administrateur de la plateforme ferme celles d'un
   compte (« Fermer ses sessions », ou `POST /api/v1/accounts/{id}/sessions/revoke`). Toute session

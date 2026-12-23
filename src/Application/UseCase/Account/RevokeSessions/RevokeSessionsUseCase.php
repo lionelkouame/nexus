@@ -52,9 +52,7 @@ final readonly class RevokeSessionsUseCase implements UseCaseInterface
         if ($actor->id()->value() === $request->accountId) {
             $account = $actor;
         } else {
-            if (!$actor->isPlatformAdmin()) {
-                throw ActionNotAllowedException::platformAdministratorsOnly();
-            }
+            $this->accessControl->platformAdmin($request->actorId);
             try {
                 $account = $this->accounts->get(AccountId::make($request->accountId));
             } catch (InvalidValueException) {

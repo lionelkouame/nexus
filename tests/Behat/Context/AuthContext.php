@@ -31,11 +31,9 @@ final readonly class AuthContext implements Context
                 $row['nom'],
                 $statuses[$row['statut'] ?? 'actif'] ?? 'active',
                 'oui' === ($row['administrateur'] ?? 'non'),
+                isset($row['double authentification']) ? 'oui' === $row['double authentification'] : null,
             );
             $this->storage->set(self::key($row['email']), $id);
-            if ('oui' === ($row['double authentification'] ?? 'non')) {
-                $this->accounts->withSecondFactor($row['email']);
-            }
         }
     }
 

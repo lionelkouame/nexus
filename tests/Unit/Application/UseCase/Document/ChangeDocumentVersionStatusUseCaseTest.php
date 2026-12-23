@@ -36,6 +36,7 @@ use App\Domain\ValueObject\Shared\LanguageCode;
 use App\Domain\ValueObject\Shared\Text;
 use App\Domain\ValueObject\Structure\StructureId;
 use App\Tests\Support\AccessRegisters;
+use App\Tests\Support\SecondFactor;
 use PHPUnit\Framework\TestCase;
 
 final class ChangeDocumentVersionStatusUseCaseTest extends TestCase
@@ -91,7 +92,7 @@ final class ChangeDocumentVersionStatusUseCaseTest extends TestCase
             $account = Account::register($id, new EmailAddress($id->value().'@adess.test'), new Label(ucfirst($id->value())), new PasswordHash('h'), new LanguageCode('fr'), $now);
             $account->setStatus(AccountStatus::Active);
 
-            return $account;
+            return SecondFactor::enrol($account);
         });
         $habilitations = $this->createStub(HabilitationRepositoryInterface::class);
         $habilitations->method('find')->willReturnCallback(static fn (AccountId $id): Habilitation => new Habilitation(HabilitationId::make('h-'.$id->value()), $id, $france, 'marc' === $id->value() ? HabilitationRole::Admin : HabilitationRole::Coordinator, $id, $now));

@@ -16,6 +16,7 @@
         </ul>
     {% elseif account.secondFactor %}
         <p><span class="badge">{{ 'second_factor.state_on'|trans }}</span></p>
+        <p class="muted">{{ 'second_factor.mandatory_help'|trans }}</p>
         <form method="post">
             <div class="field">
                 <label for="code">{{ 'second_factor.code'|trans }}</label>

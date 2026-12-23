@@ -164,6 +164,20 @@ final class ExceptionalAccessApiTest extends ApiTestCase
         $client->request('POST', '/api/v1/exceptional-accesses/0198a3a0-0000-7000-8000-0000000000ab/decision', ['headers' => self::json(), 'json' => ['approve' => true]]);
         self::assertResponseStatusCodeSame(403);
         self::assertSame('This sensitive action requires an active two-factor authentication.', $client->getResponse()?->toArray(false)['detail'] ?? null);
+
+        foreach (['paule@adess.test' => 'The authority', 'sans@adess.test' => 'A platform administrator'] as $email => $who) {
+            if ('sans@adess.test' === $email) {
+                self::accounts()->create($email, platformAdmin: true, secondFactor: false);
+            }
+            $client->loginUser(self::accounts()->securityUser($email));
+            $client->request('GET', '/api/v1/exceptional-accesses', ['headers' => self::json()]);
+            self::assertResponseStatusCodeSame(403, $who.' does not read the requests without a second factor.');
+            self::assertJsonContains(['detail' => 'This sensitive action requires an active two-factor authentication.']);
+        }
+
+        $client->loginUser(self::accounts()->securityUser('paule@adess.test'));
+        $client->request('POST', '/api/v1/exceptional-accesses/0198a3a0-0000-7000-8000-0000000000ab/revocation', ['headers' => self::json()]);
+        self::assertResponseStatusCodeSame(422, 'Ending an access only closes a right: it never waits for a second factor. This one is refused because it is not in force.');
     }
 
     public function testTheAccessEndsByItselfAtItsEndTime(): void
@@ -200,7 +214,7 @@ final class ExceptionalAccessApiTest extends ApiTestCase
         $client->request('GET', '/api/v1/exceptional-accesses', ['headers' => self::json()]);
         self::assertResponseStatusCodeSame(403);
 
-        self::signedInAs($client, 'ada@adess.test', platformAdmin: true);
+        self::signedInAs($client, 'ada@adess.test', platformAdmin: true, secondFactor: false);
         $client->request('POST', '/api/v1/exceptional-accesses', $request([]));
         self::assertResponseStatusCodeSame(403, 'A second factor is required.');
         self::assertSame('This sensitive action requires an active two-factor authentication.', $client->getResponse()?->toArray(false)['detail'] ?? null);

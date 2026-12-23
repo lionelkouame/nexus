@@ -47,8 +47,8 @@ final readonly class ListAccountDecisionsUseCase implements UseCaseInterface
         } catch (InvalidValueException) {
             throw AccountNotFoundException::withId($request->accountId);
         }
-        if (!$account->id()->equals($actor->id()) && !$actor->isPlatformAdmin()) {
-            throw ActionNotAllowedException::platformAdministratorsOnly();
+        if (!$account->id()->equals($actor->id())) {
+            $this->accessControl->platformAdmin($request->actorId);
         }
 
         return new ListAccountDecisionsResponse($this->presenter->presentAll($this->decisions->ofAccount($account->id())));

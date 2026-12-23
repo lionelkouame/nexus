@@ -30,6 +30,11 @@ use App\Domain\ValueObject\Structure\StructureId;
  * administrative rights (habilitations, decision history, AI usage) through the
  * "administrative" methods below. Reaching the content without a habilitation takes an
  * exceptional access (issue #100).
+ *
+ * Two-factor authentication (complement of 14 December 2026, Q4): administering the platform or a
+ * structure, and using an exceptional access, are exercised only by an account with an active
+ * second factor. Without it the administrative account keeps its ordinary uses, and its
+ * privileges wait for the enrolment. An ordinary account has no such obligation.
  */
 final readonly class AccessControl
 {
@@ -78,8 +83,20 @@ final readonly class AccessControl
         if (!$actor->isPlatformAdmin()) {
             throw ActionNotAllowedException::platformAdministratorsOnly();
         }
+        if (!$actor->hasSecondFactor()) {
+            throw ActionNotAllowedException::secondFactorRequired();
+        }
 
         return $actor;
+    }
+
+    /**
+     * Whether the actor administers the platform and may act as such: the role is exercised only
+     * with an active second factor.
+     */
+    public function actsAsPlatformAdmin(Account $actor): bool
+    {
+        return $actor->isPlatformAdmin() && $actor->hasSecondFactor();
     }
 
     /**
@@ -93,6 +110,10 @@ final readonly class AccessControl
         $role = $this->habilitations->find($actor->id(), $structureId)?->role();
         if (null !== $role && !$this->membershipWithdrawn($actor, $structureId)) {
             return $role;
+        }
+        if (!$actor->hasSecondFactor()) {
+            // An exceptional access is a privileged access: it stops with the second factor.
+            return null;
         }
         $now = $this->clock->now();
         $access = $this->exceptionalAccesses->activeFor($actor->id(), $structureId, $now);
@@ -111,8 +132,16 @@ final readonly class AccessControl
         return $access->role();
     }
 
+    /**
+     * Administering a structure takes an active second factor: without it, the administrator
+     * keeps what a coordinator may do.
+     */
     public function has(Account $actor, StructureId $structureId, HabilitationRole $role): bool
     {
+        if (HabilitationRole::Admin === $role && !$actor->hasSecondFactor()) {
+            return false;
+        }
+
         return true === $this->roleIn($actor, $structureId)?->includes($role);
     }
 
@@ -121,9 +150,13 @@ final readonly class AccessControl
      */
     public function require(Account $actor, StructureId $structureId, HabilitationRole $role): void
     {
-        if (!$this->has($actor, $structureId, $role)) {
-            throw ActionNotAllowedException::missingRole($role->value);
+        if ($this->has($actor, $structureId, $role)) {
+            return;
         }
+        if (!$actor->hasSecondFactor() && true === $this->roleIn($actor, $structureId)?->includes($role)) {
+            throw ActionNotAllowedException::secondFactorRequired();
+        }
+        throw ActionNotAllowedException::missingRole($role->value);
     }
 
     /**
@@ -133,7 +166,7 @@ final readonly class AccessControl
      */
     public function hasAdministrativeRight(Account $actor, StructureId $structureId, HabilitationRole $role): bool
     {
-        return $actor->isPlatformAdmin() || $this->has($actor, $structureId, $role);
+        return $this->actsAsPlatformAdmin($actor) || $this->has($actor, $structureId, $role);
     }
 
     /**
@@ -141,9 +174,31 @@ final readonly class AccessControl
      */
     public function requireAdministrativeRight(Account $actor, StructureId $structureId, HabilitationRole $role): void
     {
-        if (!$this->hasAdministrativeRight($actor, $structureId, $role)) {
-            throw ActionNotAllowedException::missingRole($role->value);
+        if ($this->hasAdministrativeRight($actor, $structureId, $role)) {
+            return;
         }
+        if ($actor->isPlatformAdmin()) {
+            throw ActionNotAllowedException::secondFactorRequired();
+        }
+        $this->require($actor, $structureId, $role);
+    }
+
+    /**
+     * Whether the account is an administrative one: it administers the platform or a structure.
+     * Such an account is bound to two-factor authentication.
+     */
+    public function isAdministrative(Account $account): bool
+    {
+        if ($account->isPlatformAdmin()) {
+            return true;
+        }
+        foreach ($this->habilitations->ofAccount($account->id()) as $habilitation) {
+            if (HabilitationRole::Admin === $habilitation->role()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

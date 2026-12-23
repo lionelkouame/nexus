@@ -64,7 +64,7 @@ final readonly class RevokeExceptionalAccessUseCase implements UseCaseInterface
         } catch (InvalidValueException) {
             throw ExceptionalAccessNotFoundException::withId($request->accessId);
         }
-        if (!$actor->isPlatformAdmin() && !$actor->id()->equals($access->beneficiaryId()) && !$this->authority->holds($actor, $access->structureId(), Power::ApproveExceptionalAccess)) {
+        if (!$this->accessControl->actsAsPlatformAdmin($actor) && !$actor->id()->equals($access->beneficiaryId()) && !$this->authority->holds($actor, $access->structureId(), Power::ApproveExceptionalAccess)) {
             throw ActionNotAllowedException::exceptionalAccessesNotVisible();
         }
         $now = $this->clock->now();
