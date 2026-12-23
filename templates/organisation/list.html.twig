@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'organisation.title'|trans }} · {{ structure.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'organisation.title'|trans }} · {{ structure.name }}</h1>
+    <p>{{ 'organisation.intro'|trans }}</p>
+    <table>
+        <thead><tr><th>{{ 'organisation.name'|trans }}</th><th>{{ 'organisation.legal_identifier'|trans }}</th><th>{{ 'organisation.status_label'|trans }}</th><th>{{ 'organisation.eligibility_label'|trans }}</th></tr></thead>
+        <tbody>
+        {% for organisation in organisations %}
+            <tr>
+                <td><a href="{{ path('organisation_show', {id: organisation.id}) }}">{{ organisation.name }}</a></td>
+                <td>{{ organisation.legalIdentifier }}</td>
+                <td><span class="badge">{{ ('organisation.status.' ~ organisation.status)|trans }}</span></td>
+                <td>{{ (organisation.eligible ? 'organisation.eligible_now' : 'organisation.not_eligible_now')|trans }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">{{ 'organisation.none'|trans }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if administers %}
+        <h2>{{ 'organisation.register'|trans }}</h2>
+        <form method="post" action="{{ path('structure_organisations_action', {id: structure.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('organisations-' ~ structure.id) }}">
+            <div class="field">
+                <label for="name">{{ 'organisation.name'|trans }}</label>
+                <input type="text" id="name" name="name" maxlength="200" required>
+            </div>
+            <div class="field">
+                <label for="legal_identifier">{{ 'organisation.legal_identifier'|trans }}</label>
+                <input type="text" id="legal_identifier" name="legal_identifier" maxlength="50" required>
+            </div>
+            <button type="submit" name="action" value="register">{{ 'organisation.register_submit'|trans }}</button>
+        </form>
+    {% endif %}
+
+    <h2>{{ 'organisation.criteria'|trans }}</h2>
+    <p>{{ 'organisation.criteria_intro'|trans }}</p>
+    <ul>
+        {% for criterion in criteria %}
+            <li>
+                {{ criterion.label }}
+                {% if decides %}
+                    <form method="post" action="{{ path('structure_organisations_action', {id: structure.id}) }}" class="inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('organisations-' ~ structure.id) }}">
+                        <input type="hidden" name="criterion" value="{{ criterion.id }}">
+                        <button type="submit" name="action" value="retire_criterion" class="danger">{{ 'organisation.criterion_retire'|trans }}</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% else %}
+            <li>{{ 'organisation.no_criterion'|trans }}</li>
+        {% endfor %}
+    </ul>
+    {% if decides %}
+        <form method="post" action="{{ path('structure_organisations_action', {id: structure.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('organisations-' ~ structure.id) }}">
+            <div class="field">
+                <label for="label">{{ 'organisation.criterion_label'|trans }}</label>
+                <input type="text" id="label" name="label" maxlength="200" required>
+            </div>
+            <button type="submit" name="action" value="add_criterion">{{ 'organisation.criterion_add'|trans }}</button>
+        </form>
+    {% endif %}
+{% endblock %}

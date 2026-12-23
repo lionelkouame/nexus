@@ -927,6 +927,134 @@ watch:
         change_replaced: "Change %number% replaced"
         change_rejected: "Change %number% rejected"
         change_withdrawn: "Change %number% withdrawn"
+organisation:
+    title: Member organisations
+    intro: The organisations attached to this national association. You see their administrative record, never the content of their private space.
+    none: No organisation is registered.
+    back: ← Member organisations
+    name: Name of the organisation
+    legal_identifier: Legal identifier
+    status_label: Status
+    status:
+        candidate: Candidate
+        admitted: Admitted
+        suspended: Suspended
+        ended: Ended
+    register: Register an organisation
+    register_submit: Register the organisation
+    record_notice: Administrative record. The private space of the organisation is open only to the people it designated.
+    note: Reference of the agreement (admission) or reason (suspension, end)
+    action:
+        admit: Admit the organisation
+        suspend: Suspend the organisation
+        reinstate: Reinstate the organisation
+        end: End the membership
+        eligible: Declare the organisation eligible
+        not_eligible: Declare the organisation not eligible
+    criteria: Eligibility criteria for Global Crisis
+    criteria_intro: The competent authority of the structure sets these criteria. Without any criterion, no organisation is eligible.
+    no_criterion: No criterion is set.
+    criterion_label: New criterion
+    criterion_add: Add the criterion
+    criterion_retire: Stop using it
+    eligibility_label: Eligibility for Global Crisis
+    eligibility:
+        not_decided: Not decided
+        eligible: Favourable decision
+        not_eligible: Unfavourable decision
+    eligible_now: The organisation is eligible.
+    not_eligible_now: The organisation is not eligible.
+    eligibility_notice: Eligibility is a human decision. It does not open Global Crisis, which stays closed for real access.
+    eligibility_reason: Reason for the decision (required if it is unfavourable)
+    missing:
+        not_admitted: The organisation is not admitted.
+        no_representative: No representative is in place.
+        no_criteria: No eligibility criterion is set.
+        criteria_not_met: At least one criterion is not met.
+    check:
+        never: To verify
+        met: Met
+        not_met: Not met
+    check_reference: "Reference of the proof for criterion %number%"
+    check_met: "Criterion %number% met"
+    check_not_met: "Criterion %number% not met"
+    valid_until: valid until
+    valid_until_optional: Valid until (if the proof expires)
+    accesses: Accesses to the private space
+    no_access: No access.
+    person: Person
+    role_label: Capacity
+    role:
+        representative: Representative
+        user: User
+    access_status:
+        requested: Requested
+        granted: Granted, to accept
+        active: Active
+        refused: Refused
+        revoked: Withdrawn
+        expired: Expired
+    ends_on: End
+    ends_on_field: End of the access
+    access_until: "Access until %date%"
+    access_reason: "Reason for access %number% (required for a refusal or a withdrawal)"
+    access_decision:
+        grant: "Grant access %number%"
+        refuse: "Refuse access %number%"
+        revoke: "Withdraw access %number%"
+        accept: I accept these commitments
+        leave: Give up this access
+    designate: Designate a representative
+    email: E-mail address of the account
+    designation_reference: Reference of the proof of designation
+    designate_submit: Record the representative
+    request: Ask for an access
+    request_rule: The access is personal and limited in time. The association grants it, then the person accepts the commitments.
+    request_submit: Ask for the access
+    space: Private space
+    space_notice: This space is reserved for the authorised people of the organisation. The association, its administrators and the other organisations have no access to it.
+    space_closed: Space closed
+    representatives: "Representatives:"
+    mine: My organisations
+    commitments: "This access is personal. The information in the space is confidential: I do not pass it on outside the organisation and I do not share my access."
+    done:
+        register: The organisation is registered; it remains to be admitted.
+        add_criterion: The criterion is added.
+        retire_criterion: The criterion is no longer used.
+        admit: The organisation is admitted.
+        suspend: The organisation is suspended; its space is closed.
+        reinstate: The organisation is reinstated; its eligibility remains to be decided.
+        end: The membership is ended; every access is withdrawn.
+        met: The verification is recorded.
+        not_met: The verification is recorded.
+        eligible: The organisation is declared eligible. Global Crisis stays closed.
+        not_eligible: The organisation is declared not eligible.
+        designate: The representative is recorded; they must accept the commitments.
+        request: The access is requested; the association must grant it.
+        access_grant: The access is granted; the person must accept the commitments.
+        access_refuse: The access is refused.
+        access_accept: The access is open.
+        access_revoke: The access is withdrawn.
+    history: History
+    when: Date
+    what: Event
+    who: By
+    event:
+        registered: Organisation registered
+        admitted: Organisation admitted
+        suspended: Organisation suspended
+        reinstated: Organisation reinstated
+        ended: Membership ended
+        criterion_met: Criterion met
+        criterion_not_met: Criterion not met
+        eligible: Eligibility granted
+        not_eligible: Eligibility refused
+        representative_designated: Representative designated
+        access_requested: Access requested
+        access_granted: Access granted
+        access_refused: Access refused
+        access_accepted: Commitments accepted
+        access_revoked: Access withdrawn
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:
@@ -986,6 +1114,7 @@ mandate:
         authorise_diffusion: Authorise a diffusion outside the structure
         authorise_ai: Authorise AI processing
         approve_document: Approve a document
+        decide_eligibility: Decide the eligibility for Global Crisis
     delegation:
         title: Delegations
         intro: The holder of a mandate expressly delegates one precise power, for a limited object and time. A delegate does not delegate in turn. The delegation ends with the mandate it comes from.

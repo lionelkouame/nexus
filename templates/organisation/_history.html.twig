@@ -1,0 +1,12 @@
+<table>
+    <thead><tr><th>{{ 'organisation.when'|trans }}</th><th>{{ 'organisation.what'|trans }}</th><th>{{ 'organisation.who'|trans }}</th></tr></thead>
+    <tbody>
+    {% for event in history %}
+        <tr>
+            <td>{{ event.occurredAt|date('d/m/Y H:i') }}</td>
+            <td>{{ ('organisation.event.' ~ event.kind)|trans }}{% if event.subjectName %} : {{ event.subjectName }}{% endif %}{% if event.note %}<br><span class="muted">{{ event.note }}</span>{% endif %}</td>
+            <td>{{ event.actorName }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ space.name }} · {{ 'organisation.space'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'organisation.space'|trans }} · {{ space.name }}</h1>
+    <p><span class="badge">{{ ('organisation.role.' ~ space.role)|trans }}</span> {{ 'organisation.access_until'|trans({'%date%': space.endsOn|date('d/m/Y')}) }}</p>
+    <p>{{ 'organisation.space_notice'|trans }}</p>
+    <p>{{ 'organisation.representatives'|trans }} {{ space.representatives|join(', ') }}</p>
+    <p>{{ (space.eligible ? 'organisation.eligible_now' : 'organisation.not_eligible_now')|trans }} <span class="muted">{{ 'organisation.eligibility_notice'|trans }}</span></p>
+    {% if space.role == 'representative' %}
+        <h2>{{ 'organisation.accesses'|trans }}</h2>
+        {{ include('organisation/_accesses.html.twig', {accesses: space.accesses, grants: false, from: 'organisation_space'}) }}
+        <h3>{{ 'organisation.request'|trans }}</h3>
+        <p>{{ 'organisation.request_rule'|trans }}</p>
+        <form method="post" action="{{ path('organisation_access_request', {id: space.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('organisation-space-' ~ space.id) }}">
+            <div class="field">
+                <label for="email">{{ 'organisation.email'|trans }}</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="field">
+                <label for="ends_on">{{ 'organisation.ends_on_field'|trans }}</label>
+                <input type="date" id="ends_on" name="ends_on" required>
+            </div>
+            <button type="submit">{{ 'organisation.request_submit'|trans }}</button>
+        </form>
+        <h2>{{ 'organisation.history'|trans }}</h2>
+        {{ include('organisation/_history.html.twig', {history: space.history}, with_context: false) }}
+    {% endif %}
+{% endblock %}

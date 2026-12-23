@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\Organisation" table="organisations">
+        <unique-constraints>
+            <unique-constraint name="uniq_organisations_legal_identifier" columns="structure_id,legal_identifier"/>
+        </unique-constraints>
+        <id name="id" type="organisation_id" column="id"/>
+        <field name="structureId" type="structure_id"/>
+        <field name="name" type="label"/>
+        <field name="legalIdentifier" type="label" length="50"/>
+        <field name="registeredBy" type="account_id"/>
+        <field name="registeredAt" type="datetime_immutable"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Organisation\OrganisationStatus"/>
+        <field name="agreementReference" type="label" nullable="true"/>
+        <field name="eligibility" type="string" length="20" enum-type="App\Domain\ValueObject\Organisation\EligibilityDecision"/>
+        <field name="lastAccessNumber" type="integer"/>
+        <field name="version" type="integer" version="true"/>
+    </entity>
+</doctrine-mapping>

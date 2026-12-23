@@ -68,6 +68,9 @@ final class DemoFixturesTest extends ApiTestCase
         self::assertCount(2, $client->request('GET', "/api/v1/structures/{$structure}/documents", ['headers' => self::json()])->toArray(), 'The charter and the rules of procedure, fictitious.');
         self::assertCount(1, $client->request('GET', "/api/v1/structures/{$structure}/watched-sources", ['headers' => self::json()])->toArray(), 'A fictitious official source.');
 
+        $client->loginUser(self::accounts()->securityUser(DemoDirectory::STRUCTURE_ADMIN));
+        self::assertSame([true, false], array_column($client->request('GET', "/api/v1/structures/{$structure}/organisations", ['headers' => self::json()])->toArray(), 'eligible'), 'Two fictitious organisations, one of them eligible.');
+
         $client->loginUser(self::accounts()->securityUser(DemoDirectory::VOLUNTEER));
         self::assertNotEmpty($client->request('GET', '/api/v1/me/attestations', ['headers' => self::json()])->toArray());
         self::assertCount(1, $client->request('GET', "/api/v1/structures/{$structure}/documents", ['headers' => self::json()])->toArray(), 'A member sees the charter in force only.');

@@ -31,6 +31,7 @@ utilisent un domaine fictif (`Order`, `Customer`).
 | [0023](0023-administration-grants-no-business-right.md)              | Administrer la plateforme ne donne aucun droit sur le contenu des structures ; seules les habilitations l'ouvrent                   | `tests/Unit/Application/Service/AccessControlTest.php`, `tests/Api/Knowledge`, `features/knowledge/confidentialite.feature`                  |
 | [0024](0024-optimistic-locking-of-changed-entities.md)               | Verrouillage optimiste des entités modifiées après leur création : une écriture simultanée est refusée (409), rien n'est enregistré | `tests/Integration/Persistence/OptimisticLockingMappingTest.php`, `tests/Api/Concurrency`, `features/systeme/operations-simultanees.feature` |
 | [0025](0025-competent-authority-through-mandates-and-delegations.md) | Autorité compétente : un pouvoir se tient par un mandat en vigueur ou une délégation expresse, jamais par un rôle technique         | `tests/Unit/Application/Service/CompetentAuthorityTest.php`, `tests/Api/Mandate`, `features/identite/mandats.feature`                        |
+| [0026](0026-private-space-separate-from-administrative-record.md)    | Espace privé d'une organisation séparé de son dossier administratif : aucun rôle du réseau ne l'ouvre                               | `tests/Api/Organisation`, `features/organisation/organisations-adherentes.feature`                                                           |
 
 ## Origine
 

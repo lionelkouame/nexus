@@ -927,6 +927,134 @@ watch:
         change_replaced: "Évolution %number% remplacée"
         change_rejected: "Évolution %number% rejetée"
         change_withdrawn: "Évolution %number% retirée"
+organisation:
+    title: Organisations adhérentes
+    intro: "Les organisations rattachées à cette association nationale. Vous voyez leur dossier administratif, jamais le contenu de leur espace privé."
+    none: Aucune organisation enregistrée.
+    back: ← Organisations adhérentes
+    name: Nom de l'organisation
+    legal_identifier: Identifiant légal
+    status_label: Statut
+    status:
+        candidate: Candidate
+        admitted: Admise
+        suspended: Suspendue
+        ended: Terminée
+    register: Enregistrer une organisation
+    register_submit: "Enregistrer l'organisation"
+    record_notice: "Dossier administratif. L'espace privé de l'organisation n'est ouvert qu'aux personnes qu'elle a désignées."
+    note: "Référence de la convention (admission) ou motif (suspension, fin)"
+    action:
+        admit: "Admettre l'organisation"
+        suspend: "Suspendre l'organisation"
+        reinstate: "Rétablir l'organisation"
+        end: "Mettre fin à l'adhésion"
+        eligible: "Déclarer l'organisation éligible"
+        not_eligible: "Déclarer l'organisation non éligible"
+    criteria: "Critères d'éligibilité à Global Crisis"
+    criteria_intro: "L'autorité compétente de la structure fixe ces critères. Sans aucun critère, aucune organisation n'est éligible."
+    no_criterion: Aucun critère fixé.
+    criterion_label: Nouveau critère
+    criterion_add: Ajouter le critère
+    criterion_retire: Ne plus utiliser
+    eligibility_label: Éligibilité à Global Crisis
+    eligibility:
+        not_decided: Non décidée
+        eligible: Décision favorable
+        not_eligible: Décision défavorable
+    eligible_now: "L'organisation est éligible."
+    not_eligible_now: "L'organisation n'est pas éligible."
+    eligibility_notice: "L'éligibilité est une décision humaine. Elle n'ouvre pas Global Crisis, qui reste fermé en accès réel."
+    eligibility_reason: "Motif de la décision (obligatoire si elle est défavorable)"
+    missing:
+        not_admitted: "L'organisation n'est pas admise."
+        no_representative: "Aucun représentant n'est en place."
+        no_criteria: "Aucun critère d'éligibilité n'est fixé."
+        criteria_not_met: "Un critère au moins n'est pas rempli."
+    check:
+        never: À vérifier
+        met: Rempli
+        not_met: Non rempli
+    check_reference: "Référence de la preuve du critère %number%"
+    check_met: "Critère %number% rempli"
+    check_not_met: "Critère %number% non rempli"
+    valid_until: "valable jusqu'au"
+    valid_until_optional: "Valable jusqu'au (si la preuve a une échéance)"
+    accesses: "Accès à l'espace privé"
+    no_access: Aucun accès.
+    person: Personne
+    role_label: Qualité
+    role:
+        representative: Représentant
+        user: Utilisateur
+    access_status:
+        requested: Demandé
+        granted: "Accordé, à accepter"
+        active: Actif
+        refused: Refusé
+        revoked: Retiré
+        expired: Expiré
+    ends_on: Fin
+    ends_on_field: "Fin de l'accès"
+    access_until: "Accès jusqu'au %date%"
+    access_reason: "Motif pour l'accès %number% (obligatoire pour un refus ou un retrait)"
+    access_decision:
+        grant: "Accorder l'accès %number%"
+        refuse: "Refuser l'accès %number%"
+        revoke: "Retirer l'accès %number%"
+        accept: "J'accepte ces engagements"
+        leave: Renoncer à cet accès
+    designate: Désigner un représentant
+    email: Adresse électronique du compte
+    designation_reference: Référence de la preuve de désignation
+    designate_submit: Enregistrer le représentant
+    request: Demander un accès
+    request_rule: "L'accès est personnel et limité dans le temps. L'association l'accorde, puis la personne accepte ses engagements."
+    request_submit: "Demander l'accès"
+    space: Espace privé
+    space_notice: "Cet espace est réservé aux personnes habilitées de l'organisation. L'association, ses administrateurs et les autres organisations n'y accèdent pas."
+    space_closed: Espace fermé
+    representatives: "Représentants :"
+    mine: Mes organisations
+    commitments: "Cet accès est personnel. Les informations de l'espace sont confidentielles : je ne les transmets pas hors de l'organisation et je ne partage pas mon accès."
+    done:
+        register: "L'organisation est enregistrée ; elle reste à admettre."
+        add_criterion: Le critère est ajouté.
+        retire_criterion: "Le critère n'est plus utilisé."
+        admit: "L'organisation est admise."
+        suspend: "L'organisation est suspendue ; son espace est fermé."
+        reinstate: "L'organisation est rétablie ; son éligibilité reste à décider."
+        end: "L'adhésion est terminée ; tous les accès sont retirés."
+        met: La vérification est enregistrée.
+        not_met: La vérification est enregistrée.
+        eligible: "L'organisation est déclarée éligible. Global Crisis reste fermé."
+        not_eligible: "L'organisation est déclarée non éligible."
+        designate: "Le représentant est enregistré ; il doit accepter ses engagements."
+        request: "L'accès est demandé ; l'association doit l'accorder."
+        access_grant: "L'accès est accordé ; la personne doit accepter ses engagements."
+        access_refuse: "L'accès est refusé."
+        access_accept: "L'accès est ouvert."
+        access_revoke: "L'accès est retiré."
+    history: Historique
+    when: Date
+    what: Événement
+    who: Par
+    event:
+        registered: Organisation enregistrée
+        admitted: Organisation admise
+        suspended: Organisation suspendue
+        reinstated: Organisation rétablie
+        ended: Adhésion terminée
+        criterion_met: Critère rempli
+        criterion_not_met: Critère non rempli
+        eligible: Éligibilité accordée
+        not_eligible: Éligibilité refusée
+        representative_designated: Représentant désigné
+        access_requested: Accès demandé
+        access_granted: Accès accordé
+        access_refused: Accès refusé
+        access_accepted: Engagements acceptés
+        access_revoked: Accès retiré
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:
@@ -986,6 +1114,7 @@ mandate:
         authorise_diffusion: Autoriser une diffusion hors de la structure
         authorise_ai: Autoriser l'exploitation par IA
         approve_document: Approuver un document
+        decide_eligibility: Décider de l'éligibilité à Global Crisis
     delegation:
         title: Délégations
         intro: Le titulaire d'un mandat délègue expressément un pouvoir précis, pour un objet et une durée limités. Un délégataire ne délègue pas à son tour. La délégation cesse avec le mandat dont elle découle.

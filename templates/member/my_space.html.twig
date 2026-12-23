@@ -32,6 +32,26 @@
         </ul>
         {% if functions.decidesExceptionalAccesses and app.user.hasSecondFactor %}<p><a class="button" href="{{ path('exceptional_access_decisions') }}">{{ 'exceptional_access.decisions.title'|trans }}</a></p>{% endif %}
     {% endif %}
+    {% if organisations is not empty %}
+        <h2>{{ 'organisation.mine'|trans }}</h2>
+        <ul>
+            {% for organisation in organisations %}
+                <li>
+                    {% if organisation.open %}<a href="{{ path('organisation_space', {id: organisation.organisationId}) }}">{{ organisation.organisationName }}</a>{% else %}{{ organisation.organisationName }}{% endif %}
+                    : {{ ('organisation.role.' ~ organisation.role)|trans }} · <span class="badge">{{ ('organisation.access_status.' ~ organisation.status)|trans }}</span> · {{ 'organisation.access_until'|trans({'%date%': organisation.endsOn|date('d/m/Y')}) }}
+                    {% if organisation.organisationStatus != 'admitted' %}<span class="badge">{{ 'organisation.space_closed'|trans }}</span>{% endif %}
+                    <form method="post" action="{{ path('organisation_access_decision', {id: organisation.accessId}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('organisation-access-' ~ organisation.accessId) }}">
+                        {% if organisation.status == 'granted' and organisation.organisationStatus == 'admitted' %}
+                            <p>{{ 'organisation.commitments'|trans }}</p>
+                            <button type="submit" name="decision" value="accept">{{ 'organisation.access_decision.accept'|trans }}</button>
+                        {% endif %}
+                        <button type="submit" name="decision" value="revoke" class="danger">{{ 'organisation.access_decision.leave'|trans }}</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
     <h2>{{ 'member.space.structures'|trans }}</h2>
     {% if habilitations is empty %}
         <p>{{ 'member.space.no_structure'|trans }} <a href="{{ path('structure_list') }}">{{ 'nav.network'|trans }}</a></p>
@@ -48,7 +68,7 @@
                         <p><a href="{{ path('structure_projects', {id: habilitation.structureId}) }}">{{ 'project.title'|trans }}</a></p>
                         <p><a href="{{ path('structure_members', {id: habilitation.structureId}) }}">{{ 'habilitation.members'|trans }}</a></p>
                         {% if habilitation.role in ['coordinator', 'admin'] %}<p><a href="{{ path('structure_contributions', {id: habilitation.structureId}) }}">{{ 'contribution.to_review'|trans }}</a></p><p><a href="{{ path('structure_ai_usage', {id: habilitation.structureId}) }}">{{ 'ai.budget.title'|trans }}</a></p><p><a href="{{ path('structure_publications', {id: habilitation.structureId}) }}">{{ 'publication.title'|trans }}</a></p>{% endif %}
-                        {% if habilitation.role == 'admin' %}<p><a href="{{ path('structure_applications', {id: habilitation.structureId}) }}">{{ 'membership.applications'|trans }}</a></p><p><a href="{{ path('structure_attestations', {id: habilitation.structureId}) }}">{{ 'attestation.title'|trans }}</a></p><p><a href="{{ path('structure_decisions', {id: habilitation.structureId}) }}">{{ 'decision.title'|trans }}</a></p><p><a href="{{ path('structure_mandates', {id: habilitation.structureId}) }}">{{ 'mandate.title'|trans }}</a></p>{% endif %}
+                        {% if habilitation.role == 'admin' %}<p><a href="{{ path('structure_applications', {id: habilitation.structureId}) }}">{{ 'membership.applications'|trans }}</a></p><p><a href="{{ path('structure_attestations', {id: habilitation.structureId}) }}">{{ 'attestation.title'|trans }}</a></p><p><a href="{{ path('structure_decisions', {id: habilitation.structureId}) }}">{{ 'decision.title'|trans }}</a></p><p><a href="{{ path('structure_mandates', {id: habilitation.structureId}) }}">{{ 'mandate.title'|trans }}</a></p><p><a href="{{ path('structure_organisations', {id: habilitation.structureId}) }}">{{ 'organisation.title'|trans }}</a></p>{% endif %}
                     {% endif %}
                 </twig:Card>
             {% endfor %}
