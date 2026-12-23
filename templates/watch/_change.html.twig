@@ -1,0 +1,10 @@
+<p><span class="badge">{{ ('watch.nature.' ~ change.nature)|trans }}</span> <span class="badge">{{ ('watch.change_status.' ~ change.status)|trans }}</span></p>
+<p>{{ change.summary|nl2br }}</p>
+<dl>
+    {% for label, date in {published_on: change.publishedOn, in_force_on: change.inForceOn, applies_on: change.appliesOn, transposed_by: change.transposedBy} %}
+        <dt>{{ ('watch.' ~ label)|trans }}</dt>
+        <dd>{{ date ? date|date('d/m/Y') : 'watch.unknown'|trans }}</dd>
+    {% endfor %}
+    <dt>{{ 'watch.limits'|trans }}</dt>
+    <dd>{{ change.limits ? change.limits|nl2br : 'watch.unknown'|trans }}</dd>
+</dl>

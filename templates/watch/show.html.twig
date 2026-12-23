@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ source.name }} · {{ 'watch.title'|trans }}{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('structure_sources', {id: source.structureId}) }}">{{ 'watch.back'|trans }}</a></p>
+    <h1>{{ source.name }}</h1>
+    <p><span class="badge">{{ ('watch.status.' ~ source.status)|trans }}</span> {{ source.publisher }} · {{ source.territory }} · {{ ('watch.frequency.' ~ source.frequency)|trans }}</p>
+    <p><a href="{{ source.address }}" rel="noopener noreferrer external">{{ source.address }}</a></p>
+    <p class="muted">
+        {% if source.lastCheckedAt %}{{ (source.lastCheckFailed ? 'watch.last_check_failed' : 'watch.last_check')|trans({'%date%': source.lastCheckedAt|date('d/m/Y')}) }}{% else %}{{ 'watch.never_checked'|trans }}{% endif %}
+        {% if source.due %}<span class="badge">{{ 'watch.due'|trans }}</span>{% endif %}
+    </p>
+
+    <h2>{{ 'watch.active'|trans }}</h2>
+    {% if source.active %}
+        <h3>{{ source.active.reference }}</h3>
+        {{ include('watch/_change.html.twig', {change: source.active}, with_context: false) }}
+    {% else %}
+        <p>{{ 'watch.no_active'|trans }}</p>
+    {% endif %}
+    <p class="muted">{{ 'watch.disclaimer'|trans }}</p>
+
+    {% if source.managed %}
+        {% set can_authorise = source.decides and source.status == 'proposed' %}
+        {% set can_withdraw = source.decides and source.status != 'withdrawn' %}
+        {% if source.status == 'authorised' or can_authorise or can_withdraw %}
+            <h2>{{ 'watch.follow'|trans }}</h2>
+            <form method="post" action="{{ path('source_action', {id: source.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('source-' ~ source.id) }}">
+                <div class="field">
+                    <label for="note">{{ 'watch.note'|trans }}</label>
+                    <input type="text" id="note" name="note" maxlength="1000">
+                </div>
+                {% if source.status == 'authorised' %}
+                    <button type="submit" name="action" value="unchanged">{{ 'watch.action.unchanged'|trans }}</button>
+                    <button type="submit" name="action" value="unreachable">{{ 'watch.action.unreachable'|trans }}</button>
+                {% endif %}
+                {% if can_authorise %}<button type="submit" name="action" value="authorise">{{ 'watch.action.authorise'|trans }}</button>{% endif %}
+                {% if can_withdraw %}<button type="submit" name="action" value="withdraw" class="danger">{{ 'watch.action.withdraw'|trans }}</button>{% endif %}
+            </form>
+        {% endif %}
+
+        <h2>{{ 'watch.changes'|trans }}</h2>
+        {% for change in source.changes %}
+            <article class="card">
+                <h3>{{ 'watch.change_number'|trans({'%number%': change.number}) }} · {{ change.reference }}</h3>
+                {{ include('watch/_change.html.twig', {change: change}, with_context: false) }}
+                <p class="muted">{{ 'watch.reported_by'|trans({'%name%': change.reportedByName, '%date%': change.reportedAt|date('d/m/Y')}) }}</p>
+                {% set decisions = [] %}
+                {% if change.status == 'to_verify' and not change.reportedByReader %}{% set decisions = ['validate', 'reject'] %}{% endif %}
+                {% if source.decides and change.status == 'validated' %}{% set decisions = change.nature in ['proposal', 'repeal'] ? ['withdraw'] : ['activate', 'withdraw'] %}{% endif %}
+                {% if source.decides and change.status == 'active' %}{% set decisions = ['withdraw'] %}{% endif %}
+                {% if decisions is not empty %}
+                    <form method="post" action="{{ path('source_change_decision', {id: source.id, changeId: change.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('source-change-' ~ change.id) }}">
+                        <div class="field">
+                            <label for="reason-{{ change.number }}">{{ 'watch.reason'|trans({'%number%': change.number}) }}</label>
+                            <input type="text" id="reason-{{ change.number }}" name="reason" maxlength="1000">
+                        </div>
+                        {% for decision in decisions %}
+                            <button type="submit" name="decision" value="{{ decision }}" class="{{ decision in ['reject', 'withdraw'] ? 'danger' }}">{{ ('watch.decision.' ~ decision)|trans({'%number%': change.number}) }}</button>
+                        {% endfor %}
+                    </form>
+                {% endif %}
+            </article>
+        {% else %}
+            <p>{{ 'watch.no_change'|trans }}</p>
+        {% endfor %}
+
+        {% if source.status == 'authorised' %}
+            <h2>{{ 'watch.report'|trans }}</h2>
+            <p>{{ 'watch.report_rule'|trans }}</p>
+            {{ form_start(form) }}
+                {{ form_errors(form) }}
+                {% for child in form %}<div class="field">{{ form_row(child) }}</div>{% endfor %}
+                <button type="submit">{{ 'watch.report_submit'|trans }}</button>
+            {{ form_end(form) }}
+        {% endif %}
+
+        <h2>{{ 'watch.history'|trans }}</h2>
+        <table>
+            <thead><tr><th>{{ 'watch.when'|trans }}</th><th>{{ 'watch.what'|trans }}</th><th>{{ 'watch.who'|trans }}</th></tr></thead>
+            <tbody>
+            {% for event in source.history %}
+                <tr>
+                    <td>{{ event.occurredAt|date('d/m/Y H:i') }}</td>
+                    <td>{{ ('watch.event.' ~ event.kind)|trans({'%number%': event.changeNumber}) }}{% if event.note %}<br><span class="muted">{{ event.note }}</span>{% endif %}</td>
+                    <td>{{ event.actorName }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

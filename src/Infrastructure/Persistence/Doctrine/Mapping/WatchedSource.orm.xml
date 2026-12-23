@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\WatchedSource" table="watched_sources">
+        <indexes>
+            <index name="idx_watched_sources_structure" columns="structure_id"/>
+        </indexes>
+        <id name="id" type="watched_source_id" column="id"/>
+        <field name="structureId" type="structure_id"/>
+        <field name="name" type="label"/>
+        <field name="publisher" type="label"/>
+        <field name="address" type="source_address" length="500"/>
+        <field name="territory" type="label" length="100"/>
+        <field name="frequency" type="string" length="20" enum-type="App\Domain\ValueObject\Watch\CheckFrequency"/>
+        <field name="proposedBy" type="account_id"/>
+        <field name="createdAt" type="datetime_immutable"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Watch\SourceStatus"/>
+        <field name="lastChangeNumber" type="integer"/>
+        <field name="lastCheckedAt" type="datetime_immutable" nullable="true"/>
+        <field name="lastCheckFailed" type="boolean"/>
+        <field name="nextCheckOn" type="day" nullable="true"/>
+        <field name="version" type="integer" version="true"/>
+    </entity>
+</doctrine-mapping>
