@@ -29,6 +29,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
         'ExerciseParticipant',
         'ExpertCommitment',
         'Habilitation',
+        'IndicatorDecision',
         'Inject',
         'Lesson',
         'Mission',

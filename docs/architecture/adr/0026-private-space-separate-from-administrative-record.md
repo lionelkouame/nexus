@@ -29,6 +29,10 @@ two doors and a one-way slot, all in `App\Application\Service\Organisation\Organ
 - `slot()`: the administrators of the association leave a suggestion in the space of an admitted
   organisation (issue #132). They get back what they sent, and never what becomes of it.
 
+- `App\Application\Service\Report\CollectiveFigures`: the only way out towards a collective report
+  (issue #137). It counts an indicator only if the organisation expressly allowed it, stores nothing,
+  and gives totals without names.
+
 Rules that follow:
 
 - Apart from this slot, any use case that reads or writes content of an organisation goes through `space()`, never through

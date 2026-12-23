@@ -89,7 +89,7 @@ final class OrganisationFixtures extends Fixture implements DependentFixtureInte
      */
     private function admitted(string $admin, string $structure, string $name, string $identifier, string $representative): string
     {
-        $id = $this->register->execute(new RegisterOrganisationRequest($admin, $structure, $name, $identifier))->readModel->id;
+        $id = $this->register->execute(new RegisterOrganisationRequest($admin, $structure, $name, $identifier, true))->readModel->id;
         $this->changeStatus->execute(new ChangeOrganisationStatusRequest($admin, $id, 'admit', 'Convention (exemple fictif)'));
         $access = $this->designate->execute(new DesignateRepresentativeRequest($admin, $id, $representative, 'Désignation (exemple fictif)', DemoDirectory::day(300)))->readModel->id;
         $this->decideAccess->execute(new DecideOrganisationAccessRequest($this->directory->account($representative), $access, 'accept'));

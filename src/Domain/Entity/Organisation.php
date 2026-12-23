@@ -33,6 +33,7 @@ final class Organisation
         private Label $legalIdentifier,
         private AccountId $registeredBy,
         private \DateTimeImmutable $registeredAt,
+        private bool $fictitious = false,
     ) {}
 
     /**
@@ -103,6 +104,14 @@ final class Organisation
         }
 
         return ++$this->lastAccessNumber;
+    }
+
+    /**
+     * Made for a demonstration or a training: never counted in the reports about real organisations.
+     */
+    public function isFictitious(): bool
+    {
+        return $this->fictitious;
     }
 
     public function isAdmitted(): bool

@@ -33,6 +33,9 @@
                 <label for="legal_identifier">{{ 'organisation.legal_identifier'|trans }}</label>
                 <input type="text" id="legal_identifier" name="legal_identifier" maxlength="50" required>
             </div>
+            <div class="field">
+                <label for="fictitious"><input type="checkbox" id="fictitious" name="fictitious" value="1"> {{ 'organisation.fictitious_field'|trans }}</label>
+            </div>
             <button type="submit" name="action" value="register">{{ 'organisation.register_submit'|trans }}</button>
         </form>
     {% endif %}

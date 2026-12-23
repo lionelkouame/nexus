@@ -7,7 +7,8 @@
     <p><span class="badge">{{ ('organisation.role.' ~ space.role)|trans }}</span> {{ 'organisation.access_until'|trans({'%date%': space.endsOn|date('d/m/Y')}) }}</p>
     <p>{{ 'organisation.space_notice'|trans }}</p>
     <p><a class="button" href="{{ path('improvement_plan', {id: space.id}) }}">{{ 'improvement.title'|trans }}</a></p>
-    {% if space.role == 'representative' %}<p><a class="button" href="{{ path('organisation_expertise', {id: space.id}) }}">{{ 'expertise.title'|trans }}</a></p>{% endif %}
+    {% if space.role == 'representative' %}<p><a class="button" href="{{ path('organisation_expertise', {id: space.id}) }}">{{ 'expertise.title'|trans }}</a></p>
+    <p><a class="button" href="{{ path('indicator_sharing', {id: space.id}) }}">{{ 'collective.sharing'|trans }}</a></p>{% endif %}
     <p>{{ 'organisation.representatives'|trans }} {{ space.representatives|join(', ') }}</p>
     <p>{{ (space.eligible ? 'organisation.eligible_now' : 'organisation.not_eligible_now')|trans }} <span class="muted">{{ 'organisation.eligibility_notice'|trans }}</span></p>
     {% if space.role == 'representative' %}

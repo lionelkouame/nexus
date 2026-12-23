@@ -41,7 +41,7 @@ final class ActOnStructureOrganisationsController extends AbstractController
             $actor = $this->currentUser->id();
             try {
                 match ($action) {
-                    'register' => $this->register->execute(new RegisterOrganisationRequest($actor, $id, $post->getString('name'), $post->getString('legal_identifier'))),
+                    'register' => $this->register->execute(new RegisterOrganisationRequest($actor, $id, $post->getString('name'), $post->getString('legal_identifier'), $post->getBoolean('fictitious'))),
                     'add_criterion' => $this->addCriterion->execute(new AddEligibilityCriterionRequest($actor, $id, $post->getString('label'))),
                     'retire_criterion' => $this->retireCriterion->execute(new RetireEligibilityCriterionRequest($actor, $post->getString('criterion'))),
                     default => throw new InvalidValueException('Unknown action.'),

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'collective.international'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'collective.international'|trans }} · {{ report.quarter }}</h1>
+    <p>{{ 'report.period'|trans }} : {{ report.from|date('d/m/Y') }} – {{ report.to|date('d/m/Y') }}. {{ 'report.generated_at'|trans }} : {{ report.generatedAt|date('d/m/Y H:i') }}.</p>
+    <p>{{ 'collective.international_rule'|trans({'%threshold%': report.threshold}) }}</p>
+    <form method="get">
+        <div class="field">
+            <label for="quarter">{{ 'collective.quarter'|trans }}</label>
+            <input type="text" id="quarter" name="quarter" value="{{ report.quarter }}" pattern="20[0-9]{2}-Q[1-4]" required>
+        </div>
+        <button type="submit">{{ 'report.show'|trans }}</button>
+    </form>
+    {% for figure in report.figures %}
+        <h2>{{ ('collective.measure.' ~ figure.measure)|trans }}</h2>
+        <ul>
+            {% for association, value in figure.countries %}<li>{{ association }} : {{ value }}</li>{% endfor %}
+            {% if figure.others is not null %}<li>{{ 'collective.others'|trans }} : {{ figure.others }}</li>{% endif %}
+            <li>{{ 'collective.published_total'|trans }} : {{ figure.total ?? 'collective.not_published'|trans }}</li>
+            {% if figure.withheld %}<li>{{ 'collective.withheld'|trans({'%threshold%': report.threshold}) }}</li>{% endif %}
+        </ul>
+    {% endfor %}
+{% endblock %}
