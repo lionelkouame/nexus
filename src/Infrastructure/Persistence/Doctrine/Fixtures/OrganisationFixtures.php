@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Infrastructure\Persistence\Doctrine\Fixtures;
+
+use App\Application\UseCase\Organisation\AddEligibilityCriterion\AddEligibilityCriterionRequest;
+use App\Application\UseCase\Organisation\AddEligibilityCriterion\AddEligibilityCriterionUseCase;
+use App\Application\UseCase\Organisation\ChangeOrganisationStatus\ChangeOrganisationStatusRequest;
+use App\Application\UseCase\Organisation\ChangeOrganisationStatus\ChangeOrganisationStatusUseCase;
+use App\Application\UseCase\Organisation\DecideEligibility\DecideEligibilityRequest;
+use App\Application\UseCase\Organisation\DecideEligibility\DecideEligibilityUseCase;
+use App\Application\UseCase\Organisation\DecideOrganisationAccess\DecideOrganisationAccessRequest;
+use App\Application\UseCase\Organisation\DecideOrganisationAccess\DecideOrganisationAccessUseCase;
+use App\Application\UseCase\Organisation\DesignateRepresentative\DesignateRepresentativeRequest;
+use App\Application\UseCase\Organisation\DesignateRepresentative\DesignateRepresentativeUseCase;
+use App\Application\UseCase\Organisation\RecordEligibilityCheck\RecordEligibilityCheckRequest;
+use App\Application\UseCase\Organisation\RecordEligibilityCheck\RecordEligibilityCheckUseCase;
+use App\Application\UseCase\Organisation\RegisterOrganisation\RegisterOrganisationRequest;
+use App\Application\UseCase\Organisation\RegisterOrganisation\RegisterOrganisationUseCase;
+use App\Application\UseCase\Organisation\RequestOrganisationAccess\RequestOrganisationAccessRequest;
+use App\Application\UseCase\Organisation\RequestOrganisationAccess\RequestOrganisationAccessUseCase;
+use App\Domain\Exception\DomainException;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
+use Doctrine\Persistence\ObjectManager;
+
+/**
+ * Two entirely fictitious organisations attached to ADESS France (issue #128), each with its
+ * representative, to show that their spaces are separate. The first one is eligible, on a
+ * fictitious criterion: ADESS Global Crisis stays closed all the same.
+ */
+final class OrganisationFixtures extends Fixture implements DependentFixtureInterface
+{
+    public function __construct(
+        private readonly DemoDirectory $directory,
+        private readonly RegisterOrganisationUseCase $register,
+        private readonly ChangeOrganisationStatusUseCase $changeStatus,
+        private readonly DesignateRepresentativeUseCase $designate,
+        private readonly RequestOrganisationAccessUseCase $requestAccess,
+        private readonly DecideOrganisationAccessUseCase $decideAccess,
+        private readonly AddEligibilityCriterionUseCase $addCriterion,
+        private readonly RecordEligibilityCheckUseCase $check,
+        private readonly DecideEligibilityUseCase $decideEligibility,
+    ) {}
+
+    public function getDependencies(): array
+    {
+        return [MandateFixtures::class];
+    }
+
+    /**
+     * @throws DomainException
+     */
+    public function load(ObjectManager $manager): void
+    {
+        $admin = $this->directory->account(DemoDirectory::STRUCTURE_ADMIN);
+        $president = $this->directory->account(DemoDirectory::PRESIDENT);
+        $france = $this->directory->structure('ADESS-FR');
+
+        $first = $this->admitted($admin, $france, 'Organisation Alpha (fictive)', 'FICTIF-ALPHA', DemoDirectory::REPRESENTATIVE);
+        $this->admitted($admin, $france, 'Organisation Bêta (fictive)', 'FICTIF-BETA', DemoDirectory::OTHER_REPRESENTATIVE);
+
+        $access = $this->requestAccess->execute(new RequestOrganisationAccessRequest($this->directory->account(DemoDirectory::REPRESENTATIVE), $first, DemoDirectory::ORGANISATION_USER, DemoDirectory::day(90)))->readModel->id;
+        $this->decideAccess->execute(new DecideOrganisationAccessRequest($admin, $access, 'grant'));
+
+        $criterion = $this->addCriterion->execute(new AddEligibilityCriterionRequest($president, $france, 'Critère de démonstration (fictif)'))->readModel->id;
+        $this->check->execute(new RecordEligibilityCheckRequest($admin, $first, $criterion, true, 'Pièce fictive', DemoDirectory::day(180)));
+        $this->decideEligibility->execute(new DecideEligibilityRequest($president, $first, true));
+    }
+
+    /**
+     * @throws DomainException
+     */
+    private function admitted(string $admin, string $structure, string $name, string $identifier, string $representative): string
+    {
+        $id = $this->register->execute(new RegisterOrganisationRequest($admin, $structure, $name, $identifier))->readModel->id;
+        $this->changeStatus->execute(new ChangeOrganisationStatusRequest($admin, $id, 'admit', 'Convention (exemple fictif)'));
+        $access = $this->designate->execute(new DesignateRepresentativeRequest($admin, $id, $representative, 'Désignation (exemple fictif)', DemoDirectory::day(300)))->readModel->id;
+        $this->decideAccess->execute(new DecideOrganisationAccessRequest($this->directory->account($representative), $access, 'accept'));
+
+        return $id;
+    }
+}

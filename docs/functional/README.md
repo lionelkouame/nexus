@@ -10,7 +10,7 @@ français dans `features/` : ce sont eux qui font foi.
 
 | #   | Composante                                                     | Ce qu'elle apporte                                               | Scénarios                         |
 | --- | -------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------- |
-| 1   | [Organisation internationale et multisite](01-organisation.md) | Réseau de structures (internationale, nationales), langues       | `features/organisation`           |
+| 1   | [Organisation internationale et multisite](01-organisation.md) | Réseau de structures, langues, organisations adhérentes          | `features/organisation`           |
 | 2   | [Identité, confiance et habilitations](02-identite.md)         | Comptes validés par un humain, rôles par structure, compétences  | `features/identite`               |
 | 3   | [Back-office commun](03-back-office.md)                        | Validation des comptes, adhésions, tableau de bord               | `features/back-office`            |
 | 4   | [ADESS Connect](04-connect.md)                                 | Projets, missions, candidatures, contributions                   | `features/connect`                |

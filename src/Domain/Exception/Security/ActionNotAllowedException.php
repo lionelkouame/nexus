@@ -58,6 +58,21 @@ final class ActionNotAllowedException extends ForbiddenException
         return new self('Nobody validates or rejects a source change they reported: another coordinator of the structure must.');
     }
 
+    public static function representativesOnly(): self
+    {
+        return new self('Only a representative of the organisation may do this.');
+    }
+
+    public static function personConcernedOnly(): self
+    {
+        return new self('Only the person concerned accepts the commitments of an access.');
+    }
+
+    public static function ownOrganisationAccess(): self
+    {
+        return new self('Nobody opens an access to the space of an organisation for themselves, nor grants the one they asked for.');
+    }
+
     public static function ownMandate(): self
     {
         return new self('Nobody records or ends their own mandate: another administrator must, from the decision of the competent instance.');

@@ -10,6 +10,8 @@ use App\Application\UseCase\Mandate\ListMyFunctions\ListMyFunctionsRequest;
 use App\Application\UseCase\Mandate\ListMyFunctions\ListMyFunctionsUseCase;
 use App\Application\UseCase\Membership\ListMyMemberships\ListMyMembershipsRequest;
 use App\Application\UseCase\Membership\ListMyMemberships\ListMyMembershipsUseCase;
+use App\Application\UseCase\Organisation\ListMyOrganisations\ListMyOrganisationsRequest;
+use App\Application\UseCase\Organisation\ListMyOrganisations\ListMyOrganisationsUseCase;
 use App\Infrastructure\Security\Symfony\CurrentUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,6 +29,7 @@ final class MySpaceController extends AbstractController
         private readonly CurrentUser $currentUser,
         private readonly ListMyMembershipsUseCase $memberships,
         private readonly ListMyFunctionsUseCase $functions,
+        private readonly ListMyOrganisationsUseCase $organisations,
     ) {}
 
     #[Route('/mon-espace', name: 'my_space', methods: ['GET'])]
@@ -36,6 +39,7 @@ final class MySpaceController extends AbstractController
             'habilitations' => $this->useCase->execute(new ListMyHabilitationsRequest($this->currentUser->id()))->readModel,
             'memberships' => $this->memberships->execute(new ListMyMembershipsRequest($this->currentUser->id()))->readModel,
             'functions' => $this->functions->execute(new ListMyFunctionsRequest($this->currentUser->id()))->readModel,
+            'organisations' => $this->organisations->execute(new ListMyOrganisationsRequest($this->currentUser->id()))->readModel,
         ]);
     }
 }

@@ -20,6 +20,8 @@ enum Power: string
     case AuthoriseAi = 'authorise_ai';
     /** Approving a document version of the structure and deciding its date of effect. */
     case ApproveDocument = 'approve_document';
+    /** Setting the eligibility criteria of the organisations and deciding who is eligible to ADESS Global Crisis. */
+    case DecideEligibility = 'decide_eligibility';
 
     /**
      * Whether the function holds the power by itself. The president of the structure does; any

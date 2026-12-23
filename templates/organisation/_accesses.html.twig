@@ -1,0 +1,32 @@
+<table>
+    <thead><tr><th>{{ 'organisation.person'|trans }}</th><th>{{ 'organisation.role_label'|trans }}</th><th>{{ 'organisation.status_label'|trans }}</th><th>{{ 'organisation.ends_on'|trans }}</th><th></th></tr></thead>
+    <tbody>
+    {% for access in accesses %}
+        {% set decisions = [] %}
+        {% if grants and access.status == 'requested' %}{% set decisions = ['grant', 'refuse'] %}{% endif %}
+        {% if access.status in ['requested', 'granted', 'active'] and (grants or access.role == 'user') and not access.own %}{% set decisions = decisions|merge(['revoke']) %}{% endif %}
+        <tr>
+            <td>{{ access.accountName }}</td>
+            <td>{{ ('organisation.role.' ~ access.role)|trans }}{% if grants and access.designationReference %}<br><span class="muted">{{ access.designationReference }}</span>{% endif %}</td>
+            <td><span class="badge">{{ ('organisation.access_status.' ~ access.status)|trans }}</span></td>
+            <td>{{ access.endsOn|date('d/m/Y') }}</td>
+            <td>
+                {% if decisions is not empty %}
+                    <form method="post" action="{{ path('organisation_access_decision', {id: access.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('organisation-access-' ~ access.id) }}">
+                        <input type="hidden" name="from" value="{{ from }}">
+                        <input type="hidden" name="organisation" value="{{ access.organisationId }}">
+                        <label for="reason-{{ access.number }}">{{ 'organisation.access_reason'|trans({'%number%': access.number}) }}</label>
+                        <input type="text" id="reason-{{ access.number }}" name="reason" maxlength="1000">
+                        {% for decision in decisions %}
+                            <button type="submit" name="decision" value="{{ decision }}" class="{{ decision != 'grant' ? 'danger' }}">{{ ('organisation.access_decision.' ~ decision)|trans({'%number%': access.number}) }}</button>
+                        {% endfor %}
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">{{ 'organisation.no_access'|trans }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>

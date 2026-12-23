@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ organisation.name }} · {{ 'organisation.title'|trans }}{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('structure_organisations', {id: organisation.structureId}) }}">{{ 'organisation.back'|trans }}</a></p>
+    <h1>{{ organisation.name }}</h1>
+    <p><span class="badge">{{ ('organisation.status.' ~ organisation.status)|trans }}</span> {{ organisation.legalIdentifier }}{% if organisation.agreementReference %} · {{ organisation.agreementReference }}{% endif %}</p>
+    <p class="muted">{{ 'organisation.record_notice'|trans }}</p>
+
+    {% if organisation.administers and organisation.status != 'ended' %}
+        <form method="post" action="{{ path('organisation_action', {id: organisation.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('organisation-' ~ organisation.id) }}">
+            <div class="field">
+                <label for="note">{{ 'organisation.note'|trans }}</label>
+                <input type="text" id="note" name="note" maxlength="190">
+            </div>
+            {% for action in {candidate: ['admit', 'end'], admitted: ['suspend', 'end'], suspended: ['reinstate', 'end']}[organisation.status] %}
+                <button type="submit" name="action" value="{{ action }}" class="{{ action in ['suspend', 'end'] ? 'danger' }}">{{ ('organisation.action.' ~ action)|trans }}</button>
+            {% endfor %}
+        </form>
+    {% endif %}
+
+    <h2>{{ 'organisation.eligibility_label'|trans }}</h2>
+    <p><span class="badge">{{ ('organisation.eligibility.' ~ organisation.eligibility)|trans }}</span> {{ (organisation.eligible ? 'organisation.eligible_now' : 'organisation.not_eligible_now')|trans }}</p>
+    <p class="muted">{{ 'organisation.eligibility_notice'|trans }}</p>
+    {% if organisation.missing is not empty %}
+        <ul>{% for condition in organisation.missing %}<li>{{ ('organisation.missing.' ~ condition)|trans }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% for criterion in organisation.criteria %}
+        <article class="card">
+            <h3>{{ criterion.label }}</h3>
+            <p><span class="badge">{{ (criterion.met is null ? 'organisation.check.never' : (criterion.met ? 'organisation.check.met' : 'organisation.check.not_met'))|trans }}</span>{% if criterion.reference %} {{ criterion.reference }}{% endif %}{% if criterion.validUntil %} · {{ 'organisation.valid_until'|trans }} {{ criterion.validUntil|date('d/m/Y') }}{% endif %}</p>
+            {% if organisation.administers %}
+                <form method="post" action="{{ path('organisation_action', {id: organisation.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('organisation-' ~ organisation.id) }}">
+                    <input type="hidden" name="criterion" value="{{ criterion.id }}">
+                    <div class="field">
+                        <label for="reference-{{ loop.index }}">{{ 'organisation.check_reference'|trans({'%number%': loop.index}) }}</label>
+                        <input type="text" id="reference-{{ loop.index }}" name="reference" maxlength="190" required>
+                    </div>
+                    <div class="field">
+                        <label for="valid-until-{{ loop.index }}">{{ 'organisation.valid_until_optional'|trans }}</label>
+                        <input type="date" id="valid-until-{{ loop.index }}" name="valid_until">
+                    </div>
+                    <button type="submit" name="action" value="met">{{ 'organisation.check_met'|trans({'%number%': loop.index}) }}</button>
+                    <button type="submit" name="action" value="not_met" class="danger">{{ 'organisation.check_not_met'|trans({'%number%': loop.index}) }}</button>
+                </form>
+            {% endif %}
+        </article>
+    {% endfor %}
+    {% if organisation.decides %}
+        <form method="post" action="{{ path('organisation_action', {id: organisation.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('organisation-' ~ organisation.id) }}">
+            <div class="field">
+                <label for="reason">{{ 'organisation.eligibility_reason'|trans }}</label>
+                <input type="text" id="reason" name="reason" maxlength="1000">
+            </div>
+            {% if organisation.missing is empty and organisation.eligibility != 'eligible' %}<button type="submit" name="action" value="eligible">{{ 'organisation.action.eligible'|trans }}</button>{% endif %}
+            {% if organisation.eligibility != 'not_eligible' %}<button type="submit" name="action" value="not_eligible" class="danger">{{ 'organisation.action.not_eligible'|trans }}</button>{% endif %}
+        </form>
+    {% endif %}
+
+    <h2>{{ 'organisation.accesses'|trans }}</h2>
+    {{ include('organisation/_accesses.html.twig', {accesses: organisation.accesses, grants: organisation.administers, from: 'organisation_show'}) }}
+    {% if organisation.administers and organisation.status == 'admitted' %}
+        <h3>{{ 'organisation.designate'|trans }}</h3>
+        <form method="post" action="{{ path('organisation_action', {id: organisation.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('organisation-' ~ organisation.id) }}">
+            <div class="field">
+                <label for="email">{{ 'organisation.email'|trans }}</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="field">
+                <label for="reference">{{ 'organisation.designation_reference'|trans }}</label>
+                <input type="text" id="reference" name="reference" maxlength="190" required>
+            </div>
+            <div class="field">
+                <label for="ends_on">{{ 'organisation.ends_on_field'|trans }}</label>
+                <input type="date" id="ends_on" name="ends_on" required>
+            </div>
+            <button type="submit" name="action" value="designate">{{ 'organisation.designate_submit'|trans }}</button>
+        </form>
+    {% endif %}
+
+    <h2>{{ 'organisation.history'|trans }}</h2>
+    {{ include('organisation/_history.html.twig', {history: organisation.history}, with_context: false) }}
+{% endblock %}
