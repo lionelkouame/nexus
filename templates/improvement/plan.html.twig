@@ -7,6 +7,8 @@
     <h1>{{ 'improvement.title'|trans }} · {{ plan.organisationName }}</h1>
     <p>{{ 'improvement.intro'|trans }}</p>
 
+    {% if plan.manages %}<p><a class="button" href="{{ path('plan_report', {id: plan.organisationId}) }}">{{ 'report.title'|trans }}</a></p>{% endif %}
+
     <h2>{{ 'improvement.actions'|trans }}</h2>
     {% for action in plan.actions %}
         {% set n = loop.index %}

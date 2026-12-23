@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'report.title'|trans }} · {{ report.organisationName }}{% endblock %}
+
+{% block body %}
+    {% set measures = report.measures %}
+    {% set open = measures.openOnTime + measures.openLate + measures.openWithoutDueDate %}
+    <p><a href="{{ path('improvement_plan', {id: report.organisationId}) }}">{{ 'report.back'|trans }}</a></p>
+    <h1>{{ 'report.title'|trans }} · {{ report.organisationName }}</h1>
+    <p>{{ 'report.period'|trans }} : {{ report.from|date('d/m/Y') }} – {{ report.to|date('d/m/Y') }}. {{ 'report.generated_at'|trans }} : {{ report.generatedAt|date('d/m/Y H:i') }}.</p>
+    <p>{{ 'report.limits_text'|trans }}</p>
+
+    <form method="get">
+        <div class="field">
+            <label for="from">{{ 'report.from'|trans }}</label>
+            <input type="date" id="from" name="from" value="{{ report.from }}">
+        </div>
+        <div class="field">
+            <label for="to">{{ 'report.to'|trans }}</label>
+            <input type="date" id="to" name="to" value="{{ report.to }}">
+        </div>
+        <button type="submit">{{ 'report.show'|trans }}</button>
+    </form>
+    <p>{% for name, period in periods %}<a href="{{ path('plan_report', {id: report.organisationId}|merge(period)) }}">{{ ('report.last.' ~ name)|trans }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
+
+    <dl>
+        <dt>{{ 'report.retained'|trans }}</dt><dd>{{ measures.retained }}</dd>
+        <dt>{{ 'report.done_rate'|trans }}</dt><dd>{% if measures.doneRate is null %}{{ 'report.not_computable'|trans }}{% else %}{{ measures.verified + measures.declared }} / {{ measures.retained }}, {{ 'report.rate'|trans({'%rate%': measures.doneRate}) }}{% endif %}</dd>
+        <dt>{{ 'report.verified_rate'|trans }}</dt><dd>{% if measures.verifiedRate is null %}{{ 'report.not_computable'|trans }}{% else %}{{ measures.verified }} / {{ measures.retained }}, {{ 'report.rate'|trans({'%rate%': measures.verifiedRate}) }}{% endif %}</dd>
+        <dt>{{ 'report.late'|trans }}</dt><dd>{{ 'report.late_of_open'|trans({'%late%': measures.openLate, '%open%': open}) }}</dd>
+        <dt>{{ 'report.effectiveness'|trans }}</dt><dd>{{ 'report.not_assessed'|trans }}</dd>
+    </dl>
+
+    <h2>{{ 'report.states'|trans }}</h2>
+    <table>
+        <thead><tr><th scope="col">{{ 'report.state'|trans }}</th><th scope="col">{{ 'report.at'|trans({'%date%': report.before.on|date('d/m/Y')}) }}</th><th scope="col">{{ 'report.at'|trans({'%date%': measures.on|date('d/m/Y')}) }}</th></tr></thead>
+        <tbody>
+            {% for state, values in {
+                verified: [report.before.verified, measures.verified],
+                declared: [report.before.declared, measures.declared],
+                open_on_time: [report.before.openOnTime, measures.openOnTime],
+                open_late: [report.before.openLate, measures.openLate],
+                open_without_due_date: [report.before.openWithoutDueDate, measures.openWithoutDueDate],
+                abandoned: [report.before.abandoned, measures.abandoned],
+            } %}
+                <tr><th scope="row">{{ ('report.progress.' ~ state)|trans }}</th><td>{{ values[0] }}</td><td>{{ values[1] }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>{{ 'report.postponed'|trans({'%count%': measures.postponed}) }}</p>
+
+    <h2>{{ 'report.actions'|trans }}</h2>
+    <ul>
+        {% for action in report.actions %}
+            <li>{{ action.title }} · {{ ('report.progress.' ~ action.progress)|trans }} · {{ action.responsibleName }} · {{ 'report.due_on'|trans }} : {{ action.dueOn ? action.dueOn|date('d/m/Y') : 'improvement.no_due_date'|trans }}{% if action.postponed %} ({{ 'report.was_postponed'|trans }}){% endif %} · {{ 'report.proofs'|trans }} : {{ action.proofs }}</li>
+        {% else %}
+            <li>{{ 'improvement.no_action'|trans }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>{{ 'report.decided'|trans }}</h2>
+    <ul>
+        {% for kind, count in report.decided %}
+            <li>{{ ('improvement.event.' ~ kind)|trans }} : {{ count }}</li>
+        {% else %}
+            <li>{{ 'report.nothing_decided'|trans }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>{{ 'report.today'|trans }}</h2>
+    <ul>
+        <li>{{ 'report.undecided'|trans }} : {{ report.undecided }}</li>
+        <li>{{ 'report.to_reexamine'|trans }} : {{ report.toReexamine }}</li>
+        <li>{{ 'report.reviews_late'|trans }} : {{ report.reviewsLate }}</li>
+        <li>{{ 'report.reviews_to_come'|trans }} : {{ report.reviewsToCome }}</li>
+    </ul>
+
+    <p><a class="button" href="{{ path('plan_report_export', {id: report.organisationId, from: report.from, to: report.to}) }}" data-turbo="false">{{ 'report.export'|trans }}</a></p>
+    <p class="muted">{{ 'report.export_rule'|trans }}</p>
+{% endblock %}

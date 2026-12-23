@@ -8,6 +8,7 @@ use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Improvement\PlanEventId;
 use App\Domain\ValueObject\Improvement\PlanEventKind;
 use App\Domain\ValueObject\Organisation\OrganisationId;
+use App\Domain\ValueObject\Shared\Day;
 use App\Domain\ValueObject\Shared\Text;
 
 /**
@@ -23,6 +24,7 @@ final class PlanEvent
         private ?Text $note,
         private AccountId $actorId,
         private \DateTimeImmutable $occurredAt,
+        private ?Day $dueOn = null,
     ) {}
 
     public function id(): PlanEventId
@@ -58,5 +60,13 @@ final class PlanEvent
     public function occurredAt(): \DateTimeImmutable
     {
         return $this->occurredAt;
+    }
+
+    /**
+     * The new due date, when the event is a postponement.
+     */
+    public function dueOn(): ?Day
+    {
+        return $this->dueOn;
     }
 }

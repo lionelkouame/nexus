@@ -13,5 +13,6 @@
         <field name="note" type="text_value" nullable="true"/>
         <field name="actorId" type="account_id"/>
         <field name="occurredAt" type="datetime_immutable"/>
+        <field name="dueOn" type="day" nullable="true"/>
     </entity>
 </doctrine-mapping>

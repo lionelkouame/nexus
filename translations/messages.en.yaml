@@ -1261,6 +1261,55 @@ improvement:
         suggestion_reexamined: Evolution of the reference examined
         review_scheduled: Review planned
         review_recorded: Review recorded
+report:
+    title: Private progress report
+    back: ← Improvement plan
+    period: Period
+    generated_at: Updated on
+    limits_text: "This report is about the actions documented in the plan. It measures neither the conformity, nor the effectiveness, nor the resilience of the organisation."
+    from: From
+    to: To
+    show: Show the period
+    last:
+        month: Last month
+        quarter: Last quarter
+        year: Last year
+    retained: Accepted actions retained
+    done_rate: Completion rate (declared or verified)
+    verified_rate: Verified rate
+    rate: "%rate%%"
+    not_computable: Cannot be worked out
+    late: Late
+    late_of_open: "%late% of %open% open"
+    effectiveness: Effectiveness
+    not_assessed: Not assessed by the platform
+    states: State of the actions
+    state: State
+    at: "On %date%"
+    progress:
+        verified: Done and verified
+        declared: Done, only declared
+        open_on_time: Open, due date ahead
+        open_late: Open, late
+        open_without_due_date: Open, no due date
+        abandoned: Closed without completion (not counted)
+    postponed: "Open actions whose due date was postponed: %count%."
+    was_postponed: due date postponed
+    actions: Actions
+    action: Action
+    responsible: Person in charge
+    due_on: Due date
+    expected_proof: Expected proof
+    proofs: Proofs
+    decided: During the period
+    nothing_decided: No event.
+    today: As of today
+    undecided: Suggestions to decide
+    to_reexamine: Suggestions to re-examine
+    reviews_late: Late reviews
+    reviews_to_come: Planned reviews
+    export: Export as CSV
+    export_rule: The export is for the representatives. Once downloaded, the file is under your responsibility.
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

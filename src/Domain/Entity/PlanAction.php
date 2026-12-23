@@ -115,7 +115,7 @@ final class PlanAction
     }
 
     /**
-     * An authorised postponement: the first due date is kept.
+     * An authorised postponement: the first due date is kept, or its absence.
      *
      * @throws InvalidPlanException
      */
@@ -126,7 +126,6 @@ final class PlanAction
         }
         self::checkDueDate($dueOn, $now);
         $this->dueOn = $dueOn;
-        $this->initialDueOn ??= $dueOn;
     }
 
     /**

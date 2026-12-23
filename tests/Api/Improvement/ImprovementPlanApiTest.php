@@ -248,6 +248,40 @@ final class ImprovementPlanApiTest extends ApiTestCase
         self::assertSame([false, self::day(10)], [$postponed['pending'], $postponed['reviewOn']]);
     }
 
+    public function testTheReportIsForTheRepresentativesAlone(): void
+    {
+        $client = static::createClient();
+        [$alpha] = $this->alpha();
+        $url = "/api/v1/organisations/{$alpha}/plan-report";
+        $client->request('GET', $url, ['headers' => self::json()]);
+        self::assertResponseStatusCodeSame(401);
+        $export = "/fr/organisations/{$alpha}/espace/rapport.csv";
+        foreach (['omar' => 403, 'marc' => 404, 'chloe' => 404] as $other => $status) {
+            $this->as($client, $other.'@adess.test');
+            $this->get($client, $url, $status);
+            $client->request('GET', $export);
+            self::assertResponseStatusCodeSame($status, 'The export is as closed as the report.');
+        }
+
+        $this->as($client, 'olga@adess.test');
+        $suggestion = $this->post($client, "/api/v1/organisations/{$alpha}/suggestions", ['title' => '=HYPERLINK("https://fictif.example")'] + self::SUGGESTION, 201)['id'];
+        $report = $client->request('GET', $url, ['headers' => self::json()])->toArray();
+        self::assertSame([new \DateTimeImmutable('today')->format('Y-m-01'), self::day(0), ['suggestion_received' => 1]], [$report['from'], $report['to'], $report['decided']]);
+        self::assertIsArray($report['measures']);
+        self::assertSame(0, $report['measures']['retained']);
+        self::assertNull($report['measures']['doneRate'] ?? null, 'No denominator, no rate.');
+        foreach (['from='.self::day(1), 'to='.self::day(1), 'from=hier'] as $period) {
+            $this->get($client, $url.'?'.$period, 422);
+        }
+
+        $access = $this->get($client, "/api/v1/organisations/{$alpha}/plan")['people'][0]['accessId'];
+        $this->post($client, "/api/v1/plan-suggestions/{$suggestion}/decision", ['decision' => 'accept', 'responsible' => $access, 'expectedProof' => 'Plan daté'], 200);
+        $csv = $client->request('GET', $export)->getContent();
+        self::assertResponseHeaderSame('content-type', 'text/csv; charset=UTF-8');
+        self::assertStringContainsString('"\'=HYPERLINK(""https://fictif.example"")"', $csv, 'A title is never run as a formula.');
+        self::assertStringContainsString('ne mesure ni la conformité', $csv);
+    }
+
     public function testARepresentativePlansReviewsAndNotesTheirResult(): void
     {
         $client = static::createClient();
