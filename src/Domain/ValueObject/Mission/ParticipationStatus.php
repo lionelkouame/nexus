@@ -10,4 +10,7 @@ enum ParticipationStatus: string
     case Applied = 'applied';
     /** A coordinator assigned the member to the mission. */
     case Assigned = 'assigned';
+
+    /** The member withdrew, or a coordinator released them. They may apply again. */
+    case Withdrawn = 'withdrawn';
 }

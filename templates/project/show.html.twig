@@ -19,8 +19,23 @@
                 <td>{{ mission.dueOn|date('d/m/Y') }}</td>
                 <td>{{ mission.requiredSkill ? (skills[mission.requiredSkill] ?? mission.requiredSkill) : '—' }}</td>
                 <td>
-                    {% if mission.myParticipation %}
-                        <span class="badge">{{ ('mission.participation.' ~ mission.myParticipation)|trans }}</span>
+                    {% if mission.myParticipation %}<span class="badge">{{ ('mission.participation.' ~ mission.myParticipation)|trans }}</span>{% endif %}
+                    {% if mission.myParticipation in ['applied', 'assigned'] %}
+                        <form method="post" action="{{ path('mission_withdraw', {id: mission.id}) }}" class="inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('withdraw-' ~ mission.id) }}">
+                            <input type="hidden" name="project" value="{{ project.id }}">
+                            <button type="submit">{{ 'mission.withdraw'|trans }}</button>
+                        </form>
+                    {% elseif mission.over %}
+                        <span class="badge">{{ 'expertise.mission_over'|trans }}</span>
+                    {% elseif mission.expertise %}
+                        <form method="post" action="{{ path('mission_volunteer', {id: mission.id}) }}">
+                            <input type="hidden" name="project" value="{{ project.id }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('volunteer-' ~ mission.id) }}">
+                            <label><input type="checkbox" name="no_conflict" value="1"> {{ 'expertise.declare_none'|trans }}</label>
+                            <label>{{ 'expertise.declare_one'|trans }} <input type="text" name="conflict" maxlength="2000"></label>
+                            <button type="submit">{{ 'expertise.volunteer'|trans }}</button>
+                        </form>
                     {% else %}
                         <form method="post" action="{{ path('mission_apply', {id: mission.id}) }}" class="inline">
                             <input type="hidden" name="project" value="{{ project.id }}">

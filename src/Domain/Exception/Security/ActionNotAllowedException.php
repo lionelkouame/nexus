@@ -78,6 +78,21 @@ final class ActionNotAllowedException extends ForbiddenException
         return new self('Nobody opens an access to the space of an organisation for themselves, nor grants the one they asked for.');
     }
 
+    public static function ownExpertiseRequest(): self
+    {
+        return new self('Nobody decides on the request of an organisation they represent.');
+    }
+
+    public static function ownDeliverable(): self
+    {
+        return new self('A deliverable is reviewed by someone else than its author.');
+    }
+
+    public static function assignedExpertsOnly(): self
+    {
+        return new self('Only a person assigned to the mission submits its deliverable.');
+    }
+
     public static function ownMandate(): self
     {
         return new self('Nobody records or ends their own mandate: another administrator must, from the decision of the competent instance.');

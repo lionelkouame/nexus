@@ -56,6 +56,30 @@ final class Participation
     }
 
     /**
+     * The member takes no further part; nothing more is asked of them.
+     */
+    public function withdraw(): void
+    {
+        $this->status = ParticipationStatus::Withdrawn;
+    }
+
+    /**
+     * A member who withdrew volunteers again: they wait for a coordinator, as the first time.
+     */
+    public function applyAgain(): void
+    {
+        $this->status = ParticipationStatus::Applied;
+        $this->assignedBy = null;
+        $this->assignedAt = null;
+        $this->remindedAt = null;
+    }
+
+    public function isWithdrawn(): bool
+    {
+        return ParticipationStatus::Withdrawn === $this->status;
+    }
+
+    /**
      * Records that the volunteer was reminded of the due date; returns false when already done.
      */
     public function remind(\DateTimeImmutable $now): bool

@@ -4,18 +4,23 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Scheduled;
 
+use App\Domain\Entity\ExpertiseRequest;
 use App\Domain\Entity\Mission;
 use App\Domain\Entity\Notification;
 use App\Domain\Entity\Participation;
 use App\Domain\Entity\Project;
+use App\Domain\Port\Repository\ExpertiseRepositoryInterface;
 use App\Domain\Port\Repository\MissionRepositoryInterface;
 use App\Domain\Port\Repository\NotificationRepositoryInterface;
 use App\Domain\Port\Repository\ProjectRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
+use App\Domain\ValueObject\Expertise\DeliverableKind;
+use App\Domain\ValueObject\Expertise\ExpertiseRequestId;
 use App\Domain\ValueObject\Mission\MissionId;
 use App\Domain\ValueObject\Mission\ParticipationId;
 use App\Domain\ValueObject\Notification\NotificationId;
 use App\Domain\ValueObject\Notification\NotificationType;
+use App\Domain\ValueObject\Organisation\OrganisationId;
 use App\Domain\ValueObject\Project\ProjectId;
 use App\Domain\ValueObject\Shared\Day;
 use App\Domain\ValueObject\Shared\Label;
@@ -74,6 +79,22 @@ final class ScheduledCommandsTest extends KernelTestCase
         self::assertCount(1, $mine);
         self::assertSame(NotificationType::MissionDueSoon, $mine[0]->type());
         self::assertSame('Poste de secours', $mine[0]->subject());
+    }
+
+    public function testAMissionOfExpertiseIsNoLongerRemindedOnceTheRequestIsWithdrawn(): void
+    {
+        self::bootKernel();
+        Clock::set(new MockClock('2026-12-01 07:00:00 UTC'));
+        $network = $this->structures()->network();
+        $lea = $this->accounts()->create('lea@adess.test', 'Léa');
+        $this->mission($network['france'], 'Guide fictif', '2026-12-02', $lea);
+        $missions = self::getContainer()->get(MissionRepositoryInterface::class)->dueBetween(new Day('2026-12-02'), new Day('2026-12-02'));
+        $request = new ExpertiseRequest(ExpertiseRequestId::make(Uuid::v7()->toRfc4122()), OrganisationId::make(Uuid::v7()->toRfc4122()), StructureId::make($network['france']), false, new Label('Guide fictif'), new Text('Fictif'), DeliverableKind::Guide, null, null, null, new Day('2026-12-02'), AccountId::make($lea), new \DateTimeImmutable('2026-12-01'));
+        $request->accept($missions[0]->id(), new Text('Aucun'));
+        $request->withdraw();
+        self::getContainer()->get(ExpertiseRepositoryInterface::class)->save($request);
+
+        self::assertStringContainsString('0 reminder(s) sent.', $this->display('app:missions:remind-due'));
     }
 
     private function display(string $command): string

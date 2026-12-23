@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Mission\GetMissionStaffing;
 
+use App\Application\Service\Expertise\ExpertiseMissions;
 use App\Application\Service\Mission\MissionAccess;
 use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
@@ -36,6 +37,7 @@ final readonly class GetMissionStaffingUseCase implements UseCaseInterface
         private HabilitationRepositoryInterface $habilitations,
         private MissionRepositoryInterface $missions,
         private SkillRepositoryInterface $skills,
+        private ExpertiseMissions $expertise,
     ) {}
 
     /**
@@ -72,6 +74,6 @@ final readonly class GetMissionStaffingUseCase implements UseCaseInterface
             }
         }
 
-        return new GetMissionStaffingResponse(new MissionStaffing(MissionDetails::of($mission), $participants, $suggestions));
+        return new GetMissionStaffingResponse(new MissionStaffing(MissionDetails::of($mission, null, $this->expertise->isExpertise($mission), $this->expertise->isOver($mission)), $participants, $suggestions));
     }
 }

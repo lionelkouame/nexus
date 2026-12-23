@@ -264,6 +264,11 @@ mission:
     participation:
         applied: Application sent
         assigned: Assigned
+        withdrawn: Withdrawn
+    withdraw: Withdraw
+    withdrawn: You have withdrawn from the mission. The coordination is told.
+    release: Release
+    released: The person is released from the mission and told.
 contribution:
     mine: My contributions
     validated_time: of validated volunteering
@@ -334,6 +339,9 @@ notification:
         contribution_validated: "Your contribution to the mission “%subject%” has been validated."
         mission_due_soon: "The mission “%subject%” is due soon."
         plan_reminder: 'Something is waiting for you in the improvement plan of "%subject%".'
+        expertise_updated: "A request for expertise from \"%subject%\" has an answer or a new status."
+        mission_withdrawal: "Someone withdrew from the mission \"%subject%\"."
+        mission_released: "You are no longer assigned to the mission \"%subject%\"."
 preference:
     title: My preferences
     help: Quiet hours are UTC hours (0 to 23); leave them empty to have none.
@@ -1310,6 +1318,101 @@ report:
     reviews_to_come: Planned reviews
     export: Export as CSV
     export_rule: The export is for the representatives. Once downloaded, the file is under your responsibility.
+expertise:
+    title: Expertise
+    must_volunteer: must volunteer first
+    skill_verified: Verified skill
+    skill_not_verified: Skill not verified
+    reassign: Release or reassign
+    received: Requests for expertise
+    received_rule: The voluntary requests of the organisations. They open no access to their private space.
+    back: ← Requests
+    intro: Ask the association for help. It is voluntary, and you alone decide what you do with the answer.
+    none: No request.
+    name_not_shared: Name not shared
+    organisation: Organisation
+    status:
+        submitted: Sent
+        in_progress: In progress
+        delivered: Answer delivered
+        declined: Not retained
+        unavailable: No expert available
+        withdrawn: Withdrawn
+    status_note:
+        submitted: A person in charge in the association is to examine it.
+        in_progress: A mission is open to volunteers.
+        delivered: A reviewed and validated version is available.
+        declined: The association answered.
+        unavailable: The association answered.
+        withdrawn: The organisation withdrew its request.
+    late: Late
+    ask: Ask for expertise
+    minimum: "Keep it to the minimum: no personal data, no private document."
+    look_first: Look for existing works
+    subject: Subject
+    scope: Scope of the request
+    deliverable: Expected deliverable
+    kind:
+        guide: Guide
+        template: Template
+        recommendation: Recommendation
+        fictitious_exercise: Fictitious exercise
+    skill: Skill needed
+    any_skill: Not specified
+    wished_on: Wished for
+    share_name: I allow the association to see the name of the organisation
+    submit: Send the request
+    reference_evolved: Reference changed or withdrawn since
+    answer: Answer of the association
+    existing_work: Existing works consulted
+    versions: Deliverable
+    version: "Version %number%"
+    version_status:
+        to_review: To review
+        changes_requested: To rework
+        validated: Validated and delivered
+    no_version: No version available.
+    sources: Sources and versions
+    limits: Limits
+    review_note: Review note
+    review_note_field: Review note (required to ask for changes)
+    validate: Validate and deliver
+    request_changes: Ask for changes
+    use_rule: You alone decide what you do with this deliverable. You may draw a suggestion from it in the improvement plan.
+    submit_version: Submit a version
+    content: Content of the deliverable
+    sources_field: Sources and versions used
+    limits_field: Limits of the deliverable
+    volunteers: Volunteers
+    volunteers_rule: Only a volunteer who declared no conflict of interest can be assigned.
+    no_volunteer: No volunteer so far.
+    conflict: "Conflict of interest declared: %conflict%"
+    no_conflict: No conflict of interest declared
+    accept_title: Open a mission
+    accept_rule: The mission repeats the subject and the scope, never the name of the organisation.
+    project: Project it belongs to
+    mission_due_on: Due date of the mission (the day wished by default)
+    existing_work_field: Existing works looked for, and what they bring
+    accept: Open the mission
+    other_answer: Answer without a deliverable
+    answer_field: Reason, information or resource for the organisation
+    decline: Do not retain the request
+    unavailable: No expert available
+    withdraw: Withdraw the request
+    mission_over: Mission over
+    declare_none: I declare that I have no conflict of interest
+    declare_one: "Or say which conflict:"
+    volunteer: Volunteer
+    done:
+        submitted: The request is sent.
+        accept: The mission is open to volunteers.
+        decline: The answer is sent to the organisation.
+        unavailable: The answer is sent to the organisation.
+        withdraw: The request is withdrawn.
+        deliver: The version is submitted for review.
+        validate: The version is validated and delivered to the organisation.
+        request_changes: Changes are asked for.
+        assign: The person is assigned.
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

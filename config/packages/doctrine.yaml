@@ -47,6 +47,9 @@ doctrine:
             plan_review_id: App\Infrastructure\Persistence\Doctrine\Type\PlanReviewIdType
             plan_reminder_id: App\Infrastructure\Persistence\Doctrine\Type\PlanReminderIdType
             plan_reexamination_id: App\Infrastructure\Persistence\Doctrine\Type\PlanReexaminationIdType
+            expertise_request_id: App\Infrastructure\Persistence\Doctrine\Type\ExpertiseRequestIdType
+            expert_commitment_id: App\Infrastructure\Persistence\Doctrine\Type\ExpertCommitmentIdType
+            expertise_deliverable_id: App\Infrastructure\Persistence\Doctrine\Type\ExpertiseDeliverableIdType
             membership_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipIdType
             mandate_id: App\Infrastructure\Persistence\Doctrine\Type\MandateIdType
             delegation_id: App\Infrastructure\Persistence\Doctrine\Type\DelegationIdType

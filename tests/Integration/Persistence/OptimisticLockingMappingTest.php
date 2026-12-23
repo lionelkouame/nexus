@@ -27,6 +27,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
         'DocumentEvent',
         'ExceptionalAccessUse',
         'ExerciseParticipant',
+        'ExpertCommitment',
         'Habilitation',
         'Inject',
         'Lesson',
@@ -66,7 +67,7 @@ final class OptimisticLockingMappingTest extends KernelTestCase
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
 
         $versioned = array_filter($entityManager->getMetadataFactory()->getAllMetadata(), static fn (ClassMetadata $metadata): bool => $metadata->isVersioned);
-        self::assertCount(29, $versioned);
+        self::assertCount(31, $versioned);
         foreach ($versioned as $metadata) {
             self::assertSame('version', $metadata->versionField, $metadata->getName());
             self::assertSame('integer', $metadata->getTypeOfField('version'), $metadata->getName());

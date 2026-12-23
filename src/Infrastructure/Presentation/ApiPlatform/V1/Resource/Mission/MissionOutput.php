@@ -16,10 +16,11 @@ final readonly class MissionOutput
         public string $dueOn,
         public ?string $requiredSkill,
         public ?string $myParticipation,
+        public bool $expertise,
     ) {}
 
     public static function fromReadModel(MissionDetails $mission): self
     {
-        return new self($mission->id, $mission->projectId, $mission->title, $mission->description, $mission->dueOn, $mission->requiredSkill, $mission->myParticipation);
+        return new self($mission->id, $mission->projectId, $mission->title, $mission->description, $mission->dueOn, $mission->requiredSkill, $mission->myParticipation, $mission->expertise);
     }
 }

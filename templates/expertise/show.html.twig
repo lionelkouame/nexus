@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ expertise.subject }}{% endblock %}
+
+{% block body %}
+    {% if expertise.represents %}<p><a href="{{ path('organisation_expertise', {id: expertise.organisationId}) }}">{{ 'expertise.back'|trans }}</a></p>{% elseif expertise.coordinates %}<p><a href="{{ path('structure_expertise', {id: expertise.structureId}) }}">{{ 'expertise.back'|trans }}</a></p>{% endif %}
+    <h1>{{ expertise.subject }}</h1>
+    <p><span class="badge">{{ ('expertise.status.' ~ expertise.status)|trans }}</span>{% if expertise.late %} <span class="badge">{{ 'expertise.late'|trans }}</span>{% endif %} {{ ('expertise.status_note.' ~ expertise.status)|trans }}</p>
+    <dl>
+        <dt>{{ 'expertise.organisation'|trans }}</dt><dd>{{ expertise.organisationName ?? 'expertise.name_not_shared'|trans }}</dd>
+        <dt>{{ 'expertise.scope'|trans }}</dt><dd>{{ expertise.scope|nl2br }}</dd>
+        <dt>{{ 'expertise.deliverable'|trans }}</dt><dd>{{ ('expertise.kind.' ~ expertise.deliverable)|trans }}</dd>
+        <dt>{{ 'improvement.reference'|trans }}</dt><dd>{{ expertise.reference ?? 'improvement.unknown'|trans }}{% if expertise.referenceEvolved %} <span class="badge">{{ 'expertise.reference_evolved'|trans }}</span>{% endif %}</dd>
+        <dt>{{ 'expertise.wished_on'|trans }}</dt><dd>{{ expertise.wishedOn|date('d/m/Y') }}</dd>
+        {% if expertise.answer %}<dt>{{ 'expertise.answer'|trans }}</dt><dd>{{ expertise.answer|nl2br }}</dd>{% endif %}
+        {% if expertise.existingWork %}<dt>{{ 'expertise.existing_work'|trans }}</dt><dd>{{ expertise.existingWork|nl2br }}</dd>{% endif %}
+    </dl>
+
+    <h2>{{ 'expertise.versions'|trans }}</h2>
+    {% for version in expertise.deliverables %}
+        <article class="card">
+            <h3>{{ 'expertise.version'|trans({'%number%': version.number}) }} · {{ version.submittedAt|date('d/m/Y') }}</h3>
+            <p><span class="badge">{{ ('expertise.version_status.' ~ version.status)|trans }}</span>{% if version.authorName %} {{ version.authorName }}{% endif %}</p>
+            <p>{{ version.content|nl2br }}</p>
+            <dl>
+                <dt>{{ 'expertise.sources'|trans }}</dt><dd>{{ version.sources|nl2br }}</dd>
+                <dt>{{ 'expertise.limits'|trans }}</dt><dd>{{ version.limits|nl2br }}</dd>
+                {% if version.reviewNote %}<dt>{{ 'expertise.review_note'|trans }}</dt><dd>{{ version.reviewNote }}</dd>{% endif %}
+            </dl>
+            {% if expertise.coordinates and version.status == 'to_review' %}
+                <form method="post" action="{{ path('expertise_action', {id: expertise.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ expertise.id) }}">
+            <input type="hidden" name="version" value="{{ version.id }}">
+        <div class="field">
+            <label for="note">{{ 'expertise.review_note_field'|trans }}</label>
+            <input type="text" id="note" name="note" maxlength="2000">
+        </div>
+            <button type="submit" name="action" value="validate">{{ 'expertise.validate'|trans }}</button>
+            <button type="submit" name="action" value="request_changes">{{ 'expertise.request_changes'|trans }}</button>
+        </form>
+            {% endif %}
+        </article>
+    {% else %}
+        <p>{{ 'expertise.no_version'|trans }}</p>
+    {% endfor %}
+    {% if expertise.represents and expertise.status == 'delivered' %}<p>{{ 'expertise.use_rule'|trans }}</p>{% endif %}
+
+    {% if expertise.contributes and expertise.status in ['in_progress', 'delivered'] %}
+        <h2>{{ 'expertise.submit_version'|trans }}</h2>
+        <form method="post" action="{{ path('expertise_action', {id: expertise.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ expertise.id) }}">
+        <div class="field">
+            <label for="content">{{ 'expertise.content'|trans }}</label>
+            <textarea id="content" name="content" rows="4" maxlength="20000" required></textarea>
+        </div>
+        <div class="field">
+            <label for="sources">{{ 'expertise.sources_field'|trans }}</label>
+            <textarea id="sources" name="sources" rows="4" maxlength="5000" required></textarea>
+        </div>
+        <div class="field">
+            <label for="limits">{{ 'expertise.limits_field'|trans }}</label>
+            <textarea id="limits" name="limits" rows="4" maxlength="5000" required></textarea>
+        </div>
+            <button type="submit" name="action" value="deliver">{{ 'expertise.submit_version'|trans }}</button>
+        </form>
+    {% endif %}
+
+    {% if expertise.coordinates and expertise.status == 'in_progress' %}
+        <h2>{{ 'expertise.volunteers'|trans }}</h2>
+        <p>{{ 'expertise.volunteers_rule'|trans }}</p>
+        {% for volunteer in expertise.volunteers %}
+            <div class="card">
+                <p>{{ volunteer.name }} · {{ volunteer.conflict ? 'expertise.conflict'|trans({'%conflict%': volunteer.conflict}) : 'expertise.no_conflict'|trans }}{% if volunteer.skillVerified is not null %} · {{ (volunteer.skillVerified ? 'expertise.skill_verified' : 'expertise.skill_not_verified')|trans }}{% endif %}{% if volunteer.assigned %} <span class="badge">{{ 'mission.participation.assigned'|trans }}</span> <a href="{{ path('mission_staffing', {id: expertise.missionId}) }}">{{ 'expertise.reassign'|trans }}</a>{% endif %}</p>
+                {% if not volunteer.assigned and not volunteer.conflict %}
+                    <form method="post" action="{{ path('expertise_action', {id: expertise.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ expertise.id) }}">
+            <input type="hidden" name="mission" value="{{ expertise.missionId }}">
+            <input type="hidden" name="account" value="{{ volunteer.accountId }}">
+            <button type="submit" name="action" value="assign">{{ 'mission.assign'|trans }} {{ volunteer.name }}</button>
+        </form>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>{{ 'expertise.no_volunteer'|trans }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if expertise.coordinates and expertise.status == 'submitted' %}
+        <h2>{{ 'expertise.accept_title'|trans }}</h2>
+        <p>{{ 'expertise.accept_rule'|trans }} <a href="{{ path('knowledge_list', {q: expertise.subject}) }}">{{ 'expertise.look_first'|trans }}</a></p>
+        <form method="post" action="{{ path('expertise_action', {id: expertise.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ expertise.id) }}">
+        <div class="field">
+            <label for="project">{{ 'expertise.project'|trans }}</label>
+            <select id="project" name="project">{% for project in projects %}<option value="{{ project.id }}">{{ project.name }}</option>{% endfor %}</select>
+        </div>
+        <div class="field">
+            <label for="due_on">{{ 'expertise.mission_due_on'|trans }}</label>
+            <input type="date" id="due_on" name="due_on">
+        </div>
+        <div class="field">
+            <label for="existing_work">{{ 'expertise.existing_work_field'|trans }}</label>
+            <textarea id="existing_work" name="existing_work" rows="4" maxlength="2000" required></textarea>
+        </div>
+            <button type="submit" name="action" value="accept">{{ 'expertise.accept'|trans }}</button>
+        </form>
+    {% endif %}
+    {% if expertise.coordinates and expertise.status in ['submitted', 'in_progress'] %}
+        <h2>{{ 'expertise.other_answer'|trans }}</h2>
+        <form method="post" action="{{ path('expertise_action', {id: expertise.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ expertise.id) }}">
+        <div class="field">
+            <label for="answer">{{ 'expertise.answer_field'|trans }}</label>
+            <textarea id="answer" name="answer" rows="4" maxlength="2000" required></textarea>
+        </div>
+            {% if expertise.status == 'submitted' %}<button type="submit" name="action" value="decline" class="danger">{{ 'expertise.decline'|trans }}</button>{% endif %}
+            <button type="submit" name="action" value="unavailable">{{ 'expertise.unavailable'|trans }}</button>
+        </form>
+    {% endif %}
+    {% if expertise.represents and expertise.status in ['submitted', 'in_progress'] %}
+        <form method="post" action="{{ path('expertise_action', {id: expertise.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ expertise.id) }}">
+            <button type="submit" name="action" value="withdraw" class="danger">{{ 'expertise.withdraw'|trans }}</button>
+        </form>
+    {% endif %}
+{% endblock %}

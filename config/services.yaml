@@ -62,6 +62,7 @@ services:
     App\Domain\Port\Repository\OrganisationRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineOrganisationRepository'
     App\Domain\Port\Repository\ImprovementPlanRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineImprovementPlanRepository'
     App\Domain\Port\Repository\PlanReminderRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrinePlanReminderRepository'
+    App\Domain\Port\Repository\ExpertiseRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExpertiseRepository'
     App\Domain\Port\Repository\ArticleDecisionRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineArticleDecisionRepository'
     App\Domain\Port\Repository\ExceptionalAccessRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExceptionalAccessRepository'
     App\Domain\Port\Repository\MembershipRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineMembershipRepository'

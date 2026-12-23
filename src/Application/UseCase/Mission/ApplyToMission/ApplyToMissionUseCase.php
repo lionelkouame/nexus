@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Mission\ApplyToMission;
 
+use App\Application\Service\Expertise\ExpertiseMissions;
 use App\Application\Service\Mission\MissionAccess;
 use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
@@ -11,6 +12,7 @@ use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\Participation;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Exception\Mission\AlreadyParticipatingException;
+use App\Domain\Exception\Mission\InvalidAssignmentException;
 use App\Domain\Exception\Mission\MissionNotFoundException;
 use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Port\Clock\ClockInterface;
@@ -30,6 +32,7 @@ final readonly class ApplyToMissionUseCase implements UseCaseInterface
         private AccessControl $accessControl,
         private MissionAccess $missionAccess,
         private MissionRepositoryInterface $missions,
+        private ExpertiseMissions $expertise,
         private IdGeneratorInterface $idGenerator,
         private ClockInterface $clock,
     ) {}
@@ -40,17 +43,24 @@ final readonly class ApplyToMissionUseCase implements UseCaseInterface
      * @throws ActionNotAllowedException
      * @throws MissionNotFoundException
      * @throws AlreadyParticipatingException
+     * @throws InvalidAssignmentException
      * @throws InvalidValueException
      */
     public function execute(UseCaseRequestInterface $request): ApplyToMissionResponse
     {
         $actor = $this->accessControl->actor($request->actorId);
         $mission = $this->missionAccess->load($actor, $request->missionId);
-        if (null !== $this->missions->findParticipation($mission->id(), $actor->id())) {
+        $this->expertise->requireOrdinary($mission);
+        $participation = $this->missions->findParticipation($mission->id(), $actor->id());
+        if (null !== $participation && !$participation->isWithdrawn()) {
             throw AlreadyParticipatingException::create();
         }
 
-        $participation = Participation::apply(ParticipationId::make($this->idGenerator->generate()), $mission->id(), $actor->id(), $this->clock->now());
+        if (null === $participation) {
+            $participation = Participation::apply(ParticipationId::make($this->idGenerator->generate()), $mission->id(), $actor->id(), $this->clock->now());
+        } else {
+            $participation->applyAgain();
+        }
         $this->missions->saveParticipation($participation);
 
         return new ApplyToMissionResponse(ParticipationDetails::of($participation));

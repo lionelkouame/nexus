@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Mission\ListProjectMissions;
 
+use App\Application\Service\Expertise\ExpertiseMissions;
 use App\Application\Service\Project\ProjectAccess;
 use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
@@ -27,6 +28,7 @@ final readonly class ListProjectMissionsUseCase implements UseCaseInterface
         private AccessControl $accessControl,
         private ProjectAccess $projectAccess,
         private MissionRepositoryInterface $missions,
+        private ExpertiseMissions $expertise,
     ) {}
 
     /**
@@ -44,7 +46,7 @@ final readonly class ListProjectMissionsUseCase implements UseCaseInterface
             $project->id()->value(),
             $this->accessControl->has($actor, $project->structureId(), HabilitationRole::Coordinator),
             array_map(
-                fn (Mission $mission): MissionDetails => MissionDetails::of($mission, $this->missions->findParticipation($mission->id(), $actor->id())),
+                fn (Mission $mission): MissionDetails => MissionDetails::of($mission, $this->missions->findParticipation($mission->id(), $actor->id()), $this->expertise->isExpertise($mission), $this->expertise->isOver($mission)),
                 $this->missions->ofProject($project->id()),
             ),
         ));
