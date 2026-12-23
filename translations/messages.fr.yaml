@@ -1459,6 +1459,87 @@ collective:
     published_total: Total publié
     not_published: Non publié
     withheld: "Une partie n'est pas publiée : moins de %threshold% organisations concernées."
+demo:
+    title: Démonstration
+    banner: "SIMULATION FICTIVE. Explorez le suivi d'actions de préparation, une évolution simulée de référence et les décisions qui en découlent. Ces résultats illustrent un parcours ; ils ne démontrent ni conformité ni efficacité réelle."
+    none: Aucune démonstration ouverte pour vous.
+    create: Préparer une démonstration
+    create_submit: Créer le jeu fictif
+    structure: Association
+    name: Nom du jeu
+    reference_on: Date de référence fictive
+    day: Jour du jeu
+    advance: "Faire avancer le temps du jeu :"
+    advance_by: "+%count% jour(s)"
+    reference: "Référence fictive SIM-REF-01"
+    reference_state:
+        unverified_signal: "Version 1 en usage. Signal non vérifié : une version 2 serait annoncée. Rien ne change tant que personne ne l'a validée."
+        validated: "Version 2 validée dans le jeu. L'action qui s'appuyait sur la version 1 est à réexaminer."
+        reexamined: "Version 2 validée dans le jeu, réexamen fait."
+    actions: "Actions acceptées par l'organisation fictive B"
+    action:
+        B1: Plan de continuité
+        B2: Contacts
+        B3: Exercice
+        B4: Coordination
+        B5: "Suggestion : relire les accords d'entraide"
+    proof_kept: "conservée, à renouveler"
+    to_reexamine: À réexaminer
+    suggestion:
+        undecided: "sans réponse, hors du calcul"
+        postponed: "reportée, hors du calcul"
+        refused: "refusée, hors du calcul"
+        accepted: "acceptée, comptée comme action"
+    help_asked: "Demande d'aide simulée : personne n'est sollicité ni affecté."
+    decisions: Décisions possibles
+    move:
+        validate_reference: Valider la version 2 dans le jeu
+        reopen_b1: Rouvrir le plan de continuité
+        keep_b1: Garder le plan de continuité
+        redeclare_b1: Déclarer le plan de continuité refait
+        verify_b2: Examiner la preuve des contacts et la vérifier
+        declare_b3: "Déclarer l'exercice réalisé"
+        postpone_b4: Reporter la coordination de 15 jours
+        declare_b4: Déclarer la coordination réalisée
+        accept_suggestion: Accepter la suggestion
+        postpone_suggestion: Reporter la suggestion
+        refuse_suggestion: Refuser la suggestion
+        ask_help: "Simuler une demande d'aide"
+    reminders: Rappels fictifs du jour
+    reminders_rule: "Ils s'affichent ici seulement : aucun message n'est envoyé."
+    no_reminder: Aucun rappel ce jour.
+    step:
+        waiting_first: "sans décision depuis 7 jours"
+        waiting_second: "sans décision depuis 15 jours"
+        due_early: "échéance dans 30 jours au plus"
+        due_near: "échéance dans 7 jours au plus"
+        overdue: "en retard, rappel à la personne responsable"
+    report: Rapport fictif
+    limits: "Ce rapport est fictif. Il n'entre dans aucun bilan ni aucun espace réel."
+    export: Exporter le rapport fictif
+    outside: Suggestion distincte
+    history: Décisions du jeu
+    no_history: Aucune décision.
+    guests: Invités
+    guests_rule: "Un accès est nominatif et limité à ce jeu, pour 90 jours au plus. L'invité joue ; il ne gère rien."
+    guest_status:
+        in_force: Ouvert
+        to_come: À venir
+        ended: Terminé
+        revoked: Révoqué
+    guest_email: "Adresse du compte invité"
+    guest_from: Du
+    guest_to: Au
+    invite: Inviter
+    revoke: Révoquer
+    reset_title: Recommencer
+    reset: Remettre le jeu à zéro
+    done:
+        advance: Le temps du jeu a avancé.
+        play: La décision est prise dans le jeu.
+        reset: Le jeu est remis à zéro.
+        invite: "L'accès est ouvert à cette personne."
+        revoke: "L'accès est révoqué."
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

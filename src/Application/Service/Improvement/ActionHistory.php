@@ -6,6 +6,7 @@ namespace App\Application\Service\Improvement;
 
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
+use App\Domain\ReadModel\Improvement\PlanMeasures;
 use App\Domain\ValueObject\Improvement\ActionCompletion;
 use App\Domain\ValueObject\Improvement\ActionProgress;
 use App\Domain\ValueObject\Improvement\PlanEventKind;
@@ -76,6 +77,29 @@ final readonly class ActionHistory
     public function wasPostponedOn(PlanAction $action, Day $day): bool
     {
         return array_any($this->until($action, $day), static fn (PlanEvent $event): bool => PlanEventKind::ActionRescheduled === $event->kind());
+    }
+
+    /**
+     * What these actions show at the end of a day, each counted once.
+     *
+     * @param list<PlanAction> $actions
+     */
+    public function measuresOn(array $actions, Day $day): PlanMeasures
+    {
+        $counts = array_fill_keys(array_column(ActionProgress::cases(), 'value'), 0);
+        $postponed = 0;
+        foreach ($actions as $action) {
+            $progress = $this->progressOn($action, $day);
+            if (null === $progress) {
+                continue;
+            }
+            ++$counts[$progress->value];
+            if (!$progress->isDone() && ActionProgress::Abandoned !== $progress && $this->wasPostponedOn($action, $day)) {
+                ++$postponed;
+            }
+        }
+
+        return new PlanMeasures($day->value(), $counts['verified'], $counts['declared'], $counts['open_on_time'], $counts['open_late'], $counts['open_without_due_date'], $counts['abandoned'], $postponed);
     }
 
     /**

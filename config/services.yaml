@@ -64,6 +64,7 @@ services:
     App\Domain\Port\Repository\PlanReminderRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrinePlanReminderRepository'
     App\Domain\Port\Repository\ExpertiseRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExpertiseRepository'
     App\Domain\Port\Repository\IndicatorSharingRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineIndicatorSharingRepository'
+    App\Domain\Port\Repository\DemoGameRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineDemoGameRepository'
 
     # Under this number of organisations, an international figure is not published (LOT 04, § 7).
     App\Domain\ValueObject\Report\SmallCountThreshold:
