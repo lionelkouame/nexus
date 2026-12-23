@@ -1,0 +1,144 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'improvement.title'|trans }} · {{ plan.organisationName }}{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('organisation_space', {id: plan.organisationId}) }}">{{ 'improvement.back'|trans }}</a></p>
+    <h1>{{ 'improvement.title'|trans }} · {{ plan.organisationName }}</h1>
+    <p>{{ 'improvement.intro'|trans }}</p>
+
+    <h2>{{ 'improvement.actions'|trans }}</h2>
+    {% for action in plan.actions %}
+        {% set n = loop.index %}
+        {% set pending = action.status in ['to_do', 'in_progress', 'reopened'] %}
+        <article class="card">
+            <h3>{{ 'improvement.action_number'|trans({'%number%': n}) }} · {{ action.title }}</h3>
+            <p><span class="badge">{{ ('improvement.action_status.' ~ action.status)|trans }}</span>{% if action.late %} <span class="badge">{{ 'improvement.late'|trans }}</span>{% endif %} {{ ('improvement.completion.' ~ action.completion)|trans }}</p>
+            <dl>
+                <dt>{{ 'improvement.responsible'|trans }}</dt><dd>{{ action.responsibleName }}{% if not action.responsibleHasAccess %} <span class="badge">{{ 'improvement.no_access'|trans }}</span>{% endif %}</dd>
+                <dt>{{ 'improvement.due_on'|trans }}</dt><dd>{{ action.dueOn ? action.dueOn|date('d/m/Y') : 'improvement.no_due_date'|trans }}{% if action.initialDueOn and action.initialDueOn != action.dueOn %} <span class="muted">{{ 'improvement.initial_due_on'|trans({'%date%': action.initialDueOn|date('d/m/Y')}) }}</span>{% endif %}</dd>
+                <dt>{{ 'improvement.expected_proof'|trans }}</dt><dd>{{ action.expectedProof }}</dd>
+                <dt>{{ 'improvement.related_item'|trans }}</dt><dd>{{ action.relatedItem ?? 'improvement.unknown'|trans }}</dd>
+                <dt>{{ 'improvement.proofs'|trans }}</dt>
+                <dd>{% for proof in action.proofs %}{{ proof.reference }} <span class="muted">({{ proof.addedByName }}, {{ proof.addedAt|date('d/m/Y') }}{% if not proof.current %}, {{ 'improvement.former_proof'|trans }}{% endif %})</span>{% if not loop.last %}<br>{% endif %}{% else %}{{ 'improvement.no_proof'|trans }}{% endfor %}</dd>
+            </dl>
+            {% if action.status != 'closed' %}
+                <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: action.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ action.id) }}">
+                    <div class="field">
+                        <label for="proof-{{ n }}">{{ 'improvement.proof_field'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="proof-{{ n }}" name="proof" maxlength="200">
+                    </div>
+                    <button type="submit" name="action" value="add_proof">{{ 'improvement.step.add_proof'|trans({'%number%': n}) }}</button>
+                </form>
+            {% endif %}
+            {% if pending or plan.manages %}
+                <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: action.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ action.id) }}">
+                    {% if plan.manages %}<div class="field">
+                        <label for="reason-action-{{ n }}">{{ 'improvement.action_reason'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="reason-action-{{ n }}" name="reason" maxlength="2000">
+                    </div>{% endif %}
+                    {% if action.status in ['to_do', 'reopened'] %}<button type="submit" name="action" value="start">{{ 'improvement.step.start'|trans({'%number%': n}) }}</button>{% endif %}
+                    {% if pending %}<button type="submit" name="action" value="declare">{{ 'improvement.step.declare'|trans({'%number%': n}) }}</button>{% endif %}
+                    {% if plan.manages %}
+                        {% if action.status == 'declared_done' %}<button type="submit" name="action" value="verify">{{ 'improvement.step.verify'|trans({'%number%': n}) }}</button>{% endif %}
+                        {% if action.status != 'closed' %}<button type="submit" name="action" value="close" class="danger">{{ 'improvement.step.close'|trans({'%number%': n}) }}</button>{% endif %}
+                        {% if not pending %}<button type="submit" name="action" value="reopen">{{ 'improvement.step.reopen'|trans({'%number%': n}) }}</button>{% endif %}
+                    {% endif %}
+                </form>
+            {% endif %}
+            {% if plan.manages and pending %}
+                <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: action.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ action.id) }}">
+                    <div class="field">
+                        <label for="due-action-{{ n }}">{{ 'improvement.new_due_on'|trans({'%number%': n}) }}</label>
+                        <input type="date" id="due-action-{{ n }}" name="due_on" required>
+                    </div>
+                    <div class="field">
+                        <label for="why-action-{{ n }}">{{ 'improvement.reschedule_reason'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="why-action-{{ n }}" name="reason" maxlength="2000" required>
+                    </div>
+                    <button type="submit" name="action" value="reschedule">{{ 'improvement.step.reschedule'|trans({'%number%': n}) }}</button>
+                </form>
+            {% endif %}
+            {% if plan.manages and action.status != 'closed' %}
+                <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: action.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ action.id) }}">
+                    <div class="field">
+                        <label for="person-action-{{ n }}">{{ 'improvement.responsible_field'|trans({'%number%': n}) }}</label>
+                        <select id="person-action-{{ n }}" name="responsible">{% for person in plan.people %}<option value="{{ person.accessId }}">{{ person.name }}</option>{% endfor %}</select>
+                    </div>
+                    <button type="submit" name="action" value="reassign">{{ 'improvement.step.reassign'|trans({'%number%': n}) }}</button>
+                </form>
+            {% endif %}
+            {{ include('improvement/_history.html.twig', {history: action.history}, with_context: false) }}
+        </article>
+    {% else %}
+        <p>{{ 'improvement.no_action'|trans }}</p>
+    {% endfor %}
+
+    {% if plan.manages %}
+        <h2>{{ 'improvement.suggestions'|trans }}</h2>
+        {% for suggestion in plan.suggestions %}
+            {% set n = loop.index %}
+            <article class="card">
+                <h3>{{ 'improvement.suggestion_number'|trans({'%number%': n}) }} · {{ suggestion.title }}</h3>
+                <p><span class="badge">{{ ('improvement.suggestion_status.' ~ suggestion.status)|trans }}</span> <span class="badge">{{ ('improvement.nature.' ~ suggestion.nature)|trans }}</span> <span class="badge">{{ ('improvement.finding.' ~ suggestion.finding)|trans }}</span></p>
+                <p>{{ suggestion.content|nl2br }}</p>
+                <dl>
+                    <dt>{{ 'improvement.origin_label'|trans }}</dt><dd>{{ ('improvement.origin.' ~ suggestion.origin)|trans }} · {{ suggestion.submittedByName }}, {{ suggestion.submittedAt|date('d/m/Y') }}</dd>
+                    <dt>{{ 'improvement.reference'|trans }}</dt><dd>{{ suggestion.reference ?? 'improvement.unknown'|trans }}{% if suggestion.publishedOn %} · {{ suggestion.publishedOn|date('d/m/Y') }}{% endif %}</dd>
+                    <dt>{{ 'improvement.applicability'|trans }}</dt><dd>{{ suggestion.applicability ?? 'improvement.unknown'|trans }}</dd>
+                    <dt>{{ 'improvement.limits'|trans }}</dt><dd>{{ suggestion.limits ?? 'improvement.unknown'|trans }}</dd>
+                    <dt>{{ 'improvement.justification'|trans }}</dt><dd>{{ suggestion.justification ?? 'improvement.unknown'|trans }}</dd>
+                    {% if suggestion.decisionReason %}<dt>{{ 'improvement.decision_reason'|trans }}</dt><dd>{{ suggestion.decisionReason }}</dd>{% endif %}
+                    {% if suggestion.reviewOn %}<dt>{{ 'improvement.review_on'|trans }}</dt><dd>{{ suggestion.reviewOn|date('d/m/Y') }}</dd>{% endif %}
+                </dl>
+                {% if suggestion.status in ['received', 'consulted', 'postponed'] %}
+                    <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: suggestion.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ suggestion.id) }}">
+                    <div class="field">
+                        <label for="person-{{ n }}">{{ 'improvement.responsible_field'|trans({'%number%': n}) }}</label>
+                        <select id="person-{{ n }}" name="responsible">{% for person in plan.people %}<option value="{{ person.accessId }}">{{ person.name }}</option>{% endfor %}</select>
+                    </div>
+                    <div class="field">
+                        <label for="due-{{ n }}">{{ 'improvement.due_on_field'|trans({'%number%': n}) }}</label>
+                        <input type="date" id="due-{{ n }}" name="due_on">
+                    </div>
+                    <div class="field">
+                        <label for="expected-{{ n }}">{{ 'improvement.expected_proof_field'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="expected-{{ n }}" name="expected_proof" maxlength="200" required>
+                    </div>
+                    <div class="field">
+                        <label for="related-{{ n }}">{{ 'improvement.related_item_field'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="related-{{ n }}" name="related_item" maxlength="200">
+                    </div>
+                    <button type="submit" name="action" value="accept">{{ 'improvement.decision.accept'|trans({'%number%': n}) }}</button>
+                    </form>
+                    <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: suggestion.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ suggestion.id) }}">
+                    <div class="field">
+                        <label for="reason-{{ n }}">{{ 'improvement.suggestion_reason'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="reason-{{ n }}" name="reason" maxlength="2000">
+                    </div>
+                    <div class="field">
+                        <label for="review-{{ n }}">{{ 'improvement.review_on_field'|trans({'%number%': n}) }}</label>
+                        <input type="date" id="review-{{ n }}" name="review_on">
+                    </div>
+                    {% if suggestion.status == 'received' %}<button type="submit" name="action" value="consult">{{ 'improvement.decision.consult'|trans({'%number%': n}) }}</button>{% endif %}
+                    <button type="submit" name="action" value="postpone">{{ 'improvement.decision.postpone'|trans({'%number%': n}) }}</button>
+                    <button type="submit" name="action" value="refuse" class="danger">{{ 'improvement.decision.refuse'|trans({'%number%': n}) }}</button>
+                    <button type="submit" name="action" value="withdraw" class="danger">{{ 'improvement.decision.withdraw'|trans({'%number%': n}) }}</button>
+                    </form>
+                {% endif %}
+                {{ include('improvement/_history.html.twig', {history: suggestion.history}, with_context: false) }}
+            </article>
+        {% else %}
+            <p>{{ 'improvement.no_suggestion'|trans }}</p>
+        {% endfor %}
+
+        <h2>{{ 'improvement.note'|trans }}</h2>
+        {{ include('improvement/_suggestion_form.html.twig', {organisation_id: plan.organisationId, from: 'improvement_plan', references: plan.references, natures: natures, findings: findings, submit: 'improvement.note_submit'}, with_context: false) }}
+    {% endif %}
+{% endblock %}

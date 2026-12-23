@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\PlanSuggestion" table="plan_suggestions">
+        <indexes>
+            <index name="idx_plan_suggestions_organisation" columns="organisation_id"/>
+        </indexes>
+        <id name="id" type="plan_suggestion_id" column="id"/>
+        <field name="organisationId" type="organisation_id"/>
+        <field name="origin" type="string" length="20" enum-type="App\Domain\ValueObject\Improvement\SuggestionOrigin"/>
+        <field name="title" type="label"/>
+        <field name="content" type="text_value"/>
+        <field name="nature" type="string" length="30" enum-type="App\Domain\ValueObject\Improvement\SuggestionNature"/>
+        <field name="finding" type="string" length="20" enum-type="App\Domain\ValueObject\Improvement\SuggestionFinding"/>
+        <field name="reference" type="label" nullable="true"/>
+        <field name="publishedOn" type="day" nullable="true"/>
+        <field name="sourceChangeId" type="source_change_id" nullable="true"/>
+        <field name="lessonId" type="lesson_id" nullable="true"/>
+        <field name="applicability" type="text_value" nullable="true"/>
+        <field name="limits" type="text_value" nullable="true"/>
+        <field name="justification" type="text_value" nullable="true"/>
+        <field name="submittedBy" type="account_id"/>
+        <field name="submittedAt" type="datetime_immutable"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Improvement\PlanSuggestionStatus"/>
+        <field name="decisionReason" type="text_value" nullable="true"/>
+        <field name="reviewOn" type="day" nullable="true"/>
+        <field name="version" type="integer" version="true"/>
+    </entity>
+</doctrine-mapping>

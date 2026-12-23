@@ -58,6 +58,11 @@ final class ActionNotAllowedException extends ForbiddenException
         return new self('Nobody validates or rejects a source change they reported: another coordinator of the structure must.');
     }
 
+    public static function ownActionDeclaration(): self
+    {
+        return new self('An action is verified by someone else than the person who declared it done.');
+    }
+
     public static function representativesOnly(): self
     {
         return new self('Only a representative of the organisation may do this.');

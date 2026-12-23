@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine\Fixtures;
 
+use App\Application\UseCase\Improvement\DecidePlanSuggestion\DecidePlanSuggestionRequest;
+use App\Application\UseCase\Improvement\DecidePlanSuggestion\DecidePlanSuggestionUseCase;
+use App\Application\UseCase\Improvement\GetImprovementPlan\GetImprovementPlanRequest;
+use App\Application\UseCase\Improvement\GetImprovementPlan\GetImprovementPlanUseCase;
+use App\Application\UseCase\Improvement\SubmitSuggestion\SubmitSuggestionRequest;
+use App\Application\UseCase\Improvement\SubmitSuggestion\SubmitSuggestionUseCase;
 use App\Application\UseCase\Organisation\AddEligibilityCriterion\AddEligibilityCriterionRequest;
 use App\Application\UseCase\Organisation\AddEligibilityCriterion\AddEligibilityCriterionUseCase;
 use App\Application\UseCase\Organisation\ChangeOrganisationStatus\ChangeOrganisationStatusRequest;
@@ -42,6 +48,9 @@ final class OrganisationFixtures extends Fixture implements DependentFixtureInte
         private readonly AddEligibilityCriterionUseCase $addCriterion,
         private readonly RecordEligibilityCheckUseCase $check,
         private readonly DecideEligibilityUseCase $decideEligibility,
+        private readonly SubmitSuggestionUseCase $submit,
+        private readonly DecidePlanSuggestionUseCase $decideSuggestion,
+        private readonly GetImprovementPlanUseCase $getPlan,
     ) {}
 
     public function getDependencies(): array
@@ -67,6 +76,12 @@ final class OrganisationFixtures extends Fixture implements DependentFixtureInte
         $criterion = $this->addCriterion->execute(new AddEligibilityCriterionRequest($president, $france, 'Critère de démonstration (fictif)'))->readModel->id;
         $this->check->execute(new RecordEligibilityCheckRequest($admin, $first, $criterion, true, 'Pièce fictive', DemoDirectory::day(180)));
         $this->decideEligibility->execute(new DecideEligibilityRequest($president, $first, true));
+
+        $representative = $this->directory->account(DemoDirectory::REPRESENTATIVE);
+        $accepted = $this->submit->execute(new SubmitSuggestionRequest($representative, $first, 'Mettre à jour la liste des contacts (fictif)', 'Exemple fictif : vérifier les coordonnées des personnes à joindre.', 'voluntary_orientation', 'to_verify'))->readModel->id;
+        $people = $this->getPlan->execute(new GetImprovementPlanRequest($representative, $first))->readModel->people;
+        $this->decideSuggestion->execute(new DecidePlanSuggestionRequest($representative, $accepted, 'accept', responsible: $people[0]->accessId, dueOn: DemoDirectory::day(20), expectedProof: 'Liste datée (fictive)'));
+        $this->submit->execute(new SubmitSuggestionRequest($admin, $first, 'Prévoir un exercice annuel (fictif)', 'Exemple fictif envoyé par l\'association.', 'voluntary_orientation', 'not_assessed'));
     }
 
     /**

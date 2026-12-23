@@ -1055,6 +1055,138 @@ organisation:
         access_refused: Access refused
         access_accepted: Commitments accepted
         access_revoked: Access withdrawn
+improvement:
+    title: Improvement plan
+    back: ← Private space
+    intro: "The single list of the suggestions, decisions and actions of the organisation. It alone decides: silence, delay or refusal has no other consequence. This plan does not establish conformity."
+    unknown: Not provided
+    actions: Actions
+    no_action: No action.
+    action_number: "Action %number%"
+    action_status:
+        to_do: To do
+        in_progress: In progress
+        declared_done: Done (declared)
+        verified: Verified on proof
+        closed: Closed
+        reopened: Reopened
+    late: Late
+    completion:
+        none: Completion not established.
+        declared: Completion declared, not verified.
+        verified: Completion verified on proof. Its effectiveness is not assessed.
+    responsible: Person in charge
+    no_access: "No access in force: to be reassigned"
+    responsible_field: "Person in charge (%number%)"
+    due_on: Due date
+    due_on_field: "Due date of the action, if there is one (%number%)"
+    no_due_date: No due date
+    initial_due_on: "(postponed, first set on %date%)"
+    new_due_on: "New due date of action %number%"
+    reschedule_reason: "Reason for postponing action %number%"
+    expected_proof: Expected proof
+    expected_proof_field: "Expected proof (%number%)"
+    related_item: Related procedure or exercise
+    related_item_field: "Related procedure or exercise (%number%)"
+    proofs: Proofs
+    no_proof: No proof
+    former_proof: before reopening
+    proof_field: "Reference of the proof for action %number%"
+    action_reason: "Reason for action %number% (required to reopen it or to close it without completion)"
+    step:
+        add_proof: "Add the proof to action %number%"
+        start: "Start action %number%"
+        declare: "Declare action %number% done"
+        verify: "Verify action %number% on proof"
+        close: "Close action %number%"
+        reopen: "Reopen action %number%"
+        reschedule: "Postpone action %number%"
+        reassign: "Reassign action %number%"
+    suggestions: Suggestions
+    no_suggestion: No suggestion.
+    suggestion_number: "Suggestion %number%"
+    suggestion_title: Title
+    suggestion_status:
+        received: Received
+        consulted: Consulted
+        accepted: Accepted
+        postponed: Postponed
+        refused: Refused
+        withdrawn: Withdrawn
+    content: Content of the suggestion
+    nature_label: Scope
+    nature:
+        potential_obligation: Potential obligation
+        confirmed_obligation: Obligation confirmed for the scope examined
+        voluntary_orientation: Voluntary orientation
+        insufficient_information: Insufficient information
+    finding_label: Finding
+    finding:
+        documented: Documented
+        missing: Missing
+        to_verify: To verify
+        not_assessed: Not assessed
+        not_applicable: Not applicable
+    origin_label: Origin
+    origin:
+        association: Sent by the association
+        organisation: Noted by the organisation
+        exercise_review: Drawn from the review of an exercise
+    reference: Source and version
+    reference_active: Reference in use in the association
+    no_reference: None
+    reference_other: Other source and version
+    applicability: Applicability
+    limits: Limits
+    justification: Justification
+    justification_field: Justification (required if not applicable or if the obligation is confirmed)
+    decision_reason: Reason for the decision
+    review_on: To be examined again on
+    review_on_field: "Day when suggestion %number% is examined again (for a postponement)"
+    suggestion_reason: "Reason for suggestion %number% (required except to consult it)"
+    decision:
+        consult: "Mark suggestion %number% as consulted"
+        accept: "Accept suggestion %number%"
+        postpone: "Postpone suggestion %number%"
+        refuse: "Refuse suggestion %number%"
+        withdraw: "Withdraw suggestion %number%"
+    note: Note a suggestion
+    note_submit: Add to the plan
+    send: Send a suggestion
+    send_rule: The organisation receives it in its private space and decides alone. You will not see its decision.
+    send_submit: Send to the organisation
+    done:
+        noted: The suggestion is added to the plan.
+        sent: The suggestion is sent. The organisation decides alone.
+        consult: The suggestion is marked as consulted.
+        accept: The suggestion is accepted; an action is open.
+        postpone: The suggestion is postponed.
+        refuse: The suggestion is refused.
+        withdraw: The suggestion is withdrawn.
+        start: The action is in progress.
+        declare: The action is declared done; it remains to be verified.
+        verify: The action is verified on proof.
+        close: The action is closed.
+        reopen: The action is reopened; its proofs are kept.
+        reschedule: The due date is postponed.
+        reassign: The action is reassigned.
+        add_proof: The proof is added.
+    history: History
+    event:
+        suggestion_received: Suggestion received
+        suggestion_consulted: Suggestion consulted
+        suggestion_accepted: Suggestion accepted
+        suggestion_postponed: Suggestion postponed
+        suggestion_refused: Suggestion refused
+        suggestion_withdrawn: Suggestion withdrawn
+        action_started: Action started
+        action_proof_added: Proof added
+        action_declared: Completion declared
+        action_verified: Completion verified
+        action_closed: Action closed
+        action_reopened: Action reopened
+        action_rescheduled: Due date postponed
+        action_reassigned: Person in charge changed
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

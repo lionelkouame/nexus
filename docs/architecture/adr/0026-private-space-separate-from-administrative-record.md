@@ -19,16 +19,19 @@ the administrators of the association.
 ## Decision
 
 An organisation is an entity of its own (`App\Domain\Entity\Organisation`), not a structure. It has
-two doors, both in `App\Application\Service\Organisation\OrganisationAccessControl`:
+two doors and a one-way slot, all in `App\Application\Service\Organisation\OrganisationAccessControl`:
 
 - `record()` and `administered()`: the **administrative record**, for the administrators of the
   association and for the holder of the power `Power::DecideEligibility`;
 - `space()`: the **private space**, for the holders of an `OrganisationAccess` in force, while the
   organisation is admitted. No habilitation, mandate, platform role or exceptional access opens it.
 
+- `slot()`: the administrators of the association leave a suggestion in the space of an admitted
+  organisation (issue #132). They get back what they sent, and never what becomes of it.
+
 Rules that follow:
 
-- Any use case that reads or writes content of an organisation goes through `space()`, never through
+- Apart from this slot, any use case that reads or writes content of an organisation goes through `space()`, never through
   `AccessControl` alone. A closed door answers 404.
 - An access is personal, ends on a stated day, is granted by the association and accepted by the
   person. Asking for it, granting it and accepting it are done by different people.

@@ -1,0 +1,8 @@
+<details>
+    <summary>{{ 'improvement.history'|trans }}</summary>
+    <ul>
+        {% for event in history %}
+            <li>{{ event.occurredAt|date('d/m/Y H:i') }} · {{ ('improvement.event.' ~ event.kind)|trans }} · {{ event.actorName }}{% if event.note %}<br><span class="muted">{{ event.note }}</span>{% endif %}</li>
+        {% endfor %}
+    </ul>
+</details>

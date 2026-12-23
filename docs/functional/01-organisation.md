@@ -42,3 +42,32 @@ ne montre jamais le contenu de l'espace.
   reste enregistrée mais n'a plus d'effet ; après une suspension, elle est à reprendre.
 - **Global Crisis reste fermé** en accès réel, même pour une organisation éligible.
 - Chaque étape figure dans l'historique, qui ne s'efface pas.
+
+## Plan d'amélioration
+
+Dans l'espace privé (`/fr/organisations/{id}/espace/plan`, LOT 04, § 1), une **liste unique** réunit
+les suggestions, les décisions et les actions. L'organisation décide seule. Un silence, un retard ou
+un refus n'a aucun autre effet, et le plan n'établit **aucune conformité** ni aucun score.
+
+- **Suggestion** : notée par un représentant, tirée d'un axe d'amélioration du RETEX d'un exercice
+  qu'il peut lire (par l'API), ou **envoyée par un administrateur de l'association**. Celui-ci dépose
+  sans rien relire : ni le plan, ni la décision, ni son motif.
+- **Ce qu'elle affirme** : une portée (obligation potentielle, obligation confirmée pour le périmètre
+  examiné, orientation volontaire, information insuffisante) et un constat (documenté, manquant, à
+  vérifier, non évalué, non applicable). Une obligation confirmée exige une source et une
+  justification ; « non applicable » exige un motif. La source peut être une référence active de
+  l'association ([veille](07-knowledge.md)) : elle est **copiée** telle qu'elle est ce jour-là. Ce
+  qui manque s'affiche « Non renseigné ».
+- **Décision** d'un représentant : consultée, acceptée, reportée (motif et date de réexamen),
+  refusée ou retirée (motif). Seule une acceptation ouvre une **action**.
+- **Action** : une personne responsable ayant un accès en vigueur, un justificatif attendu, une
+  échéance facultative, et la procédure ou l'exercice lié. Elle est à faire, en cours, **réalisée
+  (déclarée)**, **vérifiée sur preuve**, close ou rouverte. « En retard » se déduit de l'échéance.
+- **Déclarer, vérifier et clore sont distincts.** La vérification exige un justificatif et une autre
+  personne que celle qui a déclaré. Clore garde ce qui était établi ; clore sans réalisation exige un
+  motif et n'établit rien. L'efficacité n'est jamais affirmée.
+- **Réouverture** motivée : les justificatifs et l'historique restent, mais il faut une nouvelle
+  preuve. Un report d'échéance, motivé, garde la date initiale visible.
+- **Lecture** : les représentants voient tout le plan ; une autre personne de l'espace ne voit que
+  les actions dont elle est responsable. Pour tous les autres, rien n'existe (404).
+- Un justificatif est pour l'instant une **référence**, pas un fichier déposé.

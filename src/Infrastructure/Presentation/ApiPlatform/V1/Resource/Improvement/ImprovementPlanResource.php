@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Infrastructure\Presentation\ApiPlatform\V1\Resource\Improvement;
+
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\AddActionProofProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\AdvancePlanActionProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\DecidePlanSuggestionProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Improvement\SubmitSuggestionProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Improvement\GetImprovementPlanProvider;
+
+/**
+ * The improvement plan of an organisation: a single list of suggestions, decisions and actions
+ * (issue #132, LOT 04 § 1). No verdict, no score: the organisation decides.
+ */
+#[ApiResource(
+    shortName: 'ImprovementPlan',
+    operations: [
+        new Get(
+            uriTemplate: '/organisations/{id}/plan',
+            openapi: new Operation(tags: self::TAGS, summary: 'The improvement plan of an organisation, in its private space'),
+            security: "is_granted('ROLE_USER')",
+            output: ImprovementPlanOutput::class,
+            provider: GetImprovementPlanProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/organisations/{id}/suggestions',
+            openapi: new Operation(tags: self::TAGS, summary: 'Add a suggestion to the plan (a representative), or send one to the organisation (an administrator of the association, who reads nothing back)'),
+            security: "is_granted('ROLE_USER')",
+            input: SubmitSuggestionInput::class,
+            output: PlanSuggestionOutput::class,
+            read: false,
+            processor: SubmitSuggestionProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/plan-suggestions/{id}/decision',
+            openapi: new Operation(tags: self::TAGS, summary: 'Mark as consulted, accept (which opens an action), postpone, refuse or withdraw (representatives)'),
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: DecidePlanSuggestionInput::class,
+            output: PlanSuggestionOutput::class,
+            read: false,
+            processor: DecidePlanSuggestionProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/plan-actions/{id}/progress',
+            openapi: new Operation(tags: self::TAGS, summary: 'Start or declare done (the person in charge), verify, close, reopen, reschedule or reassign (representatives)'),
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: AdvancePlanActionInput::class,
+            output: PlanActionOutput::class,
+            read: false,
+            processor: AdvancePlanActionProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/plan-actions/{id}/proofs',
+            openapi: new Operation(tags: self::TAGS, summary: 'Add the reference of a proof (the person in charge or a representative)'),
+            security: "is_granted('ROLE_USER')",
+            input: AddActionProofInput::class,
+            output: PlanActionOutput::class,
+            read: false,
+            processor: AddActionProofProcessor::class,
+        ),
+    ],
+    routePrefix: '/v1',
+)]
+final class ImprovementPlanResource
+{
+    public const array TAGS = ['V1 - Improvement plans'];
+}
