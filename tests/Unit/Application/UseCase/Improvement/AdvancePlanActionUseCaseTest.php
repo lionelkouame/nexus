@@ -8,6 +8,7 @@ use App\Application\Service\Improvement\PlanAccess;
 use App\Application\Service\Improvement\PlanJournal;
 use App\Application\Service\Improvement\PlanPresenter;
 use App\Application\Service\Improvement\PlanReferences;
+use App\Application\Service\Improvement\PlanReminders;
 use App\Application\Service\Organisation\OrganisationAccessControl;
 use App\Application\Service\Security\AccessControl;
 use App\Application\Service\Security\CompetentAuthority;
@@ -31,7 +32,9 @@ use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\Port\Repository\HabilitationRepositoryInterface;
 use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
 use App\Domain\Port\Repository\MandateRepositoryInterface;
+use App\Domain\Port\Repository\NotificationRepositoryInterface;
 use App\Domain\Port\Repository\OrganisationRepositoryInterface;
+use App\Domain\Port\Repository\PlanReminderRepositoryInterface;
 use App\Domain\Port\Repository\WatchedSourceRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Account\AccountStatus;
@@ -148,7 +151,7 @@ final class AdvancePlanActionUseCaseTest extends TestCase
         $clock->method('now')->willReturn($now);
         $control = new OrganisationAccessControl($accessControl, new CompetentAuthority($this->createStub(MandateRepositoryInterface::class), $accounts, $clock), $organisations, $validator, $clock);
 
-        return new AdvancePlanActionUseCase($accessControl, new PlanAccess($control, $organisations, $plans, $validator), $plans, new PlanJournal($plans, $transaction, $ids), new PlanPresenter($control, $organisations, $plans, new PlanReferences($this->createStub(WatchedSourceRepositoryInterface::class)), $accounts, $clock), $clock);
+        return new AdvancePlanActionUseCase($accessControl, new PlanAccess($control, $organisations, $plans, $validator), $plans, new PlanJournal($plans, new PlanReminders($this->createStub(PlanReminderRepositoryInterface::class), $this->createStub(NotificationRepositoryInterface::class)), $transaction, $ids), new PlanPresenter($control, $organisations, $plans, new PlanReferences($this->createStub(WatchedSourceRepositoryInterface::class)), $this->createStub(PlanReminderRepositoryInterface::class), $accounts, $clock), $clock);
     }
 
     private static function action(): PlanAction

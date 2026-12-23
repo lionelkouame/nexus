@@ -10,6 +10,12 @@ parameters:
     # Application version reported by GET /api/v1/health; override with APP_VERSION.
     env(APP_VERSION): '0.1.0'
     app.version: '%env(APP_VERSION)%'
+    # Reminders of the improvement plans, in days (LOT 04, § 2): a suggestion without a decision, then
+    # a due date coming near. Override them with environment variables.
+    env(PLAN_REMINDER_WAITING_FIRST): '7'
+    env(PLAN_REMINDER_WAITING_SECOND): '15'
+    env(PLAN_REMINDER_DUE_EARLY): '30'
+    env(PLAN_REMINDER_DUE_NEAR): '7'
 
 services:
     # default configuration for services in *this* file
@@ -55,6 +61,7 @@ services:
     App\Domain\Port\Repository\WatchedSourceRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineWatchedSourceRepository'
     App\Domain\Port\Repository\OrganisationRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineOrganisationRepository'
     App\Domain\Port\Repository\ImprovementPlanRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineImprovementPlanRepository'
+    App\Domain\Port\Repository\PlanReminderRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrinePlanReminderRepository'
     App\Domain\Port\Repository\ArticleDecisionRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineArticleDecisionRepository'
     App\Domain\Port\Repository\ExceptionalAccessRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineExceptionalAccessRepository'
     App\Domain\Port\Repository\MembershipRepositoryInterface: '@App\Infrastructure\Persistence\Doctrine\Repository\DoctrineMembershipRepository'

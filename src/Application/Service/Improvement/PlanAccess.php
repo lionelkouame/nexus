@@ -7,9 +7,11 @@ namespace App\Application\Service\Improvement;
 use App\Application\Service\Organisation\OrganisationAccessControl;
 use App\Domain\Entity\Account;
 use App\Domain\Entity\PlanAction;
+use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\Improvement\InvalidPlanException;
 use App\Domain\Exception\Improvement\PlanActionNotFoundException;
+use App\Domain\Exception\Improvement\PlanReviewNotFoundException;
 use App\Domain\Exception\Improvement\PlanSuggestionNotFoundException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\Exception\Organisation\OrganisationNotFoundException;
@@ -19,6 +21,7 @@ use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
 use App\Domain\Port\Repository\OrganisationRepositoryInterface;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Improvement\PlanActionId;
+use App\Domain\ValueObject\Improvement\PlanReviewId;
 use App\Domain\ValueObject\Improvement\PlanSuggestionId;
 use App\Domain\ValueObject\Organisation\OrganisationId;
 
@@ -71,6 +74,24 @@ final readonly class PlanAccess
         }
 
         return $action;
+    }
+
+    /**
+     * @throws PlanReviewNotFoundException
+     * @throws OrganisationNotFoundException
+     */
+    public function review(Account $actor, string $id): PlanReview
+    {
+        try {
+            $review = $this->plans->getReview(PlanReviewId::make($id, $this->idValidator));
+        } catch (InvalidValueException) {
+            throw PlanReviewNotFoundException::withId($id);
+        }
+        if (!$this->access->represents($actor, $this->organisations->get($review->organisationId()))) {
+            throw PlanReviewNotFoundException::withId($id);
+        }
+
+        return $review;
     }
 
     /**

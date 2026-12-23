@@ -18,6 +18,7 @@ use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Organisation\EligibilityCriterionId;
 use App\Domain\ValueObject\Organisation\OrganisationAccessId;
 use App\Domain\ValueObject\Organisation\OrganisationId;
+use App\Domain\ValueObject\Organisation\OrganisationStatus;
 use App\Domain\ValueObject\Structure\StructureId;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
@@ -46,6 +47,11 @@ final readonly class DoctrineOrganisationRepository implements OrganisationRepos
     public function ofStructure(StructureId $structureId): array
     {
         return $this->entityManager->getRepository(Organisation::class)->findBy(['structureId' => $structureId], ['name' => 'ASC']);
+    }
+
+    public function admitted(): array
+    {
+        return $this->entityManager->getRepository(Organisation::class)->findBy(['status' => OrganisationStatus::Admitted], ['name' => 'ASC']);
     }
 
     public function saveAccess(OrganisationAccess $access): void

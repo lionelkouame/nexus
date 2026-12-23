@@ -72,7 +72,7 @@
                     <button type="submit" name="action" value="reassign">{{ 'improvement.step.reassign'|trans({'%number%': n}) }}</button>
                 </form>
             {% endif %}
-            {{ include('improvement/_history.html.twig', {history: action.history}, with_context: false) }}
+            {{ include('improvement/_history.html.twig', {history: action.history, reminders: action.reminders}, with_context: false) }}
         </article>
     {% else %}
         <p>{{ 'improvement.no_action'|trans }}</p>
@@ -132,11 +132,66 @@
                     <button type="submit" name="action" value="withdraw" class="danger">{{ 'improvement.decision.withdraw'|trans({'%number%': n}) }}</button>
                     </form>
                 {% endif %}
-                {{ include('improvement/_history.html.twig', {history: suggestion.history}, with_context: false) }}
+                {{ include('improvement/_history.html.twig', {history: suggestion.history, reminders: suggestion.reminders}, with_context: false) }}
             </article>
         {% else %}
             <p>{{ 'improvement.no_suggestion'|trans }}</p>
         {% endfor %}
+
+        <h2>{{ 'improvement.reviews'|trans }}</h2>
+        <p>{{ 'improvement.reviews_rule'|trans }}</p>
+        {% for review in plan.reviews %}
+            {% set n = loop.index %}
+            <article class="card">
+                <h3>{{ 'improvement.review_number'|trans({'%number%': n}) }} · {{ review.title }}</h3>
+                <p><span class="badge">{{ ('improvement.review_kind.' ~ review.kind)|trans }}</span>{% if review.overdue %} <span class="badge">{{ 'improvement.review_overdue'|trans }}</span>{% endif %}</p>
+                <dl>
+                    <dt>{{ 'improvement.last_reviewed_on'|trans }}</dt><dd>{{ review.lastReviewedOn ? review.lastReviewedOn|date('d/m/Y') : 'improvement.unknown'|trans }}</dd>
+                    <dt>{{ 'improvement.next_review_on'|trans }}</dt><dd>{{ review.nextReviewOn ? review.nextReviewOn|date('d/m/Y') : 'improvement.no_next_review'|trans }}</dd>
+                    <dt>{{ 'improvement.outcome'|trans }}</dt><dd>{{ review.outcome ?? 'improvement.unknown'|trans }}</dd>
+                    <dt>{{ 'improvement.follow_up'|trans }}</dt><dd>{{ review.followUp ?? 'improvement.unknown'|trans }}</dd>
+                </dl>
+                <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: review.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ review.id) }}">
+                    <div class="field">
+                        <label for="outcome-{{ n }}">{{ 'improvement.outcome_field'|trans({'%number%': n}) }}</label>
+                        <textarea id="outcome-{{ n }}" name="outcome" rows="2" maxlength="2000" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="follow-up-{{ n }}">{{ 'improvement.follow_up_field'|trans({'%number%': n}) }}</label>
+                        <input type="text" id="follow-up-{{ n }}" name="follow_up" maxlength="2000">
+                    </div>
+                    <div class="field">
+                        <label for="next-review-{{ n }}">{{ 'improvement.next_review_field'|trans({'%number%': n}) }}</label>
+                        <input type="date" id="next-review-{{ n }}" name="next_review_on">
+                    </div>
+                    <button type="submit" name="action" value="record_review">{{ 'improvement.record_review'|trans({'%number%': n}) }}</button>
+                </form>
+                {{ include('improvement/_history.html.twig', {history: review.history, reminders: review.reminders}, with_context: false) }}
+            </article>
+        {% else %}
+            <p>{{ 'improvement.no_review'|trans }}</p>
+        {% endfor %}
+        <form method="post" action="{{ path('improvement_plan_action', {id: plan.organisationId, subject: plan.organisationId}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('plan-' ~ plan.organisationId) }}">
+            <div class="field">
+                <label for="review-kind">{{ 'improvement.review_kind_label'|trans }}</label>
+                <select id="review-kind" name="kind">{% for kind in ['document', 'exercise', 'exercise_review'] %}<option value="{{ kind }}">{{ ('improvement.review_kind.' ~ kind)|trans }}</option>{% endfor %}</select>
+            </div>
+            <div class="field">
+                <label for="review-item">{{ 'improvement.review_item'|trans }}</label>
+                <input type="text" id="review-item" name="item" maxlength="200" required>
+            </div>
+            <div class="field">
+                <label for="last-reviewed-on">{{ 'improvement.last_reviewed_field'|trans }}</label>
+                <input type="date" id="last-reviewed-on" name="last_reviewed_on">
+            </div>
+            <div class="field">
+                <label for="next-review-on">{{ 'improvement.next_review_on'|trans }}</label>
+                <input type="date" id="next-review-on" name="next_review_on" required>
+            </div>
+            <button type="submit" name="action" value="schedule_review">{{ 'improvement.schedule_review'|trans }}</button>
+        </form>
 
         <h2>{{ 'improvement.note'|trans }}</h2>
         {{ include('improvement/_suggestion_form.html.twig', {organisation_id: plan.organisationId, from: 'improvement_plan', references: plan.references, natures: natures, findings: findings, submit: 'improvement.note_submit'}, with_context: false) }}

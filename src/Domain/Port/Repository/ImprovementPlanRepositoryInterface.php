@@ -7,10 +7,13 @@ namespace App\Domain\Port\Repository;
 use App\Domain\Entity\ActionProof;
 use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
+use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
 use App\Domain\Exception\Improvement\PlanActionNotFoundException;
+use App\Domain\Exception\Improvement\PlanReviewNotFoundException;
 use App\Domain\Exception\Improvement\PlanSuggestionNotFoundException;
 use App\Domain\ValueObject\Improvement\PlanActionId;
+use App\Domain\ValueObject\Improvement\PlanReviewId;
 use App\Domain\ValueObject\Improvement\PlanSuggestionId;
 use App\Domain\ValueObject\Organisation\OrganisationId;
 
@@ -49,6 +52,18 @@ interface ImprovementPlanRepositoryInterface
      * @return list<ActionProof> from the oldest
      */
     public function proofsOf(PlanActionId $actionId): array;
+
+    public function saveReview(PlanReview $review): void;
+
+    /**
+     * @throws PlanReviewNotFoundException
+     */
+    public function getReview(PlanReviewId $id): PlanReview;
+
+    /**
+     * @return list<PlanReview> from the oldest
+     */
+    public function reviewsOf(OrganisationId $organisationId): array;
 
     public function addEvent(PlanEvent $event): void;
 

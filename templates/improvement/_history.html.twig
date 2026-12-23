@@ -1,3 +1,6 @@
+{% if reminders is not empty %}
+    <p class="muted">{{ 'improvement.reminders'|trans }} {% for reminder in reminders %}{{ ('improvement.reminder.' ~ reminder.step)|trans }}, {{ reminder.recipientName }}, {{ reminder.sentAt|date('d/m/Y') }}{% if reminder.settled %} ({{ 'improvement.reminder_settled'|trans }}){% endif %}{{ loop.last ? '.' : ' ; ' }}{% endfor %}</p>
+{% endif %}
 <details>
     <summary>{{ 'improvement.history'|trans }}</summary>
     <ul>

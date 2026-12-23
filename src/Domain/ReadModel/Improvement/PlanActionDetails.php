@@ -13,6 +13,7 @@ final readonly class PlanActionDetails
     /**
      * @param list<ActionProofDetails> $proofs
      * @param list<PlanEventDetails>   $history
+     * @param list<PlanReminderDetails> $reminders
      */
     public function __construct(
         public string $id,
@@ -30,5 +31,6 @@ final readonly class PlanActionDetails
         public bool $late,
         public array $proofs,
         public array $history,
+        public array $reminders,
     ) {}
 }

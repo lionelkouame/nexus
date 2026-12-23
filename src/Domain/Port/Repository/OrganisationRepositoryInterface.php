@@ -40,6 +40,11 @@ interface OrganisationRepositoryInterface
      */
     public function ofStructure(StructureId $structureId): array;
 
+    /**
+     * @return list<Organisation> the admitted ones, in every structure
+     */
+    public function admitted(): array;
+
     public function saveAccess(OrganisationAccess $access): void;
 
     /**

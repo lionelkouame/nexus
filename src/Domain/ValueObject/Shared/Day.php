@@ -44,6 +44,11 @@ final readonly class Day implements \Stringable
         return $this->value < $other->value;
     }
 
+    public function isAfter(self $other): bool
+    {
+        return $this->value > $other->value;
+    }
+
     public function daysUntil(self $other): int
     {
         $from = new \DateTimeImmutable($this->value);

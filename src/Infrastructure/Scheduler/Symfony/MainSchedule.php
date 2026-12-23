@@ -29,6 +29,7 @@ final readonly class MainSchedule implements ScheduleProviderInterface
             ->add(
                 RecurringMessage::cron('0 * * * *', new RunCommandMessage('app:notifications:send-digests')),
                 RecurringMessage::cron('0 7 * * *', new RunCommandMessage('app:missions:remind-due')),
+                RecurringMessage::cron('0 7 * * *', new RunCommandMessage('app:plans:remind')),
                 RecurringMessage::cron('*/15 * * * *', new RunCommandMessage('app:publications:publish-due')),
             );
     }

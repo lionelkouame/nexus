@@ -11,6 +11,7 @@ final readonly class PlanActionOutput
     /**
      * @param list<ActionProofOutput> $proofs
      * @param list<PlanEventOutput> $history
+     * @param list<PlanReminderOutput> $reminders
      */
     public function __construct(
         public string $id,
@@ -28,6 +29,7 @@ final readonly class PlanActionOutput
         public bool $late,
         public array $proofs,
         public array $history,
+        public array $reminders,
     ) {}
 
     public static function fromReadModel(PlanActionDetails $action): self
@@ -48,6 +50,7 @@ final readonly class PlanActionOutput
             $action->late,
             array_map(ActionProofOutput::fromReadModel(...), $action->proofs),
             array_map(PlanEventOutput::fromReadModel(...), $action->history),
+            array_map(PlanReminderOutput::fromReadModel(...), $action->reminders),
         );
     }
 }

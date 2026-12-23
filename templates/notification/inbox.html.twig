@@ -13,10 +13,11 @@
     {% endif %}
     <ul class="notifications">
         {% for notification in inbox.notifications %}
-            <li class="{{ notification.read ? 'muted' : '' }}">
+            <li class="{{ notification.read or notification.closed ? 'muted' : '' }}">
                 {{ ('notification.types.' ~ notification.type)|trans({'%subject%': notification.subject}) }}
                 <small class="muted">{{ notification.createdAt|date('d/m/Y H:i') }}</small>
-                {% if not notification.read %}
+                {% if notification.closed %}<small class="muted">({{ 'notification.closed'|trans }})</small>{% endif %}
+                {% if not notification.read and not notification.closed %}
                     <form method="post" class="inline">
                         <input type="hidden" name="notification" value="{{ notification.id }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('notifications') }}">

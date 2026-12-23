@@ -164,6 +164,35 @@ final class ImprovementPlanApiTest extends ApiTestCase
         $this->post($client, "/api/v1/organisations/{$alpha}/suggestions", ['lessonId' => self::UNKNOWN] + $body, 422);
     }
 
+    public function testARepresentativePlansReviewsAndNotesTheirResult(): void
+    {
+        $client = static::createClient();
+        [$alpha] = $this->alpha();
+        $url = "/api/v1/organisations/{$alpha}/plan-reviews";
+        $review = ['kind' => 'document', 'title' => 'Liste des contacts', 'nextReviewOn' => self::day(10)];
+        $client->request('POST', $url, ['headers' => self::json(), 'json' => $review]);
+        self::assertResponseStatusCodeSame(401);
+
+        $this->as($client, 'olga@adess.test');
+        foreach ([['kind' => 'person'], ['title' => ''], ['nextReviewOn' => self::day(-1)], ['nextReviewOn' => ''], ['lastReviewedOn' => self::day(1)]] as $wrong) {
+            $this->post($client, $url, $wrong + $review, 422);
+        }
+        $id = $this->post($client, $url, $review, 201)['id'];
+        $result = "/api/v1/plan-reviews/{$id}/result";
+        $this->post($client, $result, ['outcome' => ''], 422);
+        $recorded = $client->request('POST', $result, ['headers' => self::json(), 'json' => ['outcome' => 'Deux contacts fictifs changés', 'followUp' => 'Diffuser la liste', 'nextReviewOn' => self::day(100)]])->toArray();
+        self::assertResponseStatusCodeSame(200);
+        self::assertSame([self::day(0), self::day(100), 'Diffuser la liste', false], [$recorded['lastReviewedOn'], $recorded['nextReviewOn'], $recorded['followUp'], $recorded['overdue']]);
+
+        $this->as($client, 'omar@adess.test');
+        $this->post($client, $url, $review, 403);
+        $this->post($client, $result, ['outcome' => 'Fictif'], 404);
+        $this->as($client, 'marc@adess.test');
+        $this->post($client, $url, $review, 404);
+        $this->post($client, $result, ['outcome' => 'Fictif'], 404);
+        $this->post($client, '/api/v1/plan-reviews/'.self::UNKNOWN.'/result', ['outcome' => 'Fictif'], 404);
+    }
+
     /**
      * Olga represents Alpha and Omar has an access to it; Marc administers the association and
      * Chloé coordinates it.

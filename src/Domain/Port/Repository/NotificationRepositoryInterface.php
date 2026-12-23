@@ -26,7 +26,7 @@ interface NotificationRepositoryInterface
     public function ofAccount(AccountId $accountId, int $limit = 50): array;
 
     /**
-     * @return list<Notification>
+     * @return list<Notification> not read, and which still have an object
      */
     public function unreadOf(AccountId $accountId): array;
 
