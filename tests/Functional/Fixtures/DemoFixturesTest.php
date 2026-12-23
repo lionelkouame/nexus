@@ -66,6 +66,7 @@ final class DemoFixturesTest extends ApiTestCase
         $usage = $client->request('GET', "/api/v1/structures/{$structure}/ai-usage", ['headers' => self::json()])->toArray();
         self::assertSame(5000, $usage['monthlyUnits']);
         self::assertCount(2, $client->request('GET', "/api/v1/structures/{$structure}/documents", ['headers' => self::json()])->toArray(), 'The charter and the rules of procedure, fictitious.');
+        self::assertCount(1, $client->request('GET', "/api/v1/structures/{$structure}/watched-sources", ['headers' => self::json()])->toArray(), 'A fictitious official source.');
 
         $client->loginUser(self::accounts()->securityUser(DemoDirectory::VOLUNTEER));
         self::assertNotEmpty($client->request('GET', '/api/v1/me/attestations', ['headers' => self::json()])->toArray());

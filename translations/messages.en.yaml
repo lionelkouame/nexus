@@ -826,6 +826,107 @@ document:
         version_in_force: Version %number% brought into force
         version_replaced: Version %number% replaced
         version_archived: Version %number% archived
+watch:
+    title: Official source watch
+    intro: The official sources followed by the structure and their active reference. The watch is not exhaustive. It depends on the authorised sources and on their checks.
+    disclaimer: An active reference is information validated by the structure. It does not establish that an obligation applies to a given organisation.
+    none: No source is followed.
+    back: ← Followed sources
+    name: Source
+    publisher: Publisher
+    address: Official address
+    address_help: An https address. The platform never fetches it itself.
+    territory: Territory
+    status_label: Status
+    status:
+        proposed: Proposed
+        authorised: Authorised
+        withdrawn: Withdrawn
+    frequency_label: Check frequency
+    frequency:
+        weekly: Every week
+        monthly: Every month
+        quarterly: Every quarter
+        yearly: Every year
+    active: Active reference
+    no_active: No active reference
+    next_check: Next check
+    due: To be checked
+    last_check: "Last check on %date%."
+    last_check_failed: "Failed check on %date%: the source could not be read. This says nothing about its content."
+    never_checked: Never checked.
+    propose: Propose a source
+    propose_submit: Propose the source
+    follow: Follow-up of the source
+    note: Note or reason (required for a withdrawal)
+    action:
+        unchanged: Consulted, unchanged
+        unreachable: Source unreachable
+        authorise: Authorise the source
+        withdraw: Withdraw the source
+    changes: Changes
+    no_change: No change reported.
+    change_number: "Change %number%"
+    reported_by: "Reported by %name% on %date%"
+    nature_label: Nature
+    nature:
+        publication: Publication
+        proposal: Proposal (not applicable)
+        modification: Modification
+        rectification: Rectification
+        repeal: Repeal
+    reference: Reference and version
+    summary: What changes
+    limits: Scope and limits
+    limits_help: Territory, people concerned, uncertainties.
+    published_on: Publication
+    in_force_on: Entry into force
+    applies_on: Application
+    transposed_by: Transposition deadline
+    unknown: Not provided
+    change_status:
+        to_verify: To verify
+        validated: Content validated
+        active: Active reference
+        replaced: Replaced
+        rejected: Rejected
+        withdrawn: Withdrawn
+    report: Report a change
+    report_rule: A reported change remains to be verified. Another person validates its content, then an administrator of the structure authorises its use as the active reference.
+    report_submit: Report the change
+    reason: "Reason for change %number% (required for a rejection or a withdrawal)"
+    decision:
+        validate: "Validate the content of change %number%"
+        reject: "Reject change %number%"
+        activate: "Use change %number% as the reference"
+        withdraw: "Withdraw change %number%"
+    done:
+        proposed: The source is proposed; an administrator of the structure must authorise it.
+        reported: The change is reported; it remains to be verified.
+        unchanged: The check is recorded.
+        unreachable: The failed check is recorded; the source remains to be checked.
+        authorise: The source is authorised.
+        withdraw: The source is withdrawn, with its references.
+        change_validate: The content is validated; its use remains to be authorised.
+        change_reject: The change is rejected.
+        change_activate: The change is the active reference; the previous one is replaced.
+        change_withdraw: The change is withdrawn.
+    history: History
+    when: Date
+    what: Event
+    who: By
+    event:
+        proposed: Source proposed
+        authorised: Source authorised
+        withdrawn: Source withdrawn
+        checked_unchanged: Source consulted, unchanged
+        check_failed: Failed check
+        change_reported: "Change %number% reported"
+        change_validated: "Content of change %number% validated"
+        change_activated: "Change %number% became the active reference"
+        change_replaced: "Change %number% replaced"
+        change_rejected: "Change %number% rejected"
+        change_withdrawn: "Change %number% withdrawn"
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

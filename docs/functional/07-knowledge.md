@@ -30,3 +30,30 @@
 - **Recherche** (`/fr/connaissances`) : recherche par mots et par thématique, en direct
   (Live Component), avec l'URL qui reflète la recherche.
 - Les fiches naissent aussi d'un [RETEX](08-crise.md) ou d'une [étude](12-etudes.md).
+
+## Veille des sources officielles
+
+Chaque structure suit ses propres sources (`/fr/structures/{id}/veille`, LOT 04, § 3). **La
+plateforme ne consulte aucun site** : une personne lit la source, puis consigne ce qu'elle a
+constaté. La veille n'est donc ni automatique ni exhaustive.
+
+- **Source** : un coordinateur la propose (organisme, adresse https, territoire, fréquence de
+  contrôle) ; un **administrateur de la structure l'autorise**. Avant cela, elle n'est ni contrôlée
+  ni utilisée. Une fois l'échéance atteinte, elle est signalée « À contrôler ».
+- **Contrôle** : « sans changement » fixe la date du suivant. « Source inaccessible » est un
+  **contrôle infructueux** : il ne dit rien du contenu, et la source reste à contrôler.
+- **Évolution** : publication, proposition, modification, rectification ou abrogation, avec sa
+  portée et ses limites. Les dates de publication, d'entrée en vigueur, d'application et de
+  transposition sont **distinctes** ; une date inconnue s'affiche « Non renseigné », aucune n'est
+  déduite.
+- **Deux décisions humaines** avant tout usage : un coordinateur **autre que l'auteur** valide le
+  contenu, puis un administrateur de la structure autorise son usage comme **référence active**,
+  qui remplace la précédente. Une proposition, une abrogation ou un texte pas encore en vigueur ne
+  peut pas devenir une référence.
+- **Retrait**, avec son motif : une évolution remplacée, rejetée ou retirée **ne revient jamais**.
+  Retirer la source retire aussi ses références. Une abrogation signalée ne retire rien d'elle-même :
+  un administrateur retire la référence concernée.
+- **Lecture** : un membre voit les sources autorisées et leur référence active. Les coordinateurs et
+  administrateurs voient aussi les évolutions et l'historique, qui ne s'efface pas.
+- Une référence active est une information validée. Elle **n'établit pas** qu'une obligation
+  s'applique à une organisation.

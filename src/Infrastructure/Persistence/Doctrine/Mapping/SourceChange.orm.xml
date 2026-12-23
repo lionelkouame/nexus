@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\SourceChange" table="source_changes">
+        <unique-constraints>
+            <unique-constraint name="uniq_source_changes_number" columns="source_id,number"/>
+        </unique-constraints>
+        <indexes>
+            <index name="idx_source_changes_status" columns="source_id,status"/>
+        </indexes>
+        <id name="id" type="source_change_id" column="id"/>
+        <field name="sourceId" type="watched_source_id"/>
+        <field name="number" type="integer"/>
+        <field name="nature" type="string" length="20" enum-type="App\Domain\ValueObject\Watch\ChangeNature"/>
+        <field name="reference" type="label"/>
+        <field name="summary" type="text_value"/>
+        <field name="limits" type="text_value" nullable="true"/>
+        <field name="publishedOn" type="day" nullable="true"/>
+        <field name="inForceOn" type="day" nullable="true"/>
+        <field name="appliesOn" type="day" nullable="true"/>
+        <field name="transposedBy" type="day" nullable="true"/>
+        <field name="reportedBy" type="account_id"/>
+        <field name="reportedAt" type="datetime_immutable"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Watch\ChangeStatus"/>
+        <field name="version" type="integer" version="true"/>
+    </entity>
+</doctrine-mapping>

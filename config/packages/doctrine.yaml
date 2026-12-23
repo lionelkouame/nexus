@@ -31,6 +31,10 @@ doctrine:
             document_id: App\Infrastructure\Persistence\Doctrine\Type\DocumentIdType
             document_version_id: App\Infrastructure\Persistence\Doctrine\Type\DocumentVersionIdType
             document_event_id: App\Infrastructure\Persistence\Doctrine\Type\DocumentEventIdType
+            watched_source_id: App\Infrastructure\Persistence\Doctrine\Type\WatchedSourceIdType
+            source_change_id: App\Infrastructure\Persistence\Doctrine\Type\SourceChangeIdType
+            source_event_id: App\Infrastructure\Persistence\Doctrine\Type\SourceEventIdType
+            source_address: App\Infrastructure\Persistence\Doctrine\Type\SourceAddressType
             membership_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipIdType
             mandate_id: App\Infrastructure\Persistence\Doctrine\Type\MandateIdType
             delegation_id: App\Infrastructure\Persistence\Doctrine\Type\DelegationIdType

@@ -16,7 +16,7 @@ français dans `features/` : ce sont eux qui font foi.
 | 4   | [ADESS Connect](04-connect.md)                                 | Projets, missions, candidatures, contributions                   | `features/connect`                |
 | 5   | [Parcours bénévole](05-parcours-benevole.md)                   | Journal d'activité, attestations vérifiables                     | `features/benevolat`              |
 | 6   | [Notifications et suivi](06-notifications.md)                  | Notifications, récapitulatifs par e-mail, rappels                | `features/notifications`          |
-| 7   | [ADESS Knowledge](07-knowledge.md)                             | Fiches de connaissance, qualification, recherche                 | `features/knowledge`              |
+| 7   | [ADESS Knowledge](07-knowledge.md)                             | Fiches de connaissance, qualification, recherche, veille         | `features/knowledge`              |
 | 8   | [ADESS Global Crisis](08-crise.md)                             | Exercices de simulation, injects, RETEX                          | `features/crise`                  |
 | 9   | [Cerveau ADESS](09-cerveau.md)                                 | Référentiel de thématiques, assistance par règles                | `features/cerveau`                |
 | 10  | [ADESS AI](10-ia.md)                                           | Suggestions d'IA validées par un humain, budget par structure    | `features/knowledge/*-ia.feature` |

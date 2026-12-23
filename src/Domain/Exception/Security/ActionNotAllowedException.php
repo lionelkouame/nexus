@@ -53,6 +53,11 @@ final class ActionNotAllowedException extends ForbiddenException
         return new self('Nobody approves a document version they wrote or rewrote: another administrator of the structure must.');
     }
 
+    public static function ownSourceChange(): self
+    {
+        return new self('Nobody validates or rejects a source change they reported: another coordinator of the structure must.');
+    }
+
     public static function ownMandate(): self
     {
         return new self('Nobody records or ends their own mandate: another administrator must, from the decision of the competent instance.');

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\SourceEvent" table="source_events">
+        <indexes>
+            <index name="idx_source_events_source" columns="source_id,occurred_at"/>
+        </indexes>
+        <id name="id" type="source_event_id" column="id"/>
+        <field name="sourceId" type="watched_source_id"/>
+        <field name="kind" type="string" length="30" enum-type="App\Domain\ValueObject\Watch\SourceEventKind"/>
+        <field name="changeNumber" type="integer" nullable="true"/>
+        <field name="note" type="text_value" nullable="true"/>
+        <field name="actorId" type="account_id"/>
+        <field name="occurredAt" type="datetime_immutable"/>
+    </entity>
+</doctrine-mapping>

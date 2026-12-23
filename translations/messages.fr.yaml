@@ -826,6 +826,107 @@ document:
         version_in_force: Version %number% mise en vigueur
         version_replaced: Version %number% remplacée
         version_archived: Version %number% archivée
+watch:
+    title: Veille des sources officielles
+    intro: "Les sources officielles suivies par la structure et leur référence active. La veille n'est pas exhaustive : elle dépend des sources autorisées et de leurs contrôles."
+    disclaimer: "Une référence active est une information validée par la structure. Elle n'établit pas qu'une obligation s'applique à une organisation donnée."
+    none: Aucune source suivie.
+    back: ← Sources suivies
+    name: Source
+    publisher: Organisme
+    address: Adresse officielle
+    address_help: "Adresse en https. La plateforme ne la consulte jamais elle-même."
+    territory: Territoire
+    status_label: Statut
+    status:
+        proposed: Proposée
+        authorised: Autorisée
+        withdrawn: Retirée
+    frequency_label: Fréquence de contrôle
+    frequency:
+        weekly: Chaque semaine
+        monthly: Chaque mois
+        quarterly: Chaque trimestre
+        yearly: Chaque année
+    active: Référence active
+    no_active: Aucune référence active
+    next_check: Prochain contrôle
+    due: À contrôler
+    last_check: "Dernier contrôle le %date%."
+    last_check_failed: "Contrôle infructueux le %date% : la source n'a pas pu être lue. Cela ne dit rien de son contenu."
+    never_checked: Jamais contrôlée.
+    propose: Proposer une source
+    propose_submit: Proposer la source
+    follow: Suivi de la source
+    note: "Note ou motif (obligatoire pour un retrait)"
+    action:
+        unchanged: Consultée, sans changement
+        unreachable: Source inaccessible
+        authorise: Autoriser la source
+        withdraw: Retirer la source
+    changes: Évolutions
+    no_change: Aucune évolution signalée.
+    change_number: "Évolution %number%"
+    reported_by: "Signalée par %name% le %date%"
+    nature_label: Nature
+    nature:
+        publication: Publication
+        proposal: Proposition (non applicable)
+        modification: Modification
+        rectification: Rectification
+        repeal: Abrogation
+    reference: Référence et version
+    summary: Ce qui change
+    limits: Portée et limites
+    limits_help: "Territoire, personnes concernées, incertitudes."
+    published_on: Publication
+    in_force_on: Entrée en vigueur
+    applies_on: Application
+    transposed_by: Transposition au plus tard
+    unknown: Non renseigné
+    change_status:
+        to_verify: À vérifier
+        validated: Contenu validé
+        active: Référence active
+        replaced: Remplacée
+        rejected: Rejetée
+        withdrawn: Retirée
+    report: Signaler une évolution
+    report_rule: "Une évolution signalée reste à vérifier. Une autre personne valide son contenu, puis un administrateur de la structure autorise son usage comme référence active."
+    report_submit: "Signaler l'évolution"
+    reason: "Motif pour l'évolution %number% (obligatoire pour un rejet ou un retrait)"
+    decision:
+        validate: "Valider le contenu de l'évolution %number%"
+        reject: "Rejeter l'évolution %number%"
+        activate: "Utiliser l'évolution %number% comme référence"
+        withdraw: "Retirer l'évolution %number%"
+    done:
+        proposed: "La source est proposée ; un administrateur de la structure doit l'autoriser."
+        reported: "L'évolution est signalée ; elle reste à vérifier."
+        unchanged: Le contrôle est enregistré.
+        unreachable: "Le contrôle infructueux est enregistré ; la source reste à contrôler."
+        authorise: La source est autorisée.
+        withdraw: "La source est retirée, avec ses références."
+        change_validate: "Le contenu est validé ; son usage reste à autoriser."
+        change_reject: "L'évolution est rejetée."
+        change_activate: "L'évolution est la référence active ; la précédente est remplacée."
+        change_withdraw: "L'évolution est retirée."
+    history: Historique
+    when: Date
+    what: Événement
+    who: Par
+    event:
+        proposed: Source proposée
+        authorised: Source autorisée
+        withdrawn: Source retirée
+        checked_unchanged: Source consultée, sans changement
+        check_failed: Contrôle infructueux
+        change_reported: "Évolution %number% signalée"
+        change_validated: "Contenu de l'évolution %number% validé"
+        change_activated: "Évolution %number% devenue référence active"
+        change_replaced: "Évolution %number% remplacée"
+        change_rejected: "Évolution %number% rejetée"
+        change_withdrawn: "Évolution %number% retirée"
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

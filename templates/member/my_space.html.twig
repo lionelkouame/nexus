@@ -43,6 +43,7 @@
                     {% if component_open('global_crisis') %}<p><a href="{{ path('structure_exercises', {id: habilitation.structureId}) }}">{{ 'exercise.title'|trans }}</a></p>{% endif %}
                     <p><a href="{{ path('structure_studies', {id: habilitation.structureId}) }}">{{ 'study.title'|trans }}</a></p>
                     <p><a href="{{ path('structure_documents', {id: habilitation.structureId}) }}">{{ 'document.title'|trans }}</a></p>
+                    <p><a href="{{ path('structure_sources', {id: habilitation.structureId}) }}">{{ 'watch.title'|trans }}</a></p>
                     {% if habilitation.role != 'member' %}
                         <p><a href="{{ path('structure_projects', {id: habilitation.structureId}) }}">{{ 'project.title'|trans }}</a></p>
                         <p><a href="{{ path('structure_members', {id: habilitation.structureId}) }}">{{ 'habilitation.members'|trans }}</a></p>

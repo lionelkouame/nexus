@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'watch.title'|trans }} · {{ structure.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'watch.title'|trans }} · {{ structure.name }}</h1>
+    <p>{{ 'watch.intro'|trans }}</p>
+    <table>
+        <thead><tr><th>{{ 'watch.name'|trans }}</th><th>{{ 'watch.territory'|trans }}</th><th>{{ 'watch.status_label'|trans }}</th><th>{{ 'watch.active'|trans }}</th><th>{{ 'watch.next_check'|trans }}</th></tr></thead>
+        <tbody>
+        {% for source in sources %}
+            <tr>
+                <td><a href="{{ path('source_show', {id: source.id}) }}">{{ source.name }}</a><br><span class="muted">{{ source.publisher }}</span></td>
+                <td>{{ source.territory }}</td>
+                <td><span class="badge">{{ ('watch.status.' ~ source.status)|trans }}</span></td>
+                <td>{{ source.active ? source.active.reference : 'watch.no_active'|trans }}</td>
+                <td>{% if source.nextCheckOn %}{{ source.nextCheckOn|date('d/m/Y') }}{% if source.due %} <span class="badge">{{ 'watch.due'|trans }}</span>{% endif %}{% endif %}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">{{ 'watch.none'|trans }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if manages %}
+        <h2>{{ 'watch.propose'|trans }}</h2>
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            {% for child in form %}<div class="field">{{ form_row(child) }}</div>{% endfor %}
+            <button type="submit">{{ 'watch.propose_submit'|trans }}</button>
+        {{ form_end(form) }}
+    {% endif %}
+{% endblock %}
