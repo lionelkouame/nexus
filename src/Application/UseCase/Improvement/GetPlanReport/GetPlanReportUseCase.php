@@ -12,7 +12,6 @@ use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\ActionProof;
-use App\Domain\Entity\PlanAction;
 use App\Domain\Entity\PlanEvent;
 use App\Domain\Entity\PlanReview;
 use App\Domain\Entity\PlanSuggestion;
@@ -24,10 +23,8 @@ use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\Port\Repository\ImprovementPlanRepositoryInterface;
-use App\Domain\ReadModel\Improvement\PlanMeasures;
 use App\Domain\ReadModel\Improvement\PlanReport;
 use App\Domain\ReadModel\Improvement\PlanReportAction;
-use App\Domain\ValueObject\Improvement\ActionProgress;
 use App\Domain\ValueObject\Improvement\ReportPeriod;
 use App\Domain\ValueObject\Shared\Day;
 
@@ -101,8 +98,8 @@ final readonly class GetPlanReportUseCase implements UseCaseInterface
             $period->from->value(),
             $period->to->value(),
             $now,
-            self::measures($all, $history, $period->to),
-            self::measures($all, $history, $period->dayBefore()),
+            $history->measuresOn($all, $period->to),
+            $history->measuresOn($all, $period->dayBefore()),
             $decided,
             $actions,
             \count($reviews) - $late,
@@ -110,26 +107,5 @@ final readonly class GetPlanReportUseCase implements UseCaseInterface
             \count(array_filter($suggestions, fn (PlanSuggestion $suggestion): bool => array_any($this->evolutions->of($suggestion), static fn (PlanEvolution $evolution): bool => $evolution->pending))),
             \count(array_filter($suggestions, static fn (PlanSuggestion $suggestion): bool => $suggestion->status()->isDecidable())),
         ));
-    }
-
-    /**
-     * @param list<PlanAction> $actions
-     */
-    private static function measures(array $actions, ActionHistory $history, Day $day): PlanMeasures
-    {
-        $counts = array_fill_keys(array_column(ActionProgress::cases(), 'value'), 0);
-        $postponed = 0;
-        foreach ($actions as $action) {
-            $progress = $history->progressOn($action, $day);
-            if (null === $progress) {
-                continue;
-            }
-            ++$counts[$progress->value];
-            if (!$progress->isDone() && ActionProgress::Abandoned !== $progress && $history->wasPostponedOn($action, $day)) {
-                ++$postponed;
-            }
-        }
-
-        return new PlanMeasures($day->value(), $counts['verified'], $counts['declared'], $counts['open_on_time'], $counts['open_late'], $counts['open_without_due_date'], $counts['abandoned'], $postponed);
     }
 }

@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ game.name }} · {{ 'demo.title'|trans }}{% endblock %}
+
+{% block body %}
+    {% set measures = game.measures %}
+    <p><a href="{{ path('demo_games') }}">← {{ 'demo.title'|trans }}</a></p>
+    <h1>{{ game.name }}</h1>
+    <p class="card" role="note"><strong>{{ 'demo.banner'|trans }}</strong></p>
+    <p>{{ 'demo.day'|trans }} : J+{{ game.elapsedDays }} ({{ game.today|date('d/m/Y') }}). {{ 'demo.reference_on'|trans }} : {{ game.referenceOn|date('d/m/Y') }}.</p>
+    <p>{{ 'demo.advance'|trans }}
+    {% for days in [1, 7, 15] %}
+        <form method="post" action="{{ path('demo_action', {id: game.id}) }}" class="inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo-' ~ game.id) }}">
+            <input type="hidden" name="days" value="{{ days }}">
+            <button type="submit" name="action" value="advance">{{ 'demo.advance_by'|trans({'%count%': days}) }}</button>
+        </form>
+    {% endfor %}
+    </p>
+
+    <h2>{{ 'demo.reference'|trans }}</h2>
+    <p>{{ ('demo.reference_state.' ~ game.referenceState)|trans }}</p>
+
+    <h2>{{ 'demo.actions'|trans }}</h2>
+    <ul>
+        {% for action in game.actions %}
+            <li>{{ ('demo.action.' ~ action.code)|trans }} · {{ ('report.progress.' ~ action.progress)|trans }} · {{ 'report.due_on'|trans }} : {{ action.dueOn|date('d/m/Y') }}{% if action.proofs %} · {{ 'report.proofs'|trans }} : {{ action.proofs }}{% if not action.proofCurrent %} ({{ 'demo.proof_kept'|trans }}){% endif %}{% endif %}{% if action.toReexamine %} · <span class="badge">{{ 'demo.to_reexamine'|trans }}</span>{% endif %}</li>
+        {% endfor %}
+    </ul>
+    <p>{{ 'demo.action.B5'|trans }} : {{ ('demo.suggestion.' ~ game.suggestion)|trans }}</p>
+    {% if game.helpAsked %}<p>{{ 'demo.help_asked'|trans }}</p>{% endif %}
+
+    <h2>{{ 'demo.decisions'|trans }}</h2>
+    {% for move in game.allowedMoves %}
+        <form method="post" action="{{ path('demo_action', {id: game.id}) }}" class="inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo-' ~ game.id) }}">
+            <input type="hidden" name="move" value="{{ move }}">
+            <button type="submit" name="action" value="play">{{ ('demo.move.' ~ move)|trans }}</button>
+        </form>
+    {% endfor %}
+
+    <h2>{{ 'demo.reminders'|trans }}</h2>
+    <p>{{ 'demo.reminders_rule'|trans }}</p>
+    <ul>
+        {% for reminder in game.reminders %}
+            <li>{{ ('demo.action.' ~ reminder.code)|trans }} · {{ ('demo.step.' ~ reminder.step)|trans }}</li>
+        {% else %}
+            <li>{{ 'demo.no_reminder'|trans }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>{{ 'demo.report'|trans }}</h2>
+    <dl>
+        <dt>{{ 'report.done_rate'|trans }}</dt><dd>{{ measures.verified + measures.declared }} / {{ measures.retained }}, {{ 'report.rate'|trans({'%rate%': measures.doneRate}) }}</dd>
+        <dt>{{ 'report.verified_rate'|trans }}</dt><dd>{{ measures.verified }} / {{ measures.retained }}, {{ 'report.rate'|trans({'%rate%': measures.verifiedRate}) }}</dd>
+    </dl>
+    <p>{{ 'demo.limits'|trans }} <a href="{{ path('demo_report_export', {id: game.id}) }}">{{ 'demo.export'|trans }}</a></p>
+
+    <h2>{{ 'demo.history'|trans }}</h2>
+    <ul>
+        {% for move in game.history %}<li>J+{{ move.day }} · {{ ('demo.move.' ~ move.move)|trans }}</li>{% else %}<li>{{ 'demo.no_history'|trans }}</li>{% endfor %}
+    </ul>
+
+    {% if game.manages %}
+        <h2>{{ 'demo.guests'|trans }}</h2>
+        <p>{{ 'demo.guests_rule'|trans }}</p>
+        <ul>
+            {% for guest in game.guests %}
+                <li>{{ guest.name }} · {{ guest.startsOn|date('d/m/Y') }} – {{ guest.endsOn|date('d/m/Y') }} · {{ ('demo.guest_status.' ~ guest.status)|trans }}
+                {% if guest.status in ['in_force', 'to_come'] %}
+                    <form method="post" action="{{ path('demo_action', {id: game.id}) }}" class="inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo-' ~ game.id) }}">
+            <input type="hidden" name="guest" value="{{ guest.id }}">
+            <button type="submit" name="action" value="revoke" class="danger">{{ 'demo.revoke'|trans }} {{ guest.name }}</button>
+        </form>
+                {% endif %}</li>
+            {% endfor %}
+        </ul>
+        <form method="post" action="{{ path('demo_action', {id: game.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo-' ~ game.id) }}">
+            <div class="field">
+                <label for="email">{{ 'demo.guest_email'|trans }}</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="field">
+                <label for="starts_on">{{ 'demo.guest_from'|trans }}</label>
+                <input type="date" id="starts_on" name="starts_on" required>
+            </div>
+            <div class="field">
+                <label for="ends_on">{{ 'demo.guest_to'|trans }}</label>
+                <input type="date" id="ends_on" name="ends_on" required>
+            </div>
+            <button type="submit" name="action" value="invite">{{ 'demo.invite'|trans }}</button>
+        </form>
+        <h2>{{ 'demo.reset_title'|trans }}</h2>
+        <form method="post" action="{{ path('demo_action', {id: game.id}) }}" class="inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo-' ~ game.id) }}">
+            <button type="submit" name="action" value="reset" class="danger">{{ 'demo.reset'|trans }}</button>
+        </form>
+    {% endif %}
+{% endblock %}

@@ -51,6 +51,8 @@ doctrine:
             expert_commitment_id: App\Infrastructure\Persistence\Doctrine\Type\ExpertCommitmentIdType
             expertise_deliverable_id: App\Infrastructure\Persistence\Doctrine\Type\ExpertiseDeliverableIdType
             indicator_decision_id: App\Infrastructure\Persistence\Doctrine\Type\IndicatorDecisionIdType
+            demo_game_id: App\Infrastructure\Persistence\Doctrine\Type\DemoGameIdType
+            demo_guest_id: App\Infrastructure\Persistence\Doctrine\Type\DemoGuestIdType
             membership_id: App\Infrastructure\Persistence\Doctrine\Type\MembershipIdType
             mandate_id: App\Infrastructure\Persistence\Doctrine\Type\MandateIdType
             delegation_id: App\Infrastructure\Persistence\Doctrine\Type\DelegationIdType

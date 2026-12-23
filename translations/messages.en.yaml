@@ -1459,6 +1459,87 @@ collective:
     published_total: Published total
     not_published: Not published
     withheld: "Part of it is not published: fewer than %threshold% organisations are concerned."
+demo:
+    title: Demonstration
+    banner: "FICTIONAL SIMULATION. Explore preparedness action tracking, a simulated reference update and the resulting decisions. These results illustrate a workflow; they establish neither compliance nor actual effectiveness."
+    none: No demonstration is open to you.
+    create: Prepare a demonstration
+    create_submit: Create the fictitious game
+    structure: Association
+    name: Name of the game
+    reference_on: Fictitious reference date
+    day: Day of the game
+    advance: "Move the time of the game forward:"
+    advance_by: "+%count% day(s)"
+    reference: Fictitious reference SIM-REF-01
+    reference_state:
+        unverified_signal: "Version 1 in use. Unverified signal: a version 2 is said to be coming. Nothing changes until someone validates it."
+        validated: Version 2 validated in the game. The action that relied on version 1 is to be re-examined.
+        reexamined: Version 2 validated in the game, re-examination done.
+    actions: Actions accepted by the fictitious organisation B
+    action:
+        B1: Continuity plan
+        B2: Contacts
+        B3: Exercise
+        B4: Coordination
+        B5: "Suggestion: read the mutual aid agreements again"
+    proof_kept: kept, to be renewed
+    to_reexamine: To re-examine
+    suggestion:
+        undecided: no answer, not counted
+        postponed: postponed, not counted
+        refused: refused, not counted
+        accepted: accepted, counted as an action
+    help_asked: "Simulated request for help: nobody is asked nor assigned."
+    decisions: Possible decisions
+    move:
+        validate_reference: Validate version 2 in the game
+        reopen_b1: Reopen the continuity plan
+        keep_b1: Keep the continuity plan
+        redeclare_b1: Declare the continuity plan done again
+        verify_b2: Examine the proof of the contacts and verify it
+        declare_b3: Declare the exercise done
+        postpone_b4: Postpone the coordination by 15 days
+        declare_b4: Declare the coordination done
+        accept_suggestion: Accept the suggestion
+        postpone_suggestion: Postpone the suggestion
+        refuse_suggestion: Refuse the suggestion
+        ask_help: Simulate a request for help
+    reminders: Fictitious reminders of the day
+    reminders_rule: "They are shown here only: no message is sent."
+    no_reminder: No reminder today.
+    step:
+        waiting_first: no decision for 7 days
+        waiting_second: no decision for 15 days
+        due_early: due within 30 days
+        due_near: due within 7 days
+        overdue: late, reminder to the person in charge
+    report: Fictitious report
+    limits: This report is fictitious. It enters no collective report and no real space.
+    export: Export the fictitious report
+    outside: Separate suggestion
+    history: Decisions of the game
+    no_history: No decision.
+    guests: Guests
+    guests_rule: An access is personal and limited to this game, for 90 days at most. A guest plays and manages nothing.
+    guest_status:
+        in_force: Open
+        to_come: To come
+        ended: Ended
+        revoked: Revoked
+    guest_email: Address of the invited account
+    guest_from: From
+    guest_to: To
+    invite: Invite
+    revoke: Revoke
+    reset_title: Start again
+    reset: Reset the game
+    done:
+        advance: The time of the game moved forward.
+        play: The decision is taken in the game.
+        reset: The game is reset.
+        invite: The access is open to this person.
+        revoke: The access is revoked.
 concurrency:
     conflict: Someone else changed this record during your action. Nothing was saved; check it and try again.
 mandate:

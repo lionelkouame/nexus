@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'demo.title'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'demo.title'|trans }}</h1>
+    <p class="card" role="note"><strong>{{ 'demo.banner'|trans }}</strong></p>
+    <ul>
+        {% for game in games %}
+            <li><a href="{{ path('demo_game', {id: game.id}) }}">{{ game.name }}</a> · J+{{ game.elapsedDays }}</li>
+        {% else %}
+            <li>{{ 'demo.none'|trans }}</li>
+        {% endfor %}
+    </ul>
+    {% set managed = habilitations|filter(habilitation => habilitation.role in ['coordinator', 'admin']) %}
+    {% if managed is not empty %}
+        <h2>{{ 'demo.create'|trans }}</h2>
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('demo-games') }}">
+            <div class="field">
+                <label for="structure">{{ 'demo.structure'|trans }}</label>
+                <select id="structure" name="structure">{% for habilitation in managed %}<option value="{{ habilitation.structureId }}">{{ habilitation.structureName }}</option>{% endfor %}</select>
+            </div>
+            <div class="field">
+                <label for="name">{{ 'demo.name'|trans }}</label>
+                <input type="text" id="name" name="name" maxlength="200" required>
+            </div>
+            <div class="field">
+                <label for="reference_on">{{ 'demo.reference_on'|trans }}</label>
+                <input type="date" id="reference_on" name="reference_on" required>
+            </div>
+            <button type="submit">{{ 'demo.create_submit'|trans }}</button>
+        </form>
+    {% endif %}
+{% endblock %}
