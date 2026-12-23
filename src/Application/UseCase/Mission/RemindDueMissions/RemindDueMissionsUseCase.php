@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Mission\RemindDueMissions;
 
+use App\Application\Service\Expertise\ExpertiseMissions;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Entity\Notification;
@@ -27,6 +28,7 @@ final readonly class RemindDueMissionsUseCase implements UseCaseInterface
 {
     public function __construct(
         private MissionRepositoryInterface $missions,
+        private ExpertiseMissions $expertise,
         private NotificationRepositoryInterface $notifications,
         private IdGeneratorInterface $idGenerator,
         private ClockInterface $clock,
@@ -46,6 +48,9 @@ final readonly class RemindDueMissionsUseCase implements UseCaseInterface
         $now = $this->clock->now();
         $reminded = 0;
         foreach ($this->missions->dueBetween(Day::of($now), Day::of($now->modify(\sprintf('+%d days', $request->withinDays)))) as $mission) {
+            if ($this->expertise->isOver($mission)) {
+                continue;
+            }
             foreach ($this->missions->participationsOf($mission->id()) as $participation) {
                 if (!$participation->remind($now)) {
                     continue;

@@ -24,7 +24,13 @@
             <tr>
                 <td>{{ volunteer.name }}</td>
                 <td><span class="badge">{{ ('mission.participation.' ~ volunteer.status)|trans }}</span></td>
-                <td>{% if volunteer.status == 'applied' %}{{ _self.assign(mission, volunteer) }}{% endif %}</td>
+                <td>{% if volunteer.status == 'applied' %}{{ _self.assign(mission, volunteer) }}{% elseif volunteer.status == 'assigned' %}
+                        <form method="post" action="{{ path('mission_withdraw', {id: mission.id}) }}" class="inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('withdraw-' ~ mission.id) }}">
+                            <input type="hidden" name="account" value="{{ volunteer.accountId }}">
+                            <button type="submit" class="danger">{{ 'mission.release'|trans }} {{ volunteer.name }}</button>
+                        </form>
+                    {% endif %}</td>
             </tr>
         {% else %}
             <tr><td>{{ 'mission.no_participant'|trans }}</td></tr>
@@ -34,7 +40,7 @@
 
     <h2>{{ 'mission.suggestions'|trans }}</h2>
     {% for volunteer in staffing.suggestions %}
-        <p>{{ volunteer.name }} {{ _self.assign(mission, volunteer) }}</p>
+        <p>{{ volunteer.name }} {% if mission.expertise %}{{ 'expertise.must_volunteer'|trans }}{% else %}{{ _self.assign(mission, volunteer) }}{% endif %}</p>
     {% else %}
         <p>{{ 'mission.no_suggestion'|trans }}</p>
     {% endfor %}

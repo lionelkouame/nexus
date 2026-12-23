@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\Mission\AssignVolunteer;
 
+use App\Application\Service\Expertise\ExpertiseMissions;
 use App\Application\Service\Mission\MissionAccess;
 use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
@@ -40,6 +41,7 @@ final readonly class AssignVolunteerUseCase implements UseCaseInterface
         private AccountRepositoryInterface $accounts,
         private HabilitationRepositoryInterface $habilitations,
         private MissionRepositoryInterface $missions,
+        private ExpertiseMissions $expertise,
         private IdGeneratorInterface $idGenerator,
         private ClockInterface $clock,
         private DomainEventPublisherInterface $events,
@@ -67,11 +69,14 @@ final readonly class AssignVolunteerUseCase implements UseCaseInterface
         if (!$volunteer->isActive() || null === $this->habilitations->find($volunteer->id(), $mission->structureId())) {
             throw InvalidAssignmentException::notAMember();
         }
+        $this->expertise->requireAssignable($mission, $volunteer->id());
         $now = $this->clock->now();
 
         $participation = $this->missions->findParticipation($mission->id(), $volunteer->id());
         if (null === $participation) {
             $participation = Participation::assignDirectly(ParticipationId::make($this->idGenerator->generate()), $mission->id(), $volunteer->id(), $actor->id(), $now);
+        } elseif ($participation->isWithdrawn()) {
+            throw InvalidAssignmentException::withdrawn();
         } else {
             $participation->assign($actor->id(), $now);
         }

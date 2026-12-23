@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'expertise.title'|trans }} · {{ plan.organisationName }}{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('organisation_space', {id: plan.organisationId}) }}">{{ 'improvement.back'|trans }}</a></p>
+    <h1>{{ 'expertise.title'|trans }} · {{ plan.organisationName }}</h1>
+    <p>{{ 'expertise.intro'|trans }}</p>
+    <ul>
+        {% for request in requests %}
+            <li><a href="{{ path('expertise_show', {id: request.id}) }}">{{ request.subject }}</a> · <span class="badge">{{ ('expertise.status.' ~ request.status)|trans }}</span>{% if request.late %} <span class="badge">{{ 'expertise.late'|trans }}</span>{% endif %} · {{ 'expertise.wished_on'|trans }} : {{ request.wishedOn|date('d/m/Y') }}</li>
+        {% else %}
+            <li>{{ 'expertise.none'|trans }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>{{ 'expertise.ask'|trans }}</h2>
+    <p>{{ 'expertise.minimum'|trans }} <a href="{{ path('knowledge_list') }}">{{ 'expertise.look_first'|trans }}</a></p>
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('expertise-' ~ plan.organisationId) }}">
+        <div class="field">
+            <label for="subject">{{ 'expertise.subject'|trans }}</label>
+            <input type="text" id="subject" name="subject" maxlength="200" required>
+        </div>
+        <div class="field">
+            <label for="scope">{{ 'expertise.scope'|trans }}</label>
+            <textarea id="scope" name="scope" rows="4" maxlength="5000" required></textarea>
+        </div>
+        <div class="field">
+            <label for="deliverable">{{ 'expertise.deliverable'|trans }}</label>
+            <select id="deliverable" name="deliverable">{% for kind in kinds %}<option value="{{ kind }}">{{ ('expertise.kind.' ~ kind)|trans }}</option>{% endfor %}</select>
+        </div>
+        <div class="field">
+            <label for="skill">{{ 'expertise.skill'|trans }}</label>
+            <select id="skill" name="skill"><option value="">{{ 'expertise.any_skill'|trans }}</option>{% for skill in skills %}<option value="{{ skill.code }}">{{ app.request.locale == 'en' ? skill.labelEn : skill.labelFr }}</option>{% endfor %}</select>
+        </div>
+        {% if plan.references is not empty %}
+            <div class="field">
+                <label for="reference_id">{{ 'improvement.reference_active'|trans }}</label>
+                <select id="reference_id" name="reference_id"><option value="">{{ 'improvement.no_reference'|trans }}</option>{% for reference in plan.references %}<option value="{{ reference.id }}">{{ reference.reference }} · {{ reference.source }}</option>{% endfor %}</select>
+            </div>
+        {% endif %}
+        <div class="field">
+            <label for="source">{{ 'improvement.reference_other'|trans }}</label>
+            <input type="text" id="source" name="source" maxlength="200">
+        </div>
+        <div class="field">
+            <label for="wished_on">{{ 'expertise.wished_on'|trans }}</label>
+            <input type="date" id="wished_on" name="wished_on" required>
+        </div>
+        <div class="field">
+            <label for="share_name"><input type="checkbox" id="share_name" name="share_name" value="1"> {{ 'expertise.share_name'|trans }}</label>
+        </div>
+        <button type="submit">{{ 'expertise.submit'|trans }}</button>
+    </form>
+{% endblock %}

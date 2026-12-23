@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\ExpertiseRequest" table="expertise_requests">
+        <indexes>
+            <index name="idx_expertise_requests_organisation" columns="organisation_id"/>
+            <index name="idx_expertise_requests_structure" columns="structure_id"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_expertise_requests_mission" columns="mission_id"/>
+        </unique-constraints>
+        <id name="id" type="expertise_request_id" column="id"/>
+        <field name="organisationId" type="organisation_id"/>
+        <field name="structureId" type="structure_id"/>
+        <field name="nameShared" type="boolean"/>
+        <field name="subject" type="label"/>
+        <field name="scope" type="text_value"/>
+        <field name="deliverable" type="string" length="20" enum-type="App\Domain\ValueObject\Expertise\DeliverableKind"/>
+        <field name="skill" type="slug" length="60" nullable="true"/>
+        <field name="reference" type="label" nullable="true"/>
+        <field name="sourceChangeId" type="source_change_id" nullable="true"/>
+        <field name="wishedOn" type="day"/>
+        <field name="submittedBy" type="account_id"/>
+        <field name="submittedAt" type="datetime_immutable"/>
+        <field name="status" type="string" length="20" enum-type="App\Domain\ValueObject\Expertise\ExpertiseStatus"/>
+        <field name="missionId" type="mission_id" nullable="true"/>
+        <field name="answer" type="text_value" nullable="true"/>
+        <field name="existingWork" type="text_value" nullable="true"/>
+        <field name="version" type="integer" version="true"/>
+    </entity>
+</doctrine-mapping>

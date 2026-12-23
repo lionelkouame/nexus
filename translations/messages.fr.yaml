@@ -264,6 +264,11 @@ mission:
     participation:
         applied: Candidature envoyée
         assigned: Affecté
+        withdrawn: Retiré
+    withdraw: Me retirer
+    withdrawn: "Vous êtes retiré de la mission. La coordination est prévenue."
+    release: Libérer
+    released: "La personne est libérée de la mission et prévenue."
 contribution:
     mine: Mes contributions
     validated_time: de bénévolat validées
@@ -334,6 +339,9 @@ notification:
         contribution_validated: "Votre contribution à la mission « %subject% » a été validée."
         mission_due_soon: "La mission « %subject% » arrive à échéance."
         plan_reminder: "Des éléments vous attendent dans le plan d'amélioration de « %subject% »."
+        expertise_updated: "Une demande d'expertise de « %subject% » a une réponse ou un nouveau statut."
+        mission_withdrawal: "Une personne s'est retirée de la mission « %subject% »."
+        mission_released: "Vous n'êtes plus affecté à la mission « %subject% »."
 preference:
     title: Mes préférences
     help: Les heures de silence sont exprimées en heures UTC (de 0 à 23) ; laissez-les vides pour ne pas en avoir.
@@ -1310,6 +1318,101 @@ report:
     reviews_to_come: Révisions programmées
     export: Exporter en CSV
     export_rule: "L'export est réservé aux représentants. Une fois téléchargé, le fichier est sous votre responsabilité."
+expertise:
+    title: Expertise
+    must_volunteer: "doit d'abord se porter volontaire"
+    skill_verified: Compétence vérifiée
+    skill_not_verified: Compétence non vérifiée
+    reassign: Libérer ou réaffecter
+    received: "Demandes d'expertise"
+    received_rule: "Les demandes volontaires des organisations. Elles n'ouvrent aucun accès à leur espace privé."
+    back: ← Demandes
+    intro: "Demandez l'aide de l'association. C'est volontaire, et vous décidez seul de l'usage de la réponse."
+    none: Aucune demande.
+    name_not_shared: Nom non partagé
+    organisation: Organisation
+    status:
+        submitted: Envoyée
+        in_progress: En cours
+        delivered: Réponse remise
+        declined: Non retenue
+        unavailable: "Sans expert disponible"
+        withdrawn: Retirée
+    status_note:
+        submitted: "Un responsable de l'association doit l'examiner."
+        in_progress: "Une mission est ouverte aux volontaires."
+        delivered: "Une version relue et validée est disponible."
+        declined: "L'association a répondu."
+        unavailable: "L'association a répondu."
+        withdrawn: "L'organisation a retiré sa demande."
+    late: En retard
+    ask: Demander une expertise
+    minimum: "Restez au minimum : aucune donnée personnelle, aucun document privé."
+    look_first: Chercher les travaux existants
+    subject: Sujet
+    scope: Portée de la demande
+    deliverable: Livrable attendu
+    kind:
+        guide: Guide
+        template: Trame
+        recommendation: Recommandation
+        fictitious_exercise: Exercice fictif
+    skill: Compétence recherchée
+    any_skill: Non précisée
+    wished_on: Souhaitée pour le
+    share_name: "J'autorise l'association à voir le nom de l'organisation"
+    submit: Envoyer la demande
+    reference_evolved: Référence modifiée ou retirée depuis
+    answer: "Réponse de l'association"
+    existing_work: Travaux existants consultés
+    versions: Livrable
+    version: "Version %number%"
+    version_status:
+        to_review: À relire
+        changes_requested: À reprendre
+        validated: Validée et remise
+    no_version: Aucune version disponible.
+    sources: Sources et versions
+    limits: Limites
+    review_note: Note de relecture
+    review_note_field: "Note de relecture (obligatoire pour demander une reprise)"
+    validate: Valider et remettre
+    request_changes: Demander une reprise
+    use_rule: "Vous décidez seul de l'usage de ce livrable. Vous pouvez en tirer une suggestion dans le plan d'amélioration."
+    submit_version: Soumettre une version
+    content: Contenu du livrable
+    sources_field: Sources et versions utilisées
+    limits_field: Limites du livrable
+    volunteers: Volontaires
+    volunteers_rule: "Seule une personne volontaire, sans conflit d'intérêts déclaré, peut être affectée."
+    no_volunteer: Aucun volontaire pour l'instant.
+    conflict: "Conflit d'intérêts déclaré : %conflict%"
+    no_conflict: "Aucun conflit d'intérêts déclaré"
+    accept_title: Ouvrir une mission
+    accept_rule: "La mission reprend le sujet et la portée, jamais le nom de l'organisation."
+    project: Projet de rattachement
+    mission_due_on: "Échéance de la mission (la date souhaitée par défaut)"
+    existing_work_field: "Travaux existants cherchés, et ce qu'ils apportent"
+    accept: Ouvrir la mission
+    other_answer: Répondre sans livrable
+    answer_field: "Motif, information ou ressource à indiquer à l'organisation"
+    decline: Ne pas retenir la demande
+    unavailable: Aucun expert disponible
+    withdraw: Retirer la demande
+    mission_over: Mission terminée
+    declare_none: "Je déclare n'avoir aucun conflit d'intérêts"
+    declare_one: "Ou précisez le conflit :"
+    volunteer: Me porter volontaire
+    done:
+        submitted: La demande est envoyée.
+        accept: La mission est ouverte aux volontaires.
+        decline: "La réponse est transmise à l'organisation."
+        unavailable: "La réponse est transmise à l'organisation."
+        withdraw: La demande est retirée.
+        deliver: La version est soumise à relecture.
+        validate: "La version est validée et remise à l'organisation."
+        request_changes: La reprise est demandée.
+        assign: La personne est affectée.
 concurrency:
     conflict: "La fiche a été modifiée par une autre personne pendant votre action. Rien n'a été enregistré : vérifiez-la et recommencez."
 mandate:

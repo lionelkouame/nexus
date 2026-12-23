@@ -21,9 +21,11 @@ final readonly class MissionDetails
         public string $dueOn,
         public ?string $requiredSkill,
         public ?string $myParticipation,
+        public bool $expertise = false,
+        public bool $over = false,
     ) {}
 
-    public static function of(Mission $mission, ?Participation $mine = null): self
+    public static function of(Mission $mission, ?Participation $mine = null, bool $expertise = false, bool $over = false): self
     {
         return new self(
             $mission->id()->value(),
@@ -34,6 +36,8 @@ final readonly class MissionDetails
             $mission->dueOn()->value(),
             $mission->requiredSkill()?->value(),
             $mine?->status()->value,
+            $expertise,
+            $over,
         );
     }
 }

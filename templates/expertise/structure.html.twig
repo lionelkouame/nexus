@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'expertise.received'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'expertise.received'|trans }}</h1>
+    <p>{{ 'expertise.received_rule'|trans }}</p>
+    <ul>
+        {% for request in requests %}
+            <li><a href="{{ path('expertise_show', {id: request.id}) }}">{{ request.subject }}</a> · {{ request.organisationName ?? 'expertise.name_not_shared'|trans }} · <span class="badge">{{ ('expertise.status.' ~ request.status)|trans }}</span>{% if request.late %} <span class="badge">{{ 'expertise.late'|trans }}</span>{% endif %} · {{ 'expertise.wished_on'|trans }} : {{ request.wishedOn|date('d/m/Y') }}</li>
+        {% else %}
+            <li>{{ 'expertise.none'|trans }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -13,6 +13,7 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\Resource\Project\ProjectResou
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Mission\ApplyToMissionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Mission\AssignVolunteerProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Mission\PublishMissionProcessor;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Mission\WithdrawFromMissionProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Mission\ListProjectMissionsProvider;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Mission\MissionStaffingProvider;
 
@@ -62,6 +63,16 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Mission\Missio
             output: ParticipationOutput::class,
             read: false,
             processor: AssignVolunteerProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/missions/{id}/withdrawal',
+            openapi: new Operation(tags: ProjectResource::TAGS, summary: 'Withdraw from a mission (a participant), or release a participant (coordinators)'),
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: WithdrawFromMissionInput::class,
+            output: ParticipationOutput::class,
+            read: false,
+            processor: WithdrawFromMissionProcessor::class,
         ),
     ],
     routePrefix: '/v1',
