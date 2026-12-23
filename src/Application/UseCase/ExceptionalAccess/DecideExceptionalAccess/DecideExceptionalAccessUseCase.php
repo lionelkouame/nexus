@@ -69,9 +69,6 @@ final readonly class DecideExceptionalAccessUseCase implements UseCaseInterface
             throw ExceptionalAccessNotFoundException::withId($request->accessId);
         }
         $title = new Label($this->authority->require($actor, $access->structureId(), Power::ApproveExceptionalAccess), 80);
-        if (!$actor->hasSecondFactor()) {
-            throw ActionNotAllowedException::secondFactorRequired();
-        }
         $now = $this->clock->now();
         if ($request->approve) {
             $access->approve($actor->id(), $title, $now);

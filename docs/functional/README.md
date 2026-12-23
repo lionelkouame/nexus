@@ -63,6 +63,13 @@ La commande vide la base de **développement** puis la recharge via les use case
 Domain s'appliquent donc aussi aux données de démo). Tous les comptes ont le mot de passe
 `demo-adess-2026`.
 
+La double authentification étant obligatoire pour les comptes administratifs et les accès
+privilégiés, `admin@adess.demo`, `marc@adess.demo`, `sofie@adess.demo` et `paule@adess.demo` en
+ont une, avec une **clé de démonstration publique** : `ADESSDEMO2627ADESSDEMO2627ADESSD` (à saisir
+dans une application d'authentification, TOTP 6 chiffres, 30 s), ou l'un des codes de secours à
+usage unique `DEMO1-ADESS` à `DEMO8-ADESS`. Ces valeurs ne protègent rien : elles n'existent que
+dans les données de développement.
+
 | Compte             | Rôle                                             |
 | ------------------ | ------------------------------------------------ |
 | `admin@adess.demo` | Administratrice de la plateforme                 |

@@ -28,6 +28,11 @@ final class ActionNotAllowedException extends ForbiddenException
         return new self('Exceptional accesses are read by the platform administrators and by the competent authority of the structure concerned.');
     }
 
+    public static function secondFactorMandatory(): self
+    {
+        return new self('An administrative or privileged account keeps its two-factor authentication: the role, mandate or delegation must be given up first.');
+    }
+
     public static function secondFactorRequired(): self
     {
         return new self('This sensitive action requires an active two-factor authentication.');

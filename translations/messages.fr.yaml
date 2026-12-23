@@ -710,6 +710,8 @@ media:
     none: La médiathèque est vide.
 second_factor:
     title: Double authentification
+    mandatory_notice: La double authentification est obligatoire pour administrer la plateforme ou une structure et pour exercer un pouvoir reçu par mandat ou par délégation. Tant qu'elle n'est pas active, ces droits restent en attente.
+    mandatory_help: Un compte administratif, ou une personne qui tient un pouvoir par mandat ou par délégation, ne peut pas la désactiver.
     intro: Après votre mot de passe, un code à usage unique de votre application d'authentification (FreeOTP, Aegis, Google Authenticator…) vous sera demandé.
     code: Code de vérification
     state_on: Double authentification active

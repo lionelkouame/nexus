@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\UseCase\Account\DeactivateSecondFactor;
 
 use App\Application\Service\Security\AccessControl;
+use App\Application\Service\Security\CompetentAuthority;
 use App\Application\Service\Security\SecondFactorCheck;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
@@ -15,7 +16,9 @@ use App\Domain\Port\Repository\AccountRepositoryInterface;
 use App\Domain\ReadModel\Account\AccountDetails;
 
 /**
- * A person deactivates their second factor, proving it with a valid code.
+ * A person deactivates their second factor, proving it with a valid code. An administrative
+ * account (platform or structure) and a person who holds a power, by mandate or by delegation,
+ * are bound to it: they do not deactivate it (complement of 14 December 2026, Q4).
  *
  * @implements UseCaseInterface<DeactivateSecondFactorRequest, DeactivateSecondFactorResponse>
  */
@@ -25,6 +28,7 @@ final readonly class DeactivateSecondFactorUseCase implements UseCaseInterface
         private AccessControl $accessControl,
         private AccountRepositoryInterface $accounts,
         private SecondFactorCheck $check,
+        private CompetentAuthority $authority,
     ) {}
 
     /**
@@ -36,6 +40,9 @@ final readonly class DeactivateSecondFactorUseCase implements UseCaseInterface
     public function execute(UseCaseRequestInterface $request): DeactivateSecondFactorResponse
     {
         $account = $this->accessControl->actor($request->actorId);
+        if ($this->accessControl->isAdministrative($account) || $this->authority->holdsAnyPower($account)) {
+            throw ActionNotAllowedException::secondFactorMandatory();
+        }
         $this->check->verify($account, $request->code);
         $account->removeSecondFactor();
         try {

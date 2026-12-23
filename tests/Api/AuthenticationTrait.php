@@ -50,9 +50,9 @@ trait AuthenticationTrait
         return $factory->network();
     }
 
-    protected static function signedInAs(Client $client, string $email, string $status = 'active', bool $platformAdmin = false): string
+    protected static function signedInAs(Client $client, string $email, string $status = 'active', bool $platformAdmin = false, ?bool $secondFactor = null): string
     {
-        $id = self::accounts()->create($email, 'Membre '.$email, $status, $platformAdmin);
+        $id = self::accounts()->create($email, 'Membre '.$email, $status, $platformAdmin, $secondFactor);
         $client->loginUser(self::accounts()->securityUser($email));
 
         return $id;

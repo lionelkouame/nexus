@@ -48,6 +48,7 @@ final class NetworkFixtures extends Fixture
         private readonly SetAiBudgetUseCase $setAiBudget,
         private readonly MembershipRepositoryInterface $memberships,
         private readonly IdGeneratorInterface $idGenerator,
+        private readonly DemoSecondFactor $secondFactor,
     ) {}
 
     /**
@@ -56,6 +57,7 @@ final class NetworkFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $admin = $this->createAdmin->execute(new CreatePlatformAdminRequest(DemoDirectory::ADMIN, 'Ada Admin', DemoDirectory::PASSWORD))->readModel->id;
+        $this->secondFactor->enrol($admin);
         $international = $this->createStructure->execute(new CreateStructureRequest($admin, 'ADESS-INT', 'ADESS International', 'international', ['fr', 'en']))->readModel->id;
         $structures = [
             'ADESS-FR' => $this->createStructure->execute(new CreateStructureRequest($admin, 'ADESS-FR', 'ADESS France', 'national', ['fr'], 'FR', $international))->readModel->id,
@@ -75,6 +77,10 @@ final class NetworkFixtures extends Fixture
         foreach ($members as $email => [$name, $structure, $role]) {
             $id = $this->register->execute(new RegisterAccountRequest($email, $name, DemoDirectory::PASSWORD))->readModel->id;
             $this->review->execute(new ReviewAccountRequest($admin, $id, 'validate'));
+            if ('admin' === $role || DemoDirectory::PRESIDENT === $email) {
+                // Administering a structure and holding a power both make the second factor mandatory.
+                $this->secondFactor->enrol($id);
+            }
             if (null !== $structure && null !== $role) {
                 $this->grant->execute(new GrantHabilitationRequest($admin, $structures[$structure], $email, $role));
                 $this->memberships->save(Membership::start(MembershipId::make($this->idGenerator->generate()), AccountId::make($id), StructureId::make($structures[$structure]), new \DateTimeImmutable()));

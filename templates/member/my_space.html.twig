@@ -9,6 +9,9 @@
         <input type="hidden" name="_token" value="{{ csrf_token('revoke-my-sessions') }}">
         <button type="submit" title="{{ 'member.space.revoke_sessions_help'|trans }}">{{ 'member.space.revoke_sessions'|trans }}</button>
     </form>
+    {% if not app.user.hasSecondFactor and (is_granted('ROLE_PLATFORM_ADMIN') or habilitations|filter(h => h.role == 'admin') is not empty or functions.mandates is not empty or functions.delegations is not empty) %}
+        <twig:Alert type="error">{{ 'second_factor.mandatory_notice'|trans }} <a href="{{ path('my_second_factor') }}">{{ 'second_factor.propose'|trans }}</a></twig:Alert>
+    {% endif %}
     {% if memberships is not empty %}
         <h2>{{ 'membership.mine'|trans }}</h2>
         <ul>
@@ -27,7 +30,7 @@
                 <li><a href="{{ path('structure_mandates', {id: delegation.structureId}) }}">{{ delegation.structureName }}</a> : {{ 'mandate.delegation.received'|trans({'%power%': ('mandate.power.' ~ delegation.power)|trans, '%date%': delegation.endsOn|date('d/m/Y')}) }} · <span class="badge">{{ ('mandate.delegation.status.' ~ delegation.status)|trans }}</span></li>
             {% endfor %}
         </ul>
-        {% if functions.decidesExceptionalAccesses %}<p><a class="button" href="{{ path('exceptional_access_decisions') }}">{{ 'exceptional_access.decisions.title'|trans }}</a></p>{% endif %}
+        {% if functions.decidesExceptionalAccesses and app.user.hasSecondFactor %}<p><a class="button" href="{{ path('exceptional_access_decisions') }}">{{ 'exceptional_access.decisions.title'|trans }}</a></p>{% endif %}
     {% endif %}
     <h2>{{ 'member.space.structures'|trans }}</h2>
     {% if habilitations is empty %}

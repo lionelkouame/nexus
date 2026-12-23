@@ -196,6 +196,7 @@ final class MandateApiTest extends ApiTestCase
             self::habilitations()->grant($email, $network['france'], $role);
         }
         self::accounts()->create('paule@adess.test', 'Paule Présidente');
+        self::accounts()->withSecondFactor('paule@adess.test');
 
         return $network;
     }

@@ -45,10 +45,14 @@ final readonly class ListExceptionalAccessesUseCase implements UseCaseInterface
     {
         $actor = $this->accessControl->actor($request->actorId);
         $accesses = $this->exceptionalAccesses->all();
-        if (!$actor->isPlatformAdmin()) {
+        if (!$this->accessControl->actsAsPlatformAdmin($actor)) {
             $structures = array_map(static fn (StructureId $id): string => $id->value(), $this->authority->structuresOf($actor, Power::ApproveExceptionalAccess));
-            if ([] === $structures) {
+            if ([] === $structures && !$actor->isPlatformAdmin()) {
                 throw ActionNotAllowedException::exceptionalAccessesNotVisible();
+            }
+            if (!$actor->hasSecondFactor()) {
+                // Reading the requests and their justifications is a privileged access too.
+                throw ActionNotAllowedException::secondFactorRequired();
             }
             $accesses = array_values(array_filter($accesses, static fn (ExceptionalAccess $access): bool => \in_array($access->structureId()->value(), $structures, true)));
         }

@@ -24,6 +24,7 @@ use App\Domain\ValueObject\Decision\DecisionKind;
 use App\Domain\ValueObject\Shared\EmailAddress;
 use App\Domain\ValueObject\Shared\Label;
 use App\Domain\ValueObject\Shared\LanguageCode;
+use App\Tests\Support\SecondFactor;
 use PHPUnit\Framework\TestCase;
 
 final class RevokeSessionsUseCaseTest extends TestCase
@@ -40,7 +41,7 @@ final class RevokeSessionsUseCaseTest extends TestCase
     protected function setUp(): void
     {
         $now = new \DateTimeImmutable('2026-12-01');
-        $this->admin = Account::platformAdministrator(AccountId::make('admin'), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), $now);
+        $this->admin = SecondFactor::enrol(Account::platformAdministrator(AccountId::make('admin'), new EmailAddress('admin@adess.test'), new Label('Admin'), new PasswordHash('h'), new LanguageCode('fr'), $now));
         $this->lea = Account::register(AccountId::make('lea'), new EmailAddress('lea@adess.test'), new Label('Léa'), new PasswordHash('h'), new LanguageCode('fr'), $now);
         $this->lea->setStatus(AccountStatus::Active);
         $this->marc = Account::register(AccountId::make('marc'), new EmailAddress('marc@adess.test'), new Label('Marc'), new PasswordHash('h'), new LanguageCode('fr'), $now);

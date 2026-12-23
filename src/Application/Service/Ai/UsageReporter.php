@@ -39,6 +39,6 @@ final readonly class UsageReporter
         $budget = $this->usages->findBudget($structureId);
         $monthly = $budget?->monthlyUnits()->value() ?? 0;
 
-        return new AiUsageReport($structureId->value(), $monthly, $used, max(0, $monthly - $used), $log, $reader->isPlatformAdmin(), $budget?->isEnabled() ?? false);
+        return new AiUsageReport($structureId->value(), $monthly, $used, max(0, $monthly - $used), $log, $reader->isPlatformAdmin() && $reader->hasSecondFactor(), $budget?->isEnabled() ?? false);
     }
 }
