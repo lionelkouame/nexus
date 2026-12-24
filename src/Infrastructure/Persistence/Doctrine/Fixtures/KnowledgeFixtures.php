@@ -42,6 +42,7 @@ use App\Application\UseCase\Study\WriteStudyAnalysis\WriteStudyAnalysisRequest;
 use App\Application\UseCase\Study\WriteStudyAnalysis\WriteStudyAnalysisUseCase;
 use App\Domain\Exception\DomainException;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
@@ -50,7 +51,7 @@ use Doctrine\Persistence\ObjectManager;
  * finished exercise whose RETEX became an article, a planned exercise, a published study and a
  * draft one, and news items on the French and Belgian sites.
  */
-final class KnowledgeFixtures extends Fixture implements DependentFixtureInterface
+final class KnowledgeFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
     public function __construct(
         private readonly DemoDirectory $directory,
@@ -74,6 +75,11 @@ final class KnowledgeFixtures extends Fixture implements DependentFixtureInterfa
         private readonly PublishPublicationUseCase $publishPublication,
         private readonly DemoIllustrations $illustrations,
     ) {}
+
+    public static function getGroups(): array
+    {
+        return [DemoDirectory::GROUP];
+    }
 
     public function getDependencies(): array
     {

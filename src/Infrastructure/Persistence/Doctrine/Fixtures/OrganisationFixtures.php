@@ -28,6 +28,7 @@ use App\Application\UseCase\Organisation\RequestOrganisationAccess\RequestOrgani
 use App\Application\UseCase\Organisation\RequestOrganisationAccess\RequestOrganisationAccessUseCase;
 use App\Domain\Exception\DomainException;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
@@ -36,7 +37,7 @@ use Doctrine\Persistence\ObjectManager;
  * representative, to show that their spaces are separate. The first one is eligible, on a
  * fictitious criterion: ADESS Global Crisis stays closed all the same.
  */
-final class OrganisationFixtures extends Fixture implements DependentFixtureInterface
+final class OrganisationFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
     public function __construct(
         private readonly DemoDirectory $directory,
@@ -52,6 +53,11 @@ final class OrganisationFixtures extends Fixture implements DependentFixtureInte
         private readonly DecidePlanSuggestionUseCase $decideSuggestion,
         private readonly GetImprovementPlanUseCase $getPlan,
     ) {}
+
+    public static function getGroups(): array
+    {
+        return [DemoDirectory::GROUP];
+    }
 
     public function getDependencies(): array
     {

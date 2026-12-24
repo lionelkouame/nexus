@@ -56,10 +56,11 @@ articles, médias, compétences, préférences, thématiques, budgets et suggest
 ## Données de démonstration
 
 ```console
-make fixtures
+make fixtures       # tout le jeu de données, une à deux minutes
+make fixtures-demo  # seulement le parcours guidé, quelques secondes
 ```
 
-La commande vide la base de **développement** puis la recharge via les use cases (les invariants du
+Chaque commande vide la base de **développement** puis la recharge via les use cases (les invariants du
 Domain s'appliquent donc aussi aux données de démo). Tous les comptes ont le mot de passe
 `demo-adess-2026`.
 
@@ -68,7 +69,8 @@ privilégiés, `admin@adess.demo`, `marc@adess.demo`, `sofie@adess.demo` et `pau
 ont une, avec une **clé de démonstration publique** : `ADESSDEMO2627ADESSDEMO2627ADESSD` (à saisir
 dans une application d'authentification, TOTP 6 chiffres, 30 s), ou l'un des codes de secours à
 usage unique `DEMO1-ADESS` à `DEMO8-ADESS`. Ces valeurs ne protègent rien : elles n'existent que
-dans les données de développement.
+dans les données de développement. Dans le jeu complet, les administrations et les présidences des
+autres structures, ainsi que la seconde administration de la plateforme, ont la même clé.
 
 | Compte             | Rôle                                             |
 | ------------------ | ------------------------------------------------ |
@@ -80,12 +82,58 @@ dans les données de développement.
 | `sofie@adess.demo` | Administratrice d'ADESS Belgique                 |
 | `nina@adess.demo`  | Compte validé, candidature d'adhésion en attente |
 | `paul@adess.demo`  | Compte en attente de validation                  |
+| `paule@adess.demo` | Présidente d'ADESS France                        |
+| `olga@adess.demo`  | Représentante de l'organisation Alpha            |
+| `omar@adess.demo`  | Utilisateur de l'organisation Alpha              |
+| `bruno@adess.demo` | Représentant de l'organisation Bêta              |
 
-Le jeu couvre chaque composante : réseau à quatre structures, compétences (dont une vérifiée),
-projet et missions, contribution validée et attestation, fiches qualifiées et brouillons, exercice
-terminé avec RETEX capitalisé, exercice planifié, étude publiée et étude en brouillon, sites français
-et belge (fr / nl), thématiques et budget IA. `tests/Functional/Fixtures/DemoFixturesTest.php`
-vérifie qu'il se charge et reste cohérent.
+Ce parcours guidé (`make fixtures-demo`) couvre chaque composante : réseau à quatre structures,
+compétences (dont une vérifiée), projet et missions, contribution validée et attestation, fiches
+qualifiées et brouillons, exercice terminé avec RETEX capitalisé, exercice planifié, étude publiée et
+étude en brouillon, sites français et belge (fr / nl), thématiques et budget IA.
+
+### Données de volume
+
+`make fixtures` y ajoute environ dix mois d'activité, répartis jusqu'au jour du chargement, pour
+essayer les listes, les filtres, les paginations, les retards et les rapports :
+
+- **Réseau** : huit structures (France, Belgique, Côte d'Ivoire, Sénégal, Cameroun, Canada, Suisse et
+  l'instance internationale), plus de 200 comptes, candidatures et adhésions dans tous les états.
+- **ADESS Connect** : plus de 200 missions passées et à venir, contributions déclarées, validées et
+  rejetées, attestations.
+- **Connaissance et crise** : fiches à chaque étape et à chaque niveau de diffusion, suggestions et
+  usages d'une IA **fictive** (aucun modèle n'est appelé), exercices planifiés, en cours et terminés,
+  études.
+- **Sites publics** : une année d'articles par structure, traduits en néerlandais, anglais ou
+  allemand, planifiés, dépubliés ou en relecture.
+- **Gouvernance** : fonctions, délégations, accès exceptionnels, documents et sources suivies.
+- **Organisations** : une trentaine d'organisations inventées, leurs plans d'amélioration, leurs
+  revues, leurs demandes d'expertise et le partage de leurs indicateurs.
+- **Démonstration** : des parties à plusieurs étapes, avec leurs invités.
+
+Comptes utiles en plus de ceux du parcours guidé :
+
+| Compte                              | Rôle                                                     |
+| ----------------------------------- | -------------------------------------------------------- |
+| `irene.santos@adess.demo`           | Administration de l'instance internationale              |
+| `ivan.keller@adess.demo`            | Coordination de l'instance internationale                |
+| `adam.technique@adess.demo`         | Seconde administration de la plateforme                  |
+| `representant.tilleuls@adess.demo`  | Représentation d'une organisation au plan bien rempli    |
+| `equipe.tilleuls@adess.demo`        | Équipe de la même organisation                           |
+| `representant.beguinage@adess.demo` | Représentation d'une organisation belge                  |
+| `representant.<clé>@adess.demo`     | Autres organisations : clés dans `OrganisationCatalogue` |
+
+Les membres des structures ont une adresse `prenom.nom@adess.demo` ; leurs noms et leurs rôles sont
+dans `Fixtures/Volume/Cast.php`.
+
+**Tout est inventé** : personnes, organisations, références et textes. Les organisations dont le nom
+finit par « (fictive) » portent l'indicateur _fictive_ de l'application, qui les exclut des rapports
+collectifs. Celles dont le nom finit par « (exemple) » sont tout aussi inventées mais ne le portent
+pas : sans elles, le rapport national serait vide. Le rapport international reste fermé
+(`INTERNATIONAL_REPORTS_ACCESS=closed`) : son ouverture est une décision de gouvernance.
+
+`tests/Functional/Fixtures/DemoFixturesTest.php` vérifie le parcours guidé et
+`tests/Functional/Fixtures/VolumeFixturesTest.php` que le jeu complet se charge et montre chaque statut.
 
 ## Parcours type
 

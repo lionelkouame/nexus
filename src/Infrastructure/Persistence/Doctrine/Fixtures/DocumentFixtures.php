@@ -12,6 +12,7 @@ use App\Application\UseCase\Document\PrepareDocumentVersion\PrepareDocumentVersi
 use App\Application\UseCase\Document\PrepareDocumentVersion\PrepareDocumentVersionUseCase;
 use App\Domain\Exception\DomainException;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
@@ -20,7 +21,7 @@ use Doctrine\Persistence\ObjectManager;
  * association (charters, agreements) have not been transmitted. A charter in force in its first
  * version, its second version being prepared, and rules of procedure not yet approved.
  */
-final class DocumentFixtures extends Fixture implements DependentFixtureInterface
+final class DocumentFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
     public function __construct(
         private readonly DemoDirectory $directory,
@@ -28,6 +29,11 @@ final class DocumentFixtures extends Fixture implements DependentFixtureInterfac
         private readonly ChangeDocumentVersionStatusUseCase $changeStatus,
         private readonly PrepareDocumentVersionUseCase $prepareVersion,
     ) {}
+
+    public static function getGroups(): array
+    {
+        return [DemoDirectory::GROUP];
+    }
 
     public function getDependencies(): array
     {
