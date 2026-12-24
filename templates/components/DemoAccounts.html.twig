@@ -1,0 +1,61 @@
+{# The labels repeated for every account are translated once: there are hundreds of accounts. #}
+{% macro copy(value, label, labels) %}
+    <code>{{ value }}</code>
+    <button type="button" class="secondary demo-copy" data-action="demo-accounts#copy" data-demo-accounts-text-param="{{ value }}" aria-label="{{ labels.copy_value|replace({'%value%': label}) }}">{{ labels.copy }}</button>
+{% endmacro %}
+{% set labels = {
+    copy: 'demo_logins.copy'|trans,
+    copy_value: 'demo_logins.copy_value'|trans,
+    platform_admin: 'demo_logins.platform_admin'|trans,
+    second_factor: 'demo_logins.second_factor'|trans,
+    sign_in: 'account.login.submit'|trans,
+    sign_in_as: 'demo_logins.sign_in_as'|trans,
+} %}
+{% set groups = this.groups %}
+<details class="demo-accounts" data-controller="demo-accounts" data-demo-accounts-copied-value="{{ 'demo_logins.copied'|trans }}">
+    <summary><span class="badge">{{ 'demo_logins.development'|trans }}</span> {{ 'demo_logins.title'|trans }}</summary>
+    {% if groups is empty %}
+        <p>{{ 'demo_logins.none'|trans }} <code>make fixtures</code></p>
+    {% else %}
+        <dl class="demo-secrets">
+            <dt>{{ 'demo_logins.password'|trans }}</dt>
+            <dd>{{ _self.copy(this.password, 'demo_logins.password'|trans, labels) }}</dd>
+            <dt>{{ 'demo_logins.second_factor_key'|trans }}</dt>
+            <dd>{{ _self.copy(this.secondFactorKey, 'demo_logins.second_factor_key'|trans, labels) }}</dd>
+            <dt>{{ 'demo_logins.recovery_codes'|trans }}</dt>
+            <dd>{% for code in this.recoveryCodes %}<code>{{ code }}</code> {% endfor %}</dd>
+        </dl>
+        <p class="demo-note">{{ 'demo_logins.second_factor_help'|trans }}</p>
+        <form method="post" action="{{ path('login') }}" id="demo-login">
+            <input type="hidden" name="_password" value="{{ this.password }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        </form>
+        <div class="field">
+            <label for="demo-filter">{{ 'demo_logins.filter'|trans }}</label>
+            <input type="search" id="demo-filter" placeholder="{{ 'demo_logins.filter_placeholder'|trans }}" autocomplete="off" data-demo-accounts-target="filter" data-action="demo-accounts#filter">
+        </div>
+        <p role="status" data-demo-accounts-target="empty" hidden>{{ 'demo_logins.no_match'|trans }}</p>
+        {% for group, logins in groups %}
+            <details data-demo-accounts-target="group" {{ loop.first ? 'open' }}>
+                <summary>{{ this.isTranslated(group) ? ('demo_logins.group.' ~ group)|trans : group }} <span class="badge">{{ logins|length }}</span></summary>
+                <ul>
+                    {% for login in logins %}
+                        <li data-demo-accounts-target="account">
+                            <div>
+                                <strong>{{ login.name }}</strong>
+                                {% if login.platformAdmin %}<span class="badge">{{ labels.platform_admin }}</span>{% endif %}
+                                {% if login.status != 'active' %}<span class="badge">{{ ('account.status.' ~ login.status)|trans }}</span>{% endif %}
+                                {% if login.secondFactor %}<span class="badge">{{ labels.second_factor }}</span>{% endif %}
+                                {% for role in login.roles %}
+                                    <small>{{ role.label|trans }} · {{ role.place }}</small>
+                                {% endfor %}
+                                <span class="demo-address">{{ _self.copy(login.email, login.email, labels) }}</span>
+                            </div>
+                            <button type="submit" form="demo-login" name="_username" value="{{ login.email }}" aria-label="{{ labels.sign_in_as|replace({'%name%': login.name}) }}">{{ labels.sign_in }}</button>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </details>
+        {% endfor %}
+    {% endif %}
+</details>

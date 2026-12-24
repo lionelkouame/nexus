@@ -28,6 +28,15 @@ Fonctionnalité: Inscription et connexion des membres
     Alors je vois "Léa Bénévole"
     Et je vois "Déconnexion"
 
+  Scénario: Hors développement, la page de connexion ne donne aucun compte de test
+    Étant donné les comptes suivants existent :
+      | email            | nom                | statut |
+      | chloe@adess.demo | Chloé Coordination | actif  |
+    Quand je visite la page "/fr/connexion"
+    Alors je vois "Connexion"
+    Et je ne vois pas "Comptes de test"
+    Et je ne vois pas "chloe@adess.demo"
+
   Scénario: Un membre se connecte à l'API et consulte son profil
     Étant donné les comptes suivants existent :
       | email          | nom          | statut |

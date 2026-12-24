@@ -91,6 +91,32 @@ account:
         title: Sign in
         submit: Sign in
         no_account: No account yet?
+demo_logins:
+    development: Development
+    title: Test accounts
+    none: "No demo account in this database. To create them:"
+    password: Shared password
+    second_factor: Two-factor authentication
+    second_factor_key: Two-factor key
+    second_factor_help: "For accounts with two-factor authentication, the current code is offered at the next step. A recovery code works once per account."
+    recovery_codes: Recovery codes
+    copy: Copy
+    copied: Copied
+    copy_value: "Copy: %value%"
+    filter: Search for a test account
+    filter_placeholder: "Name, role, structure, organisation…"
+    no_match: No test account matches.
+    platform_admin: Platform administration
+    sign_in_as: "Sign in: %name%"
+    code_title: Two-factor code
+    code_help: "This code is valid for about 30 seconds. If it is refused, a new code is shown."
+    use_code: Use this code
+    group:
+        guided: Guided path
+        platform: Platform
+        organisations: Organisations
+        without_role: Without a structure
+        refused: "Sign-in refused (pending, rejected, suspended)"
 admin:
     dashboard:
         title: Back office

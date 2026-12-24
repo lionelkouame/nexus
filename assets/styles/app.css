@@ -1297,6 +1297,97 @@ ul.form-errors {
     justify-content: flex-end;
 }
 
+/* Demo accounts of the sign-in page, in development only: amber and dashed, so that nobody takes them for the product. */
+.demo-accounts {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px dashed #b54708;
+    border-radius: var(--radius);
+    background: var(--c-warm-soft);
+}
+
+.demo-accounts summary {
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.demo-accounts details {
+    margin-top: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: var(--c-surface);
+}
+
+.demo-accounts ul {
+    margin: 0.4rem 0 0;
+    padding: 0;
+    max-height: 24rem;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.demo-accounts li:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.2rem;
+    border-top: 1px solid var(--c-border);
+}
+
+.demo-accounts li button[type="submit"] {
+    flex: none;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.demo-accounts small,
+.demo-address {
+    display: block;
+}
+
+.demo-accounts small {
+    color: var(--c-muted);
+}
+
+.demo-accounts code {
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.demo-accounts .demo-copy {
+    padding: 0.1rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.demo-secrets {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 0.8rem;
+    margin: 0.8rem 0;
+}
+
+.demo-secrets dd {
+    margin: 0;
+}
+
+.demo-note {
+    color: var(--c-muted);
+    font-size: 0.9rem;
+}
+
+.demo-code {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0.8rem 0;
+}
+
+.demo-code code {
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

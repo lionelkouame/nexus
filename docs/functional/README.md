@@ -64,6 +64,12 @@ Chaque commande vide la base de **développement** puis la recharge via les use 
 Domain s'appliquent donc aussi aux données de démo). Tous les comptes ont le mot de passe
 `demo-adess-2026`.
 
+En développement, la page de connexion contient un volet replié **« Comptes de test »** : tous les
+comptes chargés, avec leurs rôles, une recherche, un bouton pour copier chaque valeur et un bouton pour
+se connecter directement. Pour un compte à double authentification, le code du moment est proposé à
+l'étape suivante. Ce volet est produit par le serveur en environnement `dev` seulement : ses classes ne
+sont pas enregistrées en production.
+
 La double authentification étant obligatoire pour les comptes administratifs et les accès
 privilégiés, `admin@adess.demo`, `marc@adess.demo`, `sofie@adess.demo` et `paule@adess.demo` en
 ont une, avec une **clé de démonstration publique** : `ADESSDEMO2627ADESSDEMO2627ADESSD` (à saisir

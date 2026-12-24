@@ -1,0 +1,12 @@
+{% set code = this.code %}
+{% if code %}
+    <details class="demo-accounts" open>
+        <summary><span class="badge">{{ 'demo_logins.development'|trans }}</span> {{ 'demo_logins.code_title'|trans }}</summary>
+        <form method="post" class="demo-code">
+            <input type="hidden" name="_token" value="{{ csrf_token('second-factor') }}">
+            <code>{{ code }}</code>
+            <button type="submit" name="code" value="{{ code }}">{{ 'demo_logins.use_code'|trans }}</button>
+        </form>
+        <p class="demo-note">{{ 'demo_logins.code_help'|trans }}</p>
+    </details>
+{% endif %}

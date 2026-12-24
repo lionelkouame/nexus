@@ -13,5 +13,6 @@
         <input type="hidden" name="_token" value="{{ csrf_token('second-factor') }}">
         <button type="submit">{{ 'second_factor.challenge.submit'|trans }}</button>
     </form>
+    {% if app.environment == 'dev' %}<twig:DemoSecondFactorCode />{% endif %}
     <p><a href="{{ path('logout') }}">{{ 'nav.logout'|trans }}</a></p>
 {% endblock %}
