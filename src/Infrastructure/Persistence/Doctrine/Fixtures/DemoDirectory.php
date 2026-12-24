@@ -16,6 +16,9 @@ use App\Domain\ValueObject\Shared\EmailAddress;
  */
 final readonly class DemoDirectory
 {
+    /** The small set of the guided path, without the volume (make fixtures-demo). */
+    public const string GROUP = 'demo';
+
     public const string PASSWORD = 'demo-adess-2026';
 
     public const string ADMIN = 'admin@adess.demo';

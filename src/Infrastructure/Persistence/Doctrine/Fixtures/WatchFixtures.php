@@ -14,6 +14,7 @@ use App\Application\UseCase\Watch\ReportSourceChange\ReportSourceChangeRequest;
 use App\Application\UseCase\Watch\ReportSourceChange\ReportSourceChangeUseCase;
 use App\Domain\Exception\DomainException;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
@@ -21,7 +22,7 @@ use Doctrine\Persistence\ObjectManager;
  * An entirely fictitious source followed by ADESS France (issue #131): its first version is the
  * active reference, its second one remains to be verified. No real legal reference is used.
  */
-final class WatchFixtures extends Fixture implements DependentFixtureInterface
+final class WatchFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
     public function __construct(
         private readonly DemoDirectory $directory,
@@ -30,6 +31,11 @@ final class WatchFixtures extends Fixture implements DependentFixtureInterface
         private readonly ReportSourceChangeUseCase $report,
         private readonly DecideSourceChangeUseCase $decideChange,
     ) {}
+
+    public static function getGroups(): array
+    {
+        return [DemoDirectory::GROUP];
+    }
 
     public function getDependencies(): array
     {

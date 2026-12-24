@@ -12,7 +12,8 @@ use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 
 /**
- * The demo data loads through the use cases and covers each component of the ecosystem.
+ * The data of the guided path (make fixtures-demo) loads through the use cases and covers each
+ * component of the ecosystem.
  */
 final class DemoFixturesTest extends ApiTestCase
 {
@@ -26,7 +27,7 @@ final class DemoFixturesTest extends ApiTestCase
         $client = static::createClient();
         $application = new Application(self::$kernel ?? throw new \LogicException('No kernel.'));
         $command = new CommandTester($application->find('doctrine:fixtures:load'));
-        $command->execute(['--no-interaction' => true], ['interactive' => false]);
+        $command->execute(['--no-interaction' => true, '--group' => [DemoDirectory::GROUP]], ['interactive' => false]);
         $command->assertCommandIsSuccessful();
 
         $belgium = $client->request('GET', '/api/v1/sites/ADESS-BE/nl', ['headers' => self::json()])->toArray();

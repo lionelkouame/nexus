@@ -20,4 +20,5 @@
         <button type="submit">{{ 'account.login.submit'|trans }}</button>
     </form>
     <p>{{ 'account.login.no_account'|trans }} <a href="{{ path('register') }}">{{ 'account.register.title'|trans }}</a></p>
+    {% if app.environment == 'dev' %}<twig:DemoAccounts />{% endif %}
 {% endblock %}

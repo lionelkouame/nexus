@@ -18,6 +18,7 @@ use App\Application\UseCase\Publication\WritePublication\WritePublicationRequest
 use App\Application\UseCase\Publication\WritePublication\WritePublicationUseCase;
 use App\Domain\Exception\DomainException;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
@@ -27,7 +28,7 @@ use Doctrine\Persistence\ObjectManager;
  * workflow (an article in review, a scheduled one, a revised one with its history), and a Belgian
  * article translated from French into Dutch.
  */
-final class BlogFixtures extends Fixture implements DependentFixtureInterface
+final class BlogFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
     /**
      * Categories of the French blog: slug => name.
@@ -60,6 +61,11 @@ final class BlogFixtures extends Fixture implements DependentFixtureInterface
         private readonly DemoIllustrations $illustrations,
         private readonly TranslatePublicationUseCase $translatePublication,
     ) {}
+
+    public static function getGroups(): array
+    {
+        return [DemoDirectory::GROUP];
+    }
 
     public function getDependencies(): array
     {

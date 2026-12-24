@@ -91,6 +91,32 @@ account:
         title: Connexion
         submit: Se connecter
         no_account: Pas encore de compte ?
+demo_logins:
+    development: Développement
+    title: Comptes de test
+    none: "Aucun compte de démonstration dans cette base. Pour les créer :"
+    password: Mot de passe commun
+    second_factor: Double authentification
+    second_factor_key: Clé de double authentification
+    second_factor_help: "Pour les comptes à double authentification, le code du moment est proposé à l'étape suivante. Un code de secours ne sert qu'une fois par compte."
+    recovery_codes: Codes de secours
+    copy: Copier
+    copied: Copié
+    copy_value: "Copier : %value%"
+    filter: Rechercher un compte de test
+    filter_placeholder: "Nom, rôle, structure, organisation…"
+    no_match: Aucun compte de test ne correspond.
+    platform_admin: Administration de la plateforme
+    sign_in_as: "Se connecter : %name%"
+    code_title: Code de double authentification
+    code_help: "Ce code est valable environ 30 secondes. S'il est refusé, un nouveau code s'affiche."
+    use_code: Utiliser ce code
+    group:
+        guided: Parcours guidé
+        platform: Plateforme
+        organisations: Organisations
+        without_role: Sans structure
+        refused: "Connexion refusée (en attente, refusé, suspendu)"
 admin:
     dashboard:
         title: Back-office

@@ -110,8 +110,11 @@ cc: c=c:c ## Clear the cache
 cc: sf
 
 ## —— Doctrine 🗄️ ——————————————————————————————————————————————————————————————
-fixtures: ## Reload the development database with the demo data (docs/functional/README.md)
-	@$(SYMFONY) doctrine:fixtures:load --no-interaction
+fixtures: ## Reload the development database with all the demo data, a minute or two (docs/functional/README.md)
+	@$(SYMFONY) doctrine:fixtures:load --no-interaction --no-debug
+
+fixtures-demo: ## Reload the development database with the few accounts of the guided path only, a few seconds
+	@$(SYMFONY) doctrine:fixtures:load --no-interaction --no-debug --group=demo
 
 migration-diff: ## Generate a migration from the differences between the XML mapping and the database
 	@$(SYMFONY) doctrine:migrations:diff

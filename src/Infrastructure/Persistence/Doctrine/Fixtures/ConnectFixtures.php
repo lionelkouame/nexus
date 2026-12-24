@@ -28,6 +28,7 @@ use App\Application\UseCase\Skill\VerifySkill\VerifySkillRequest;
 use App\Application\UseCase\Skill\VerifySkill\VerifySkillUseCase;
 use App\Domain\Exception\DomainException;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
@@ -35,7 +36,7 @@ use Doctrine\Persistence\ObjectManager;
  * Demo of ADESS Connect and the volunteer path: a verified skill, a project and its missions, a
  * validated contribution, an attestation, an activity log and a pending membership application.
  */
-final class ConnectFixtures extends Fixture implements DependentFixtureInterface
+final class ConnectFixtures extends Fixture implements DependentFixtureInterface, FixtureGroupInterface
 {
     public function __construct(
         private readonly DemoDirectory $directory,
@@ -51,6 +52,11 @@ final class ConnectFixtures extends Fixture implements DependentFixtureInterface
         private readonly AddActivityEntryUseCase $addActivity,
         private readonly ApplyForMembershipUseCase $applyForMembership,
     ) {}
+
+    public static function getGroups(): array
+    {
+        return [DemoDirectory::GROUP];
+    }
 
     public function getDependencies(): array
     {
