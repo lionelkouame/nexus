@@ -63,3 +63,32 @@ Fonctionnalité: Double authentification
     Quand j'envoie une requête "POST" sur "/api/v1/accounts/{compte_lea}/second-factor/reset"
     Alors le code de réponse est 422
     Et la réponse contient "detail" égal à "The second factor is not active on this account."
+
+  Scénario: Après cinq codes faux de suite, la vérification est suspendue
+    Étant donné je suis connecté en tant que "admin@adess.test"
+    Quand j'envoie une requête "POST" sur "/api/v1/auth/second-factor" avec le corps :
+      """
+      {"code": "000000"}
+      """
+    Et j'envoie une requête "POST" sur "/api/v1/auth/second-factor" avec le corps :
+      """
+      {"code": "000000"}
+      """
+    Et j'envoie une requête "POST" sur "/api/v1/auth/second-factor" avec le corps :
+      """
+      {"code": "000000"}
+      """
+    Et j'envoie une requête "POST" sur "/api/v1/auth/second-factor" avec le corps :
+      """
+      {"code": "000000"}
+      """
+    Et j'envoie une requête "POST" sur "/api/v1/auth/second-factor" avec le corps :
+      """
+      {"code": "000000"}
+      """
+    Alors le code de réponse est 422
+    Quand j'envoie une requête "POST" sur "/api/v1/auth/second-factor" avec le corps :
+      """
+      {"code": "AAAAA-BBBBB"}
+      """
+    Alors le code de réponse est 429

@@ -74,15 +74,16 @@ values (an ID, a code) are fine.
 
 ### Status code reference
 
-| Situation                                    | Raised by                        | Status |
-| -------------------------------------------- | -------------------------------- | ------ |
-| Body not parseable                           | Serializer                       | 400    |
-| Missing / blank / malformed field            | Input DTO constraints (ADR 0007) | 422    |
-| Value Object invariant broken                | `InvalidValueException`          | 422    |
-| Forbidden transition, business rule violated | `InvalidDataException` subclass  | 422    |
-| Uniqueness violated                          | `AlreadyExistException` subclass | 409    |
-| Aggregate not found / ID that cannot match   | `NotFoundException` subclass     | 404    |
-| Anything else (bug, infrastructure failure)  | —                                | 500    |
+| Situation                                    | Raised by                           | Status |
+| -------------------------------------------- | ----------------------------------- | ------ |
+| Body not parseable                           | Serializer                          | 400    |
+| Missing / blank / malformed field            | Input DTO constraints (ADR 0007)    | 422    |
+| Value Object invariant broken                | `InvalidValueException`             | 422    |
+| Forbidden transition, business rule violated | `InvalidDataException` subclass     | 422    |
+| Uniqueness violated                          | `AlreadyExistException` subclass    | 409    |
+| Aggregate not found / ID that cannot match   | `NotFoundException` subclass        | 404    |
+| Too many failed attempts in a row            | `TooManyAttemptsException` subclass | 429    |
+| Anything else (bug, infrastructure failure)  | —                                   | 500    |
 
 ### Guards
 

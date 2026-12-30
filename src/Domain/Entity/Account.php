@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Entity;
 
+use App\Domain\Exception\Account\IdentityChecksSuspendedException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Account\AccountStatus;
@@ -21,6 +22,10 @@ use App\Domain\ValueObject\Shared\LanguageCode;
  */
 final class Account
 {
+    /** After this many failed identity checks in a row, the next ones are refused for a while. */
+    public const int MAX_FAILED_CHECKS = 5;
+    public const int CHECKS_SUSPENDED_FOR_MINUTES = 15;
+
     /** Concurrency token: the persistence layer increments it on each write and refuses a write made on a stale copy (ADR 0024). */
     private int $version = 1;
 
@@ -42,6 +47,11 @@ final class Account
 
     /** The last time step accepted, so that a one-time password is never used twice. */
     private int $lastTotpStep = 0;
+
+    /** Wrong codes or passwords given in a row by a session that already knew the password. */
+    private int $failedIdentityChecks = 0;
+
+    private ?\DateTimeImmutable $identityChecksSuspendedUntil = null;
 
     private function __construct(
         private AccountId $id,
@@ -113,6 +123,38 @@ final class Account
         $this->pendingTotpSecret = null;
         $this->recoveryCodes = null;
         $this->lastTotpStep = 0;
+        $this->identityCheckPassed();
+    }
+
+    /**
+     * To call before each check of a code or of the current password: while the checks are suspended,
+     * even the right answer is refused, otherwise it could still be guessed.
+     *
+     * @throws IdentityChecksSuspendedException
+     */
+    public function assertIdentityChecksOpen(\DateTimeImmutable $now): void
+    {
+        if (null !== $this->identityChecksSuspendedUntil && $now < $this->identityChecksSuspendedUntil) {
+            throw IdentityChecksSuspendedException::forMinutes(self::CHECKS_SUSPENDED_FOR_MINUTES);
+        }
+    }
+
+    /**
+     * Counts a wrong answer. From the last one allowed, every new wrong answer suspends the checks
+     * again: only a right answer starts the count over, not the time that passes.
+     */
+    public function identityCheckFailed(\DateTimeImmutable $now): void
+    {
+        ++$this->failedIdentityChecks;
+        if ($this->failedIdentityChecks >= self::MAX_FAILED_CHECKS) {
+            $this->identityChecksSuspendedUntil = $now->modify(\sprintf('+%d minutes', self::CHECKS_SUSPENDED_FOR_MINUTES));
+        }
+    }
+
+    public function identityCheckPassed(): void
+    {
+        $this->failedIdentityChecks = 0;
+        $this->identityChecksSuspendedUntil = null;
     }
 
     /**

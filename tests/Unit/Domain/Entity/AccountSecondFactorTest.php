@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Domain\Entity;
 
 use App\Domain\Entity\Account;
+use App\Domain\Exception\Account\IdentityChecksSuspendedException;
 use App\Domain\Exception\InvalidValueException;
 use App\Domain\ValueObject\Account\AccountId;
 use App\Domain\ValueObject\Account\PasswordHash;
@@ -53,6 +54,39 @@ final class AccountSecondFactorTest extends TestCase
         self::assertFalse($account->useRecoveryCode('AAAAA-BBBBB'));
         self::assertFalse($account->useRecoveryCode('ZZZZZ-ZZZZZ'));
         self::assertSame(1, $account->recoveryCodesLeft());
+    }
+
+    public function testWrongAnswersInARowSuspendTheChecksForAWhile(): void
+    {
+        $account = self::active();
+        $now = new \DateTimeImmutable('2026-12-30 10:00');
+        for ($i = 1; $i < Account::MAX_FAILED_CHECKS; ++$i) {
+            $account->identityCheckFailed($now);
+        }
+        $account->assertIdentityChecksOpen($now);
+        $account->identityCheckFailed($now);
+        self::assertTrue(self::suspended($account, $now));
+        self::assertTrue(self::suspended($account, $now->modify('+14 minutes')));
+
+        $later = $now->modify('+15 minutes');
+        self::assertFalse(self::suspended($account, $later));
+        $account->identityCheckFailed($later);
+        self::assertTrue(self::suspended($account, $later), 'Time alone does not give five new attempts.');
+
+        $account->identityCheckPassed();
+        $account->identityCheckFailed($later);
+        self::assertFalse(self::suspended($account, $later), 'A right answer starts the count over.');
+    }
+
+    private static function suspended(Account $account, \DateTimeImmutable $now): bool
+    {
+        try {
+            $account->assertIdentityChecksOpen($now);
+        } catch (IdentityChecksSuspendedException) {
+            return true;
+        }
+
+        return false;
     }
 
     public function testRemovingTheSecondFactorForgetsItsSecretAndCodes(): void

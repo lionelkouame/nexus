@@ -26,6 +26,12 @@
                 <option name="default">0</option>
             </options>
         </field>
+        <field name="failedIdentityChecks" type="integer">
+            <options>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="identityChecksSuspendedUntil" type="datetime_immutable" nullable="true"/>
         <field name="sessionGeneration" type="integer">
             <options>
                 <option name="default">0</option>
