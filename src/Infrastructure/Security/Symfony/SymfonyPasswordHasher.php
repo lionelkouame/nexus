@@ -23,4 +23,9 @@ final readonly class SymfonyPasswordHasher implements PasswordHasherInterface
     {
         return new PasswordHash($this->factory->getPasswordHasher(SecurityUser::class)->hash($password->value()));
     }
+
+    public function verify(PasswordHash $hash, #[\SensitiveParameter] string $password): bool
+    {
+        return $this->factory->getPasswordHasher(SecurityUser::class)->verify($hash->value(), $password);
+    }
 }

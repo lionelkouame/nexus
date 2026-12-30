@@ -17,4 +17,10 @@ interface PasswordHasherInterface
      * @throws InvalidValueException when the hasher produced nothing
      */
     public function hash(PlainPassword $password): PasswordHash;
+
+    /**
+     * Whether the text is the password the hash was made from. It is a plain string: what a person
+     * types is not always a valid password.
+     */
+    public function verify(PasswordHash $hash, #[\SensitiveParameter] string $password): bool;
 }

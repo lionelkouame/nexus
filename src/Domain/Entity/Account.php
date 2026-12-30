@@ -88,6 +88,11 @@ final class Account
         ++$this->sessionGeneration;
     }
 
+    public function changePassword(PasswordHash $passwordHash): void
+    {
+        $this->passwordHash = $passwordHash;
+    }
+
     public function sessionGeneration(): int
     {
         return $this->sessionGeneration;

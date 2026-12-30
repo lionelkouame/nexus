@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
+use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Account\ChangePasswordProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Account\RegisterAccountProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Account\ReviewAccountProcessor;
 use App\Infrastructure\Presentation\ApiPlatform\V1\State\Processor\Account\RevokeSessionsProcessor;
@@ -53,6 +54,16 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\Account\MeProv
             read: false,
             deserialize: false,
             processor: RevokeSessionsProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/me/password',
+            openapi: new Operation(tags: self::TAGS, summary: 'Change my password, with the current one; my other sessions are closed'),
+            status: 200,
+            security: "is_granted('ROLE_USER')",
+            input: ChangePasswordInput::class,
+            output: AccountOutput::class,
+            read: false,
+            processor: ChangePasswordProcessor::class,
         ),
         new Get(
             uriTemplate: '/me',

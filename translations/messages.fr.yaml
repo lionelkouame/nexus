@@ -183,6 +183,7 @@ decision:
         habilitation_changed: Rôle modifié
         habilitation_revoked: Rôle retiré
         sessions_revoked: Sessions fermées
+        password_changed: Mot de passe modifié
         second_factor_reset: Double authentification réinitialisée
         second_factor_activated: Double authentification activée
         second_factor_deactivated: Double authentification désactivée
@@ -746,6 +747,14 @@ media:
     upload: Téléverser
     uploaded: L'image a été ajoutée à la médiathèque.
     none: La médiathèque est vide.
+password:
+    title: Changer mon mot de passe
+    intro: Vos autres sessions ouvertes seront fermées ; celle-ci continue.
+    current: Mot de passe actuel
+    new: Nouveau mot de passe
+    repeat: Répéter le nouveau mot de passe
+    submit: Changer le mot de passe
+    changed: Le mot de passe a été changé ; vos autres sessions sont fermées.
 second_factor:
     title: Double authentification
     mandatory_notice: La double authentification est obligatoire pour administrer la plateforme ou une structure et pour exercer un pouvoir reçu par mandat ou par délégation. Tant qu'elle n'est pas active, ces droits restent en attente.
