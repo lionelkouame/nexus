@@ -23,14 +23,15 @@ avec l'upstream.
 2. [Using Symfony Docker with an existing project](existing-project.md)
 3. [Support for extra services](extra-services.md)
 4. [Deploying in production](production.md)
-5. [Debugging with Xdebug](xdebug.md)
-6. [TLS Certificates](tls.md)
-7. [Using MySQL instead of PostgreSQL](mysql.md)
-8. [Using Alpine Linux instead of Debian](alpine.md)
-9. [Using a Makefile](makefile.md) — le template fournit déjà un `Makefile`
-10. [Updating the template](updating.md) — voir aussi [template/updating.md](template/updating.md)
-11. [Using coding agents](agents.md)
-12. [Troubleshooting](troubleshooting.md)
+5. [Backups, migrations and monitoring (in French)](backups.md)
+6. [Debugging with Xdebug](xdebug.md)
+7. [TLS Certificates](tls.md)
+8. [Using MySQL instead of PostgreSQL](mysql.md)
+9. [Using Alpine Linux instead of Debian](alpine.md)
+10. [Using a Makefile](makefile.md) — le template fournit déjà un `Makefile`
+11. [Updating the template](updating.md) — voir aussi [template/updating.md](template/updating.md)
+12. [Using coding agents](agents.md)
+13. [Troubleshooting](troubleshooting.md)
 
 ## 🧪 Tester l'API à la main
 
