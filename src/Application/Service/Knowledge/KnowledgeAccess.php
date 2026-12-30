@@ -14,9 +14,10 @@ use App\Domain\ValueObject\Habilitation\HabilitationRole;
 use App\Domain\ValueObject\Knowledge\KnowledgeArticleId;
 
 /**
- * Reading and qualification rules of knowledge articles. The author and the coordinators of the
- * article's structure always read it; others read it once validated, according to the level at
- * which it is actually diffused (outside its structure only once that diffusion is authorised).
+ * Reading and qualification rules of knowledge articles. The author, as long as they keep the
+ * rights of a member in the article's structure, and its coordinators always read it; others read it
+ * once validated, according to the level at which it is actually diffused (outside its structure only
+ * once that diffusion is authorised).
  * Administering the platform opens no article: only a habilitation does.
  */
 final readonly class KnowledgeAccess
@@ -28,7 +29,7 @@ final readonly class KnowledgeAccess
 
     public function canRead(?Account $reader, KnowledgeArticle $article): bool
     {
-        if (null !== $reader && ($article->isWrittenBy($reader->id()) || $this->canCurate($reader, $article))) {
+        if ($this->canEdit($reader, $article)) {
             return true;
         }
         $level = $article->effectiveLevel();
@@ -68,11 +69,20 @@ final readonly class KnowledgeAccess
     }
 
     /**
+     * Having written the article gives rights on it only while the author keeps those of a member in
+     * its structure: a suspended or ended membership, or a withdrawn role, takes them away.
+     */
+    private function isActiveAuthor(Account $reader, KnowledgeArticle $article): bool
+    {
+        return $article->isWrittenBy($reader->id()) && $this->accessControl->has($reader, $article->structureId(), HabilitationRole::Member);
+    }
+
+    /**
      * The author and the coordinators of the structure edit (rewrite, classify) the article.
      */
     public function canEdit(?Account $reader, KnowledgeArticle $article): bool
     {
-        return null !== $reader && ($article->isWrittenBy($reader->id()) || $this->canCurate($reader, $article));
+        return null !== $reader && ($this->isActiveAuthor($reader, $article) || $this->canCurate($reader, $article));
     }
 
     /**
@@ -91,9 +101,10 @@ final readonly class KnowledgeAccess
         }
         $curator = $this->canCurate($reader, $article);
         $author = $article->isWrittenBy($reader->id());
+        $activeAuthor = $this->isActiveAuthor($reader, $article);
 
         return array_values(array_filter($enabled, static fn (string $transition): bool => match ($transition) {
-            'submit' => $author || $curator,
+            'submit' => $activeAuthor || $curator,
             'validate' => $curator && !$author,
             default => $curator,
         }));

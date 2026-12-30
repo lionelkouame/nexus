@@ -63,3 +63,21 @@ Fonctionnalité: L'adhésion est distincte de l'habilitation
       {"category": "expert_volunteer"}
       """
     Alors le code de réponse est 403
+
+  Scénario: Une autrice dont l'adhésion prend fin ne lit plus sa fiche en préparation
+    Étant donné je suis connecté en tant que "lea@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/knowledge-articles" avec le corps :
+      """
+      {"structureId": "{structure_ADESS_FR}", "title": "Astreinte", "content": "Numéros d'astreinte.", "level": "structure"}
+      """
+    Et je mémorise "id" sous "fiche"
+    Et j'envoie une requête "GET" sur "/api/v1/me/memberships"
+    Et je mémorise "0.id" sous "adhesion"
+    Et je suis connecté en tant que "chef@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/memberships/{adhesion}/changes" avec le corps :
+      """
+      {"status": "ended"}
+      """
+    Étant donné je suis connecté en tant que "lea@adess.test"
+    Quand j'envoie une requête "GET" sur "/api/v1/knowledge-articles/{fiche}"
+    Alors le code de réponse est 404
