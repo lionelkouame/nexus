@@ -13,6 +13,7 @@ use App\Application\UseCase\Account\GetAccount\GetAccountUseCase;
 use App\Application\UseCase\Account\ProposeSecondFactor\ProposeSecondFactorRequest;
 use App\Application\UseCase\Account\ProposeSecondFactor\ProposeSecondFactorUseCase;
 use App\Domain\Exception\DomainException;
+use App\Infrastructure\Security\Symfony\CurrentSession;
 use App\Infrastructure\Security\Symfony\CurrentUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,6 +34,7 @@ final class MySecondFactorController extends AbstractController
         private readonly ActivateSecondFactorUseCase $activate,
         private readonly DeactivateSecondFactorUseCase $deactivate,
         private readonly CurrentUser $currentUser,
+        private readonly CurrentSession $currentSession,
     ) {}
 
     #[Route('/mon-espace/double-authentification', name: 'my_second_factor', methods: ['GET', 'POST'])]
@@ -49,9 +51,11 @@ final class MySecondFactorController extends AbstractController
                         break;
                     case 'activate':
                         $view = ['recoveryCodes' => $this->activate->execute(new ActivateSecondFactorRequest($actorId, $code))->readModel->codes];
+                        $this->currentSession->goOn();
                         break;
                     case 'deactivate':
                         $this->deactivate->execute(new DeactivateSecondFactorRequest($actorId, $code));
+                        $this->currentSession->goOn();
                         $this->addFlash('success', 'second_factor.deactivated');
                         break;
                 }

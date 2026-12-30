@@ -184,6 +184,8 @@ decision:
         habilitation_revoked: Rôle retiré
         sessions_revoked: Sessions fermées
         second_factor_reset: Double authentification réinitialisée
+        second_factor_activated: Double authentification activée
+        second_factor_deactivated: Double authentification désactivée
         exceptional_access_requested: Accès exceptionnel demandé
         exceptional_access_approved: Accès exceptionnel approuvé
         exceptional_access_rejected: Accès exceptionnel refusé

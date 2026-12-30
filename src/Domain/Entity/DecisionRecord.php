@@ -55,6 +55,22 @@ final class DecisionRecord
         return new self($id, DecisionKind::SecondFactorReset, $accountId, null, null, null, $decidedBy, $now);
     }
 
+    /**
+     * The person activated their second factor themselves, which closed their other sessions.
+     */
+    public static function secondFactorActivated(DecisionRecordId $id, AccountId $accountId, \DateTimeImmutable $now): self
+    {
+        return new self($id, DecisionKind::SecondFactorActivated, $accountId, null, null, null, $accountId, $now);
+    }
+
+    /**
+     * The person deactivated their second factor themselves, which closed their other sessions.
+     */
+    public static function secondFactorDeactivated(DecisionRecordId $id, AccountId $accountId, \DateTimeImmutable $now): self
+    {
+        return new self($id, DecisionKind::SecondFactorDeactivated, $accountId, null, null, null, $accountId, $now);
+    }
+
     public static function membershipDecided(DecisionRecordId $id, AccountId $accountId, StructureId $structureId, bool $accepted, AccountId $decidedBy, \DateTimeImmutable $now): self
     {
         return new self($id, $accepted ? DecisionKind::MembershipAccepted : DecisionKind::MembershipRejected, $accountId, $structureId, null, null, $decidedBy, $now);
