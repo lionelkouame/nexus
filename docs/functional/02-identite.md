@@ -41,9 +41,10 @@
   l'organisation : la plateforme ne l'impose pas.
 - **Déconnexion à distance.** Depuis « Mon espace », un membre ferme toutes ses sessions ouvertes
   (« Se déconnecter de tous mes appareils ») ; un administrateur de la plateforme ferme celles d'un
-  compte (« Fermer ses sessions », ou `POST /api/v1/accounts/{id}/sessions/revoke`). Toute session
-  ouverte avant la fermeture est refusée à sa requête suivante, pages comme API. La suspension d'un
-  compte ferme aussi ses sessions : une réintégration ne les rouvre pas. Chaque fermeture figure
+  compte (« Fermer ses sessions », ou `POST /api/v1/accounts/{id}/sessions/revoke`). **Activer ou
+  désactiver la double authentification ferme les autres sessions du compte** ; celle qui a fait le
+  changement continue. Toute session ouverte avant la fermeture est refusée à sa requête suivante,
+  pages comme API. La suspension d'un compte ferme aussi ses sessions : une réintégration ne les rouvre pas. Chaque fermeture figure
   dans l'historique des décisions du compte. Le retrait d'une habilitation, lui, est effectif dès la
   requête suivante sans fermer la session : les droits sont vérifiés à chaque requête.
 

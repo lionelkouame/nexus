@@ -10,6 +10,7 @@ use App\Application\UseCase\Account\ActivateSecondFactor\ActivateSecondFactorReq
 use App\Application\UseCase\Account\ActivateSecondFactor\ActivateSecondFactorUseCase;
 use App\Infrastructure\Presentation\ApiPlatform\V1\Resource\Account\RecoveryCodesOutput;
 use App\Infrastructure\Presentation\ApiPlatform\V1\Resource\Account\SecondFactorCodeInput;
+use App\Infrastructure\Security\Symfony\CurrentSession;
 use App\Infrastructure\Security\Symfony\CurrentUser;
 
 /**
@@ -20,6 +21,7 @@ final readonly class ActivateSecondFactorProcessor implements ProcessorInterface
     public function __construct(
         private ActivateSecondFactorUseCase $useCase,
         private CurrentUser $currentUser,
+        private CurrentSession $currentSession,
     ) {}
 
     /**
@@ -27,6 +29,9 @@ final readonly class ActivateSecondFactorProcessor implements ProcessorInterface
      */
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): RecoveryCodesOutput
     {
-        return new RecoveryCodesOutput($this->useCase->execute(new ActivateSecondFactorRequest($this->currentUser->id(), $data->code))->readModel->codes);
+        $codes = $this->useCase->execute(new ActivateSecondFactorRequest($this->currentUser->id(), $data->code))->readModel->codes;
+        $this->currentSession->goOn();
+
+        return new RecoveryCodesOutput($codes);
     }
 }

@@ -19,6 +19,8 @@ enum DecisionKind: string
     case AccountReinstated = 'account_reinstated';
     case SessionsRevoked = 'sessions_revoked';
     case SecondFactorReset = 'second_factor_reset';
+    case SecondFactorActivated = 'second_factor_activated';
+    case SecondFactorDeactivated = 'second_factor_deactivated';
     case MembershipAccepted = 'membership_accepted';
     case MembershipRejected = 'membership_rejected';
     case MembershipCategoryChanged = 'membership_category_changed';

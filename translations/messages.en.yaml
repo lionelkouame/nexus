@@ -184,6 +184,8 @@ decision:
         habilitation_revoked: Role withdrawn
         sessions_revoked: Sessions closed
         second_factor_reset: Two-factor authentication reset
+        second_factor_activated: Two-factor authentication activated
+        second_factor_deactivated: Two-factor authentication deactivated
         exceptional_access_requested: Exceptional access requested
         exceptional_access_approved: Exceptional access approved
         exceptional_access_rejected: Exceptional access rejected
@@ -365,9 +367,9 @@ notification:
         contribution_validated: "Your contribution to the mission “%subject%” has been validated."
         mission_due_soon: "The mission “%subject%” is due soon."
         plan_reminder: 'Something is waiting for you in the improvement plan of "%subject%".'
-        expertise_updated: "A request for expertise from \"%subject%\" has an answer or a new status."
-        mission_withdrawal: "Someone withdrew from the mission \"%subject%\"."
-        mission_released: "You are no longer assigned to the mission \"%subject%\"."
+        expertise_updated: 'A request for expertise from "%subject%" has an answer or a new status.'
+        mission_withdrawal: 'Someone withdrew from the mission "%subject%".'
+        mission_released: 'You are no longer assigned to the mission "%subject%".'
 preference:
     title: My preferences
     help: Quiet hours are UTC hours (0 to 23); leave them empty to have none.

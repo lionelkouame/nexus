@@ -10,6 +10,7 @@ use App\Application\UseCase\Account\DeactivateSecondFactor\DeactivateSecondFacto
 use App\Application\UseCase\Account\DeactivateSecondFactor\DeactivateSecondFactorUseCase;
 use App\Infrastructure\Presentation\ApiPlatform\V1\Resource\Account\AccountOutput;
 use App\Infrastructure\Presentation\ApiPlatform\V1\Resource\Account\SecondFactorCodeInput;
+use App\Infrastructure\Security\Symfony\CurrentSession;
 use App\Infrastructure\Security\Symfony\CurrentUser;
 
 /**
@@ -20,6 +21,7 @@ final readonly class DeactivateSecondFactorProcessor implements ProcessorInterfa
     public function __construct(
         private DeactivateSecondFactorUseCase $useCase,
         private CurrentUser $currentUser,
+        private CurrentSession $currentSession,
     ) {}
 
     /**
@@ -27,6 +29,9 @@ final readonly class DeactivateSecondFactorProcessor implements ProcessorInterfa
      */
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): AccountOutput
     {
-        return AccountOutput::fromReadModel($this->useCase->execute(new DeactivateSecondFactorRequest($this->currentUser->id(), $data->code))->readModel);
+        $account = $this->useCase->execute(new DeactivateSecondFactorRequest($this->currentUser->id(), $data->code))->readModel;
+        $this->currentSession->goOn();
+
+        return AccountOutput::fromReadModel($account);
     }
 }
