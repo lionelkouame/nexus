@@ -183,6 +183,7 @@ decision:
         habilitation_changed: Role changed
         habilitation_revoked: Role withdrawn
         sessions_revoked: Sessions closed
+        password_changed: Password changed
         second_factor_reset: Two-factor authentication reset
         second_factor_activated: Two-factor authentication activated
         second_factor_deactivated: Two-factor authentication deactivated
@@ -746,6 +747,14 @@ media:
     upload: Upload
     uploaded: The image was added to the media library.
     none: The media library is empty.
+password:
+    title: Change my password
+    intro: Your other open sessions will be closed; this one goes on.
+    current: Current password
+    new: New password
+    repeat: Repeat the new password
+    submit: Change the password
+    changed: The password has been changed; your other sessions are closed.
 second_factor:
     title: Two-factor authentication
     mandatory_notice: Two-factor authentication is mandatory to administer the platform or a structure and to exercise a power held by mandate or by delegation. Until it is active, these rights wait.

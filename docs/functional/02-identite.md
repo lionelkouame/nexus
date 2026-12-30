@@ -39,6 +39,11 @@
   (TOTP, codes de secours, vérification en deux étapes à la connexion) sont conservés. La
   séparation entre compte privilégié et compte d'usage courant d'une même personne relève de
   l'organisation : la plateforme ne l'impose pas.
+- **Changement de mot de passe** (`/fr/mon-espace/mot-de-passe`, `POST /api/v1/me/password`). Une
+  personne change son mot de passe en donnant l'actuel. Ses autres sessions se ferment, celle qui a
+  fait le changement continue, et le changement figure dans l'historique des décisions, sans aucun
+  mot de passe. Les mots de passe actuels faux comptent avec les codes faux : après cinq de suite,
+  la vérification est suspendue 15 minutes.
 - **Déconnexion à distance.** Depuis « Mon espace », un membre ferme toutes ses sessions ouvertes
   (« Se déconnecter de tous mes appareils ») ; un administrateur de la plateforme ferme celles d'un
   compte (« Fermer ses sessions », ou `POST /api/v1/accounts/{id}/sessions/revoke`). **Activer ou

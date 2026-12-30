@@ -48,6 +48,14 @@ final class DecisionRecord
     }
 
     /**
+     * The person changed their password themselves, which closed their other sessions.
+     */
+    public static function passwordChanged(DecisionRecordId $id, AccountId $accountId, \DateTimeImmutable $now): self
+    {
+        return new self($id, DecisionKind::PasswordChanged, $accountId, null, null, null, $accountId, $now);
+    }
+
+    /**
      * A platform administrator removed the second factor of an account (lost device), at the request of its owner.
      */
     public static function secondFactorReset(DecisionRecordId $id, AccountId $accountId, AccountId $decidedBy, \DateTimeImmutable $now): self
