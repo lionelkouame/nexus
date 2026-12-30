@@ -9,6 +9,7 @@ use ApiPlatform\Test\Client;
 use App\Infrastructure\Persistence\Doctrine\Fixtures\DemoImages;
 use App\Tests\Api\AuthenticationTrait;
 use App\Tests\Api\DatabaseResetTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class PublicationMediaApiTest extends ApiTestCase
 {
@@ -48,6 +49,39 @@ final class PublicationMediaApiTest extends ApiTestCase
         self::assertSame([$media['id']], array_column($library, 'id'));
         $client->request('GET', "/api/v1/structures/{$network['france']}/media", ['headers' => self::json()]);
         self::assertResponseStatusCodeSame(403);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function photos(): iterable
+    {
+        yield 'JPEG' => ['photo.jpg'];
+        yield 'PNG' => ['photo.png'];
+        yield 'WebP' => ['photo.webp'];
+        yield 'GIF' => ['animation.gif'];
+    }
+
+    #[DataProvider('photos')]
+    public function testAnImageIsServedWithoutTheDataItsFileCarried(string $file): void
+    {
+        $client = static::createClient();
+        $network = self::network();
+        self::signedInAs($client, 'coord@adess.test');
+        self::habilitations()->grant('coord@adess.test', $network['belgium'], 'coordinator');
+        $original = (string) file_get_contents(\dirname(__DIR__, 2).'/Fixtures/Media/'.$file);
+
+        $media = self::upload($client, $network['belgium'], $file, base64_encode($original), 'Une photo');
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame([12, 8], [$media['width'], $media['height']]);
+        self::assertIsString($media['url']);
+        $served = $client->request('GET', $media['url'])->getContent();
+        self::assertStringContainsString('CANARY', $original);
+        self::assertStringNotContainsString('CANARY', $served);
+        self::assertSame(\strlen($served), $media['bytes'] ?? \strlen($served));
+
+        self::upload($client, $network['belgium'], $file, base64_encode(substr($original, 0, -40)), 'Une photo coupée');
+        self::assertResponseStatusCodeSame(422);
     }
 
     public function testArticlesAreWrittenInBlocksWithACoverAndAnExcerpt(): void
