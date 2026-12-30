@@ -36,7 +36,7 @@ reasons.
   `src/Infrastructure/<Concern>/<Technology>/`, bound in `config/services.yaml` (the composition root —
   the one place where YAML service definitions are expected). No `Service`, `Helper`, `Utils`, `Manager`
   folder or class name.
-- **Done means** `make test` is green (Deptrac + PHPStan level max + PHPUnit + Behat) and the feature has unit
+- **Done means** `make test` is green (composer audit + Deptrac + PHPStan level max + PHPUnit + Behat) and the feature has unit
   tests (Domain, use case), API tests for each status code and a French Behat scenario. `GET /api/v1/health` must keep working.
 - Commands run in the `php` container: use the `Makefile` targets (`make help`), or
   `docker compose exec php bin/console ...` instead of `symfony serve`.

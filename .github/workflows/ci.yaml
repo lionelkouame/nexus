@@ -49,6 +49,8 @@ jobs:
         run: curl -v --insecure --fail-with-body https://localhost/api/v1/health
       - name: Check Mercure reachability
         run: curl -vI --insecure --fail-with-body https://localhost/.well-known/mercure?match=test
+      - name: Composer audit (known vulnerabilities of the locked dependencies)
+        run: docker compose exec -T php composer audit --locked --abandoned=report
       - name: Deptrac (Clean Architecture dependency rule)
         run: docker compose exec -T php vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
       - name: PHPStan

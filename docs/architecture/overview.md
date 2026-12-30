@@ -199,10 +199,11 @@ Exemple : « passer une commande » (`POST /api/v1/orders`).
 
 | Outil    | Commande       | Vérifie                                                                    |
 | -------- | -------------- | -------------------------------------------------------------------------- |
+| Composer | `make audit`   | Aucune faille connue dans les dépendances verrouillées                     |
 | Deptrac  | `make deptrac` | Règle de dépendance entre couches                                          |
 | PHPStan  | `make phpstan` | Niveau max sur `src/` et `tests/`, génériques, exceptions métier déclarées |
 | PHPUnit  | `make phpunit` | Tests unitaires, d'architecture, d'intégration et API                      |
 | Doctrine | `make test-db` | Base de test reconstruite par les migrations + `doctrine:schema:validate`  |
-| Tout     | `make test`    | Les quatre ci-dessus — lancé aussi par le hook pre-commit et la CI         |
+| Tout     | `make test`    | Les cinq ci-dessus — lancé aussi par le hook pre-commit et la CI           |
 
 Détails : [ADR 0016](adr/0016-quality-gate.md).

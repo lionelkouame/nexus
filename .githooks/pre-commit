@@ -2,7 +2,7 @@
 # Shared pre-commit hook, enabled with `make setup-hooks`.
 # Bypass exceptionally with `git commit --no-verify`.
 
-echo "🔍 [pre-commit] Running the quality gate (Deptrac + PHPStan + PHPUnit)..."
+echo "🔍 [pre-commit] Running the quality gate (audit + Deptrac + PHPStan + PHPUnit + Behat)..."
 
 if ! make test; then
 	echo ""
