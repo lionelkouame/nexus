@@ -81,3 +81,38 @@ Fonctionnalité: L'adhésion est distincte de l'habilitation
     Étant donné je suis connecté en tant que "lea@adess.test"
     Quand j'envoie une requête "GET" sur "/api/v1/knowledge-articles/{fiche}"
     Alors le code de réponse est 404
+
+  Scénario: Un ancien administrateur qui revient redevient membre, sans son ancien rôle
+    Étant donné les comptes suivants existent :
+      | email           | nom        | statut |
+      | marc@adess.test | Marc Ancien | actif |
+    Et les habilitations suivantes existent :
+      | email           | structure | rôle           |
+      | marc@adess.test | ADESS-FR  | administrateur |
+    Et je suis connecté en tant que "marc@adess.test"
+    Et j'envoie une requête "GET" sur "/api/v1/me/memberships"
+    Et je mémorise "0.id" sous "adhesion"
+    Et je suis connecté en tant que "chef@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/memberships/{adhesion}/changes" avec le corps :
+      """
+      {"status": "ended"}
+      """
+    Et je suis connecté en tant que "marc@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/structures/{structure_ADESS_FR}/applications" avec le corps :
+      """
+      {"motivation": "Je reviens aider."}
+      """
+    Et je mémorise "id" sous "retour"
+    Et je suis connecté en tant que "chef@adess.test"
+    Et j'envoie une requête "POST" sur "/api/v1/applications/{retour}/decision" avec le corps :
+      """
+      {"decision": "accept"}
+      """
+    Étant donné je suis connecté en tant que "marc@adess.test"
+    Quand j'envoie une requête "GET" sur "/api/v1/structures/{structure_ADESS_FR}/studies"
+    Alors le code de réponse est 200
+    Quand j'envoie une requête "GET" sur "/api/v1/structures/{structure_ADESS_FR}/memberships"
+    Alors le code de réponse est 403
+    Étant donné je suis connecté en tant que "chef@adess.test"
+    Quand je visite la page "/fr/structures/{structure_ADESS_FR}/historique"
+    Alors je vois "Marc Ancien"

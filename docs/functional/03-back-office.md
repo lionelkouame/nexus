@@ -7,7 +7,9 @@
   (`/fr/structures/{id}/adhesions`).
 - **Adhésion distincte de l'habilitation** (LOT 01, étape 3) : l'acceptation crée une
   **adhésion** active, catégorie « bénévole », datée du jour, et l'accès de membre existant dans la
-  structure. Tout autre rôle (coordinateur, administrateur) reste une décision séparée.
+  structure. Tout autre rôle (coordinateur, administrateur) reste une décision séparée. Un ancien
+  membre qui revient ne retrouve pas le rôle qu'il tenait avant la suspension ou la fin de son
+  adhésion : il redevient membre, et le changement de rôle figure dans l'historique des décisions.
   - **Catégories** : bénévole, bénévole expert, bienfaiteur personne physique, bienfaiteur
     personne morale, membre d'honneur.
   - **Statuts** : active, suspendue, terminée. Une adhésion terminée ne change plus ; revenir
