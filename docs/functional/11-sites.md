@@ -46,6 +46,9 @@
   images (404 sinon). Les fichiers sont rangés **hors du répertoire public**, dans `MEDIA_DIRECTORY`
   (`var/media` par défaut, à rendre persistant en production), derrière le port
   `MediaStorageInterface`, remplaçable par un stockage objet.
+  À l'envoi, l'image est débarrassée de ce que son fichier dit de la personne qui l'a prise : lieu,
+  date, appareil, auteur, commentaires, aperçus. L'image elle-même ne change pas, et l'orientation
+  des photos JPEG et PNG est gardée. Un fichier abîmé ou incomplet est refusé (422).
 - **Diffusion des images** (`/media/{année}/{mois}/{fichier}`) : l'application sert chaque fichier
   après contrôle. Une image montrée par un article **en ligne** de sa structure (image à la une ou
   bloc) est publique ; toute autre image n'est visible que des **coordinateurs de sa structure**.

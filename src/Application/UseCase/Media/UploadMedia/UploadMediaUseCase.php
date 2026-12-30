@@ -15,6 +15,7 @@ use App\Domain\Exception\Structure\StructureNotFoundException;
 use App\Domain\Port\Clock\ClockInterface;
 use App\Domain\Port\Identity\IdGeneratorInterface;
 use App\Domain\Port\Identity\IdValidatorInterface;
+use App\Domain\Port\Media\ImagePreparationInterface;
 use App\Domain\Port\Media\MediaStorageInterface;
 use App\Domain\Port\Repository\MediaRepositoryInterface;
 use App\Domain\Port\Repository\StructureRepositoryInterface;
@@ -25,7 +26,8 @@ use App\Domain\ValueObject\Shared\Label;
 use App\Domain\ValueObject\Structure\StructureId;
 
 /**
- * A coordinator adds an image to the structure's media library, with its alternative text.
+ * A coordinator adds an image to the structure's media library, with its alternative text. The image
+ * is stored without what its file says about the person who took it (issue #167).
  *
  * @implements UseCaseInterface<UploadMediaRequest, UploadMediaResponse>
  */
@@ -36,6 +38,7 @@ final readonly class UploadMediaUseCase implements UseCaseInterface
         private StructureRepositoryInterface $structures,
         private MediaRepositoryInterface $media,
         private MediaStorageInterface $storage,
+        private ImagePreparationInterface $preparation,
         private IdGeneratorInterface $idGenerator,
         private IdValidatorInterface $idValidator,
         private ClockInterface $clock,
@@ -64,13 +67,14 @@ final readonly class UploadMediaUseCase implements UseCaseInterface
         $facts = $this->storage->inspect($request->contents);
         $type = Media::accept(\strlen($request->contents), $facts);
         \assert(null !== $facts);
+        $picture = $this->preparation->prepare($request->contents, $type);
         $media = Media::upload(
             MediaId::make($this->idGenerator->generate()),
             $structure->id(),
-            $this->storage->store($request->contents, $type->extension()),
+            $this->storage->store($picture, $type->extension()),
             $fileName,
             $type,
-            \strlen($request->contents),
+            \strlen($picture),
             $facts,
             $alt,
             $actor->id(),
