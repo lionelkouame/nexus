@@ -27,6 +27,8 @@ team's skills; server-rendered pages with Symfony UX keep a single PHP codebase.
 3. Every page is **localised**: routes are imported with a `/fr` and `/en` prefix
    (`config/routes.yaml`), texts live in `translations/messages.<locale>.yaml`, French is the default
    and fallback language. `/` redirects to the visitor's preferred language.
+   Turbo ignores a page answered to a form with a 200: `EventListener/TurboFormResponseListener` answers
+   it with a 422, the status Turbo displays, on every screen. Other clients keep the 200.
 4. Pages are tested with `WebTestCase` (`tests/Web/`) and with the French Behat steps of `WebContext`
    (ADR 0018).
 
