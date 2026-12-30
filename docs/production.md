@@ -140,6 +140,10 @@ Go to `https://your-domain-name.example.com` and enjoy!
 > for each deployment or rebuild your project with `--no-cache` option
 > to avoid cache issues.
 
+> [!IMPORTANT]
+>
+> Set up and try the [backups](backups.md) before entering real data.
+
 ## Disabling HTTPS
 
 Alternatively, if you don't want to expose an HTTPS server but only an HTTP one,
