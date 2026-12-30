@@ -44,6 +44,7 @@ services:
     App\Domain\Port\Security\PasswordHasherInterface: '@App\Infrastructure\Security\Symfony\SymfonyPasswordHasher'
     App\Domain\Port\Security\OneTimePasswordInterface: '@App\Infrastructure\Security\Totp\Rfc6238OneTimePassword'
     App\Domain\Port\Persistence\TransactionInterface: '@App\Infrastructure\Persistence\Doctrine\DoctrineTransaction'
+    App\Domain\Port\System\DatabaseProbeInterface: '@App\Infrastructure\Persistence\Doctrine\DoctrineDatabaseProbe'
     App\Domain\Port\Media\ImagePreparationInterface: '@App\Infrastructure\Media\Binary\BinaryImagePreparation'
     App\Domain\Port\Media\MediaStorageInterface: '@App\Infrastructure\Media\Filesystem\LocalMediaStorage'
     App\Domain\Port\Workflow\WorkflowEngineInterface: '@App\Infrastructure\Workflow\Symfony\SymfonyWorkflowEngine'

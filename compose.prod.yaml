@@ -1,5 +1,23 @@
 ---
-# Production environment override
+# Production environment override. The values without a default are required: Compose refuses to start
+# without them. The full list is in docs/production.md.
+x-app-environment: &app-environment
+  APP_SECRET: ${APP_SECRET:?required, see docs/production.md}
+  # The password goes into this URL: letters, digits, "-" and "_" only.
+  DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:?required, see docs/production.md}@database:5432/${POSTGRES_DB:-app}?serverVersion=${POSTGRES_VERSION:-16}&charset=${POSTGRES_CHARSET:-utf8}
+  DEFAULT_URI: ${DEFAULT_URI:-https://${SERVER_NAME:-localhost}}
+  MAILER_DSN: ${MAILER_DSN:?required, see docs/production.md}
+  MAILER_SENDER: ${MAILER_SENDER:?required, see docs/production.md}
+  CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^$$}
+  AI_PROVIDER: ${AI_PROVIDER:-disabled}
+  AI_API_KEY: ${AI_API_KEY:-}
+  AI_BASE_URL: ${AI_BASE_URL:-}
+  AI_MODEL: ${AI_MODEL:-}
+  GLOBAL_CRISIS_ACCESS: ${GLOBAL_CRISIS_ACCESS:-closed}
+  INTERNATIONAL_REPORTS_ACCESS: ${INTERNATIONAL_REPORTS_ACCESS:-closed}
+  COLLECTIVE_REPORT_THRESHOLD: ${COLLECTIVE_REPORT_THRESHOLD:-5}
+  MEDIA_DIRECTORY: /app/var/media
+
 services:
   php:
     image: ${IMAGES_PREFIX:-}app-php-prod
@@ -7,6 +25,54 @@ services:
       context: .
       target: frankenphp_prod
     environment:
-      APP_SECRET: ${APP_SECRET}
-      MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
+      <<: *app-environment
+      MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:?required, see docs/production.md}
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
+      MERCURE_JWT_SECRET: ${CADDY_MERCURE_JWT_SECRET}
+    volumes:
+      - media_data:/app/var/media
+      - share_data:/app/var/share
+    # Goes through the application down to the database: "unhealthy" when the database is stopped.
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "php",
+          "-r",
+          "exit(false === @file_get_contents('http://php/api/v1/health', context: stream_context_create(['http' => ['timeout' => 5]])) ? 1 : 0);",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  # The recurring jobs (ADR 0021): digests, reminders, scheduled publications. One instance only.
+  scheduler:
+    image: ${IMAGES_PREFIX:-}app-php-prod
+    restart: unless-stopped
+    # Not the entrypoint of the application: only the php service runs the migrations.
+    entrypoint: ["php", "bin/console"]
+    # It stops every hour and is started again, so that nothing grows forever in its memory.
+    command:
+      [
+        "messenger:consume",
+        "scheduler_default",
+        "--time-limit=3600",
+        "--memory-limit=256M",
+      ]
+    environment:
+      <<: *app-environment
+    volumes:
+      - media_data:/app/var/media
+      - share_data:/app/var/share
+    healthcheck:
+      disable: true
+    depends_on:
+      php:
+        condition: service_healthy
+
+volumes:
+  # The images sent to the media libraries.
+  media_data:
+  # The application cache that outlives a deployment: which jobs have already run.
+  share_data:

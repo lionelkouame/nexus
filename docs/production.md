@@ -84,15 +84,51 @@ and start the app in production mode:
 docker compose -f compose.yaml -f compose.prod.yaml build --pull --no-cache
 
 # Start container
-SERVER_NAME=your-domain-name.example.com \
-APP_SECRET=ChangeMe \
-CADDY_MERCURE_JWT_SECRET=ChangeThisMercureHubJWTSecretKey \
-docker compose -f compose.yaml -f compose.prod.yaml up --wait
+docker compose --env-file .env.prod.local -f compose.yaml -f compose.prod.yaml up --wait
 ```
 
-Be sure to replace `your-domain-name.example.com` with your actual domain name
-and to set the values of `APP_SECRET`, `CADDY_MERCURE_JWT_SECRET`
-to cryptographically secure random values.
+The settings are read from `.env.prod.local`, a file you create on the server (`chmod 600`) and never
+commit:
+
+```dotenv
+SERVER_NAME=your-domain-name.example.com
+APP_SECRET=...
+POSTGRES_PASSWORD=...
+CADDY_MERCURE_JWT_SECRET=...
+MAILER_DSN=smtp://user:password@smtp.example.com:587
+MAILER_SENDER=no-reply@example.com
+```
+
+Generate each secret with `openssl rand -hex 32`. These six values are required: Compose refuses to
+start without one of the last five.
+
+| Setting                                                | Default                 | Role                                                            |
+| ------------------------------------------------------ | ----------------------- | --------------------------------------------------------------- |
+| `DEFAULT_URI`                                          | `https://<SERVER_NAME>` | Address of the links in the emails                              |
+| `CORS_ALLOW_ORIGIN`                                    | none                    | Other sites allowed to call the API from a browser (expression) |
+| `AI_PROVIDER`, `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` | `disabled`              | AI provider (ADR 0022)                                          |
+| `GLOBAL_CRISIS_ACCESS`                                 | `closed`                | Only opened in an isolated environment with fictitious data     |
+| `INTERNATIONAL_REPORTS_ACCESS`                         | `closed`                | Collective reports of ADESS International                       |
+| `COLLECTIVE_REPORT_THRESHOLD`                          | `5`                     | Under this number of organisations, no figure is shown          |
+| `POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_VERSION`     | `app`, `app`, `16`      | Database                                                        |
+
+> [!WARNING]
+>
+> `POSTGRES_PASSWORD` is only read when the database is created. On an existing database, change it with
+> `ALTER USER` as well, otherwise the application is refused.
+
+What runs:
+
+- `php`: the application. It applies the migrations when it starts.
+- `scheduler`: the recurring jobs (digests, reminders, scheduled publications). Keep one instance only.
+- `database`: PostgreSQL. It starts again by itself after a crash or a reboot of the server.
+
+`docker compose ps` shows `php` as `unhealthy` when the database is stopped, and
+`GET /api/v1/health` then answers 503: point your monitoring at that address.
+
+What is kept from one deployment to the next is in the Docker volumes: `database_data`, `media_data`
+(images of the media libraries), `share_data`, `caddy_data` (certificates). `docker compose down` keeps
+them; `docker compose down --volumes` **deletes them**.
 
 Your server is up and running, and a HTTPS certificate has been automatically
 generated for you.
@@ -110,10 +146,7 @@ Alternatively, if you don't want to expose an HTTPS server but only an HTTP one,
 run the following command:
 
 ```console
-SERVER_NAME=:80 \
-APP_SECRET=ChangeMe \
-CADDY_MERCURE_JWT_SECRET=ChangeThisMercureHubJWTSecretKey \
-docker compose -f compose.yaml -f compose.prod.yaml up --wait
+SERVER_NAME=:80 docker compose --env-file .env.prod.local -f compose.yaml -f compose.prod.yaml up --wait
 ```
 
 ## Deploying on Multiple Nodes

@@ -9,6 +9,7 @@ use App\Domain\Exception\DomainException;
 use App\Domain\Exception\ForbiddenException;
 use App\Domain\Exception\InvalidDataException;
 use App\Domain\Exception\NotFoundException;
+use App\Domain\Exception\ServiceUnavailableException;
 use App\Domain\Exception\TooManyAttemptsException;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
@@ -36,6 +37,7 @@ final class BusinessExceptionListener
             $exception instanceof AlreadyExistException => 409,
             $exception instanceof InvalidDataException => 422,
             $exception instanceof TooManyAttemptsException => 429,
+            $exception instanceof ServiceUnavailableException => 503,
             default => 500,
         };
         $event->setThrowable(new HttpException($status, $exception->getMessage(), $exception));

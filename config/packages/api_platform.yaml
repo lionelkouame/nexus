@@ -25,6 +25,7 @@ api_platform:
         App\Domain\Exception\InvalidDataException: 422
         App\Domain\Exception\ForbiddenException: 403
         App\Domain\Exception\TooManyAttemptsException: 429
+        App\Domain\Exception\ServiceUnavailableException: 503
     defaults:
         # The session cookie authenticates API calls (POST /api/v1/auth/login, issue #17).
         stateless: false
