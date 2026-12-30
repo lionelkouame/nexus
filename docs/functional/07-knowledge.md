@@ -12,6 +12,10 @@
     seule ne suffit pas, et une adhésion suspendue ou terminée retire cet accès ;
   - **structure** : les membres de la structure de la fiche ;
   - **restreinte** : les coordinateurs et administrateurs de la structure, et l'auteur.
+- **Droits de l'auteur** : l'auteur lit, modifie, classe et soumet sa fiche tant qu'il garde les
+  droits de membre dans la structure de la fiche. Une adhésion suspendue ou terminée, ou un rôle
+  retiré, lui enlève ces droits comme aux autres ; la fiche reste à la structure. Il ne la lit plus
+  que si son niveau de diffusion l'ouvre à tous.
 - **Qualification, validation, autorisation de diffusion, publication effective** sont distinctes.
   La validation porte sur le contenu ; elle **ne diffuse pas** la fiche hors de sa structure. Une
   fiche de niveau « membres du réseau » ou « public » n'est lue au-delà de sa structure qu'après

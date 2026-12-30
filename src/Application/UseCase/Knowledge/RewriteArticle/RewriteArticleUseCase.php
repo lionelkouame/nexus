@@ -46,7 +46,7 @@ final readonly class RewriteArticleUseCase implements UseCaseInterface
     {
         $actor = $this->accessControl->actor($request->actorId);
         $article = $this->knowledgeAccess->load($actor, $request->articleId);
-        if (!$article->isWrittenBy($actor->id()) && !$this->knowledgeAccess->canCurate($actor, $article)) {
+        if (!$this->knowledgeAccess->canEdit($actor, $article)) {
             throw ActionNotAllowedException::missingRole('coordinator');
         }
         $article->rewrite(
