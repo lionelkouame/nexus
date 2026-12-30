@@ -7,9 +7,11 @@ namespace App\Application\UseCase\Membership\DecideApplication;
 use App\Application\Service\Security\AccessControl;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
+use App\Domain\Entity\Account;
 use App\Domain\Entity\DecisionRecord;
 use App\Domain\Entity\Habilitation;
 use App\Domain\Entity\Membership;
+use App\Domain\Entity\MembershipApplication;
 use App\Domain\Event\Membership\MembershipApplicationDecided;
 use App\Domain\Exception\Account\AccountNotFoundException;
 use App\Domain\Exception\InvalidValueException;
@@ -35,7 +37,9 @@ use App\Domain\ValueObject\Membership\MembershipId;
 /**
  * An administrator of the structure accepts (the applicant becomes a member) or rejects an application.
  * Acceptance creates the membership, active in the "volunteer" category (LOT 01, step 3), and the
- * existing access of a member in the structure; any further role remains a separate decision.
+ * existing access of a member in the structure; any further role remains a separate decision. A role
+ * held before the membership was withdrawn does not come back with it: a former administrator who
+ * returns is a member.
  *
  * @implements UseCaseInterface<DecideApplicationRequest, DecideApplicationResponse>
  */
@@ -87,21 +91,42 @@ final readonly class DecideApplicationUseCase implements UseCaseInterface
             $this->applications->save($application);
             $this->decisions->add(DecisionRecord::membershipDecided(DecisionRecordId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), $accepted, $actor->id(), $now));
             if ($accepted) {
-                $membership = $this->memberships->find($application->accountId(), $application->structureId());
-                if (null === $membership) {
-                    $membership = Membership::start(MembershipId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), $now);
-                } else {
-                    $membership->restart($now);
-                }
-                $this->memberships->save($membership);
-            }
-            if ($accepted && null === $this->habilitations->find($application->accountId(), $application->structureId())) {
-                $this->habilitations->save(new Habilitation(HabilitationId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), HabilitationRole::Member, $actor->id(), $now));
-                $this->decisions->add(DecisionRecord::habilitationGranted(DecisionRecordId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), null, HabilitationRole::Member, $actor->id(), $now));
+                $this->welcome($application, $actor, $now);
             }
         });
         $this->events->publish(new MembershipApplicationDecided($application->id()->value(), $application->accountId()->value(), $application->structureId()->value(), $accepted, $now));
 
         return new DecideApplicationResponse(MembershipApplicationDetails::of($application, $this->accounts->get($application->accountId())));
+    }
+
+    /**
+     * Opens (or reopens) the membership and leaves exactly the access of a member. A role given
+     * directly by an administrator, without any membership so far, is in force: it is kept.
+     *
+     * @throws InvalidValueException
+     */
+    private function welcome(MembershipApplication $application, Account $actor, \DateTimeImmutable $now): void
+    {
+        $membership = $this->memberships->find($application->accountId(), $application->structureId());
+        $returning = null !== $membership && !$membership->isActive();
+        if (null === $membership) {
+            $membership = Membership::start(MembershipId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), $now);
+        } elseif ($returning) {
+            $membership->restart($now);
+        }
+        $this->memberships->save($membership);
+
+        $habilitation = $this->habilitations->find($application->accountId(), $application->structureId());
+        $previous = $habilitation?->role();
+        if (HabilitationRole::Member === $previous || (null !== $previous && !$returning)) {
+            return;
+        }
+        if (null === $habilitation) {
+            $habilitation = new Habilitation(HabilitationId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), HabilitationRole::Member, $actor->id(), $now);
+        } else {
+            $habilitation->changeRole(HabilitationRole::Member, $actor->id(), $now);
+        }
+        $this->habilitations->save($habilitation);
+        $this->decisions->add(DecisionRecord::habilitationGranted(DecisionRecordId::make($this->idGenerator->generate()), $application->accountId(), $application->structureId(), $previous, HabilitationRole::Member, $actor->id(), $now));
     }
 }
