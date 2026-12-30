@@ -10,6 +10,7 @@ use App\Application\Service\Security\SecondFactorCheck;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
 use App\Domain\Exception\Account\AccountAlreadyExistsException;
+use App\Domain\Exception\Account\IdentityChecksSuspendedException;
 use App\Domain\Exception\Account\InvalidSecondFactorException;
 use App\Domain\Exception\Security\ActionNotAllowedException;
 use App\Domain\Port\Repository\AccountRepositoryInterface;
@@ -36,6 +37,7 @@ final readonly class DeactivateSecondFactorUseCase implements UseCaseInterface
      *
      * @throws ActionNotAllowedException
      * @throws InvalidSecondFactorException
+     * @throws IdentityChecksSuspendedException
      */
     public function execute(UseCaseRequestInterface $request): DeactivateSecondFactorResponse
     {

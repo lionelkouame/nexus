@@ -72,10 +72,15 @@ final readonly class SecondFactorGate
         return $user instanceof SecurityUser && $request->hasSession() && $user->id() === $request->getSession()->get(self::PENDING);
     }
 
+    /**
+     * The second factor was given: opens the session, under a new identifier (the one used until now
+     * was only worth a password).
+     */
     public function clear(Request $request): void
     {
-        if ($request->hasSession()) {
+        if ($request->hasSession() && $request->getSession()->has(self::PENDING)) {
             $request->getSession()->remove(self::PENDING);
+            $request->getSession()->migrate(true);
         }
     }
 }

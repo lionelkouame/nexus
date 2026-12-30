@@ -14,7 +14,10 @@
   donné : toute page mène à « Vérification en deux étapes », toute requête de l'API répond 401 sauf
   `POST /api/v1/auth/second-factor` (la réponse de `POST /api/v1/auth/login` indique
   `secondFactorRequired`). Un code n'est jamais accepté deux fois ; un code de secours remplace une
-  fois l'application. La personne la désactive avec un code valide ; un administrateur de la
+  fois l'application. **Après cinq codes faux de suite, la vérification est suspendue 15 minutes**
+  pour le compte, quels que soient l'appareil et la session (429) ; même un code juste est alors
+  refusé. Passé ce délai, chaque nouveau code faux la suspend à nouveau, et seul un code juste remet
+  le compte à zéro. La personne la désactive avec un code valide ; un administrateur de la
   plateforme la réinitialise pour un autre compte (appareil perdu), ce qui ferme aussi ses sessions
   et figure dans l'historique des décisions. La clé n'apparaît plus après l'activation. La double
   validation humaine des actes critiques (PAT-03) est un contrôle distinct, non traité ici : une
