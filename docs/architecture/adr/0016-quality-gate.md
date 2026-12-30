@@ -17,6 +17,7 @@ locally before the commit and in the CI before the merge.
 
 | Tool     | Configuration      | Checks                                                                      |
 | -------- | ------------------ | --------------------------------------------------------------------------- |
+| Composer | `composer.lock`    | `composer audit`: no known vulnerability in the locked dependencies         |
 | PHPStan  | `phpstan.neon`     | Level **max** on `src/` and `tests/`, generics, checked business exceptions |
 | Deptrac  | `deptrac.yaml`     | Dependency rule between layers (ADR 0002, ADR 0012)                         |
 | PHPUnit  | `phpunit.dist.xml` | Fails on deprecations, notices and warnings                                 |
@@ -41,7 +42,7 @@ Every feature has unit tests for its rules and API tests for each status code it
 
 ### 3. One command, three places
 
-- `make test` = Deptrac + PHPStan + rebuild of the test database + PHPUnit.
+- `make test` = `composer audit` + Deptrac + PHPStan + rebuild of the test database + PHPUnit.
 - `.githooks/pre-commit` runs `make test` (enable once with `make setup-hooks`).
 - The CI runs the same steps in the Docker image, plus `curl /api/v1/health` and the upstream lint job.
 

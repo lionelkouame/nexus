@@ -29,7 +29,7 @@ TEMPLATE_URL ?= https://github.com/lionelkouame/symfony-docker
 
 # Misc
 .DEFAULT_GOAL = help
-.PHONY        : help build refresh up start down logs sh bash health test test-db phpunit behat deptrac phpstan quality composer vendor sf cc migration-diff migrate db db-query setup-hooks upstream-merge template-sync
+.PHONY        : help build refresh up start down logs sh bash health test test-db phpunit behat deptrac phpstan quality composer vendor sf cc migration-diff migrate db db-query audit setup-hooks upstream-merge template-sync
 
 ## —— 🎵 🐳 The Symfony Docker Makefile 🐳 🎵 ——————————————————————————————————
 help: ## Outputs this help screen
@@ -63,8 +63,8 @@ health: ## Call GET /api/v1/health: the reference use case crossing every layer
 	@curl --silent --show-error --fail --insecure https://localhost:$${HTTPS_PORT:-443}/api/v1/health && echo
 
 ## —— Quality 🧪 ————————————————————————————————————————————————————————————————
-test: ## Full gate: Deptrac + PHPStan + PHPUnit + Behat. Pass "c=" to add PHPUnit options, e.g. make test c="--filter HealthCheck"
-test: deptrac phpstan test-db phpunit behat
+test: ## Full gate: audit + Deptrac + PHPStan + PHPUnit + Behat. Pass "c=" to add PHPUnit options, e.g. make test c="--filter HealthCheck"
+test: audit deptrac phpstan test-db phpunit behat
 
 phpunit: ## Run PHPUnit only, pass the parameter "c=" to add options
 	@$(eval c ?=)
@@ -83,6 +83,10 @@ test-db: ## Recreate the test database from the migrations and validate the mapp
 	@$(SYMFONY) -e test doctrine:migrations:migrate --no-interaction --allow-no-migration --quiet
 	@$(SYMFONY) -e test doctrine:schema:validate --quiet
 	@$(SYMFONY) -e test cache:clear --quiet
+
+# Needs the network: the advisories come from Packagist. An abandoned package is reported, not refused.
+audit: ## Refuse the locked dependencies that have a known vulnerability
+	@$(COMPOSER) audit --locked --abandoned=report
 
 deptrac: ## Check the Clean Architecture dependency rule (deptrac.yaml)
 	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
