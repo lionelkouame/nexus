@@ -167,6 +167,7 @@ fois**, par configuration (`config/packages/api_platform.yaml`) —
 | `InvalidDataException`          | 422         | `InvalidValueException`, `TransitionNotAllowedException` |
 | `ForbiddenException`            | 403         | `ActionNotAllowedException`                              |
 | `TooManyAttemptsException`      | 429         | `IdentityChecksSuspendedException`                       |
+| `ServiceUnavailableException`   | 503         | `DatabaseUnavailableException`                           |
 
 - Une nouvelle exception métier hérite de la bonne catégorie : aucun changement côté HTTP.
 - Les adapters ne contiennent **aucun `try/catch`** d'exception métier.

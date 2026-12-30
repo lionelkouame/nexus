@@ -31,5 +31,6 @@ recurring jobs, emails, and a way to test both without waiting for the clock.
 
 ## Consequences
 
-- One more process to run in production (the scheduler consumer), besides PHP-FPM/FrankenPHP.
+- One more process to run in production (the scheduler consumer), besides PHP-FPM/FrankenPHP:
+  the `scheduler` service of `compose.prod.yaml`.
 - Quiet hours are UTC hours until members have a time zone.

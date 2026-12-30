@@ -20,7 +20,7 @@ use App\Infrastructure\Presentation\ApiPlatform\V1\State\Provider\System\HealthC
             openapi: new Operation(
                 tags: self::TAGS,
                 summary: 'Check the API health (V1)',
-                description: 'Lightweight endpoint crossing every Clean Architecture layer.',
+                description: 'Lightweight endpoint crossing every Clean Architecture layer; 503 when the database does not answer.',
             ),
             output: HealthCheckOutput::class,
             provider: HealthCheckProvider::class,

@@ -44,7 +44,8 @@
   base64) : images JPEG, PNG, WebP ou GIF de 5 Mo au plus (le type est vérifié sur le contenu, le
   SVG est refusé), avec un texte alternatif obligatoire. Une structure n'utilise que ses propres
   images (404 sinon). Les fichiers sont rangés **hors du répertoire public**, dans `MEDIA_DIRECTORY`
-  (`var/media` par défaut, à rendre persistant en production), derrière le port
+  (`var/media` par défaut ; en production, le volume `media_data` les garde d'un déploiement à
+  l'autre), derrière le port
   `MediaStorageInterface`, remplaçable par un stockage objet.
   À l'envoi, l'image est débarrassée de ce que son fichier dit de la personne qui l'a prise : lieu,
   date, appareil, auteur, commentaires, aperçus. L'image elle-même ne change pas, et l'orientation

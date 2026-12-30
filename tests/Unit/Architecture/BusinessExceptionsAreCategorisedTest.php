@@ -9,6 +9,7 @@ use App\Domain\Exception\DomainException;
 use App\Domain\Exception\ForbiddenException;
 use App\Domain\Exception\InvalidDataException;
 use App\Domain\Exception\NotFoundException;
+use App\Domain\Exception\ServiceUnavailableException;
 use App\Domain\Exception\TooManyAttemptsException;
 use PHPUnit\Framework\TestCase;
 
@@ -28,6 +29,7 @@ final class BusinessExceptionsAreCategorisedTest extends TestCase
         InvalidDataException::class,
         ForbiddenException::class,
         TooManyAttemptsException::class,
+        ServiceUnavailableException::class,
     ];
 
     public function testEveryConcreteBusinessExceptionExtendsAMappedCategory(): void
